@@ -624,3 +624,13 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
 .live-script-clock { color:var(--gold); font:10px/1.45 var(--mono); white-space:nowrap; font-variant-numeric:tabular-nums; }
 .live-script-elapsed { color:var(--muted); font:8px/1.4 var(--mono); white-space:nowrap; }
 @media(max-width:640px) { .live-schedule-controls { flex-wrap:wrap; } .live-schedule-door-time { margin-left:0; width:100%; } .live-script-clock { font-size:10px; } }
+
+/* v1.3.0 — production sheet / cue notes */
+.production-cue-panel { margin-top:10px; border:1px solid rgba(179,198,222,.16); background:rgba(7,14,24,.34); }
+.production-cue-panel > summary { padding:8px 10px; color:var(--gold); cursor:pointer; font:9px/1.5 var(--mono); letter-spacing:.06em; list-style-position:inside; }
+.production-cue-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:0 10px 10px; }
+.production-cue-field { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.production-cue-field span { color:var(--muted); font-size:9px; letter-spacing:.06em; }
+.production-cue-field textarea { width:100%; min-height:48px; resize:vertical; padding:8px; border:1px solid rgba(179,198,222,.2); border-radius:3px; background:rgba(255,255,255,.035); color:var(--text); font:10px/1.6 var(--sans); }
+.production-cue-field textarea:focus { outline:1px solid var(--gold); border-color:var(--gold); }
+@media(max-width:640px) { .production-cue-grid { grid-template-columns:1fr; } }

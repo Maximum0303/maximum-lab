@@ -253,9 +253,10 @@
     if (!currentEvent) return null;
     if (!currentEvent.livePerformance || typeof currentEvent.livePerformance !== "object") currentEvent.livePerformance = { ...LIVE_SCRIPT_DEFAULTS };
     LIVE_SCRIPT_FIELDS.forEach(([key]) => { if (typeof currentEvent.livePerformance[key] !== "string") currentEvent.livePerformance[key] = LIVE_SCRIPT_DEFAULTS[key]; });
-    if (!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(currentEvent.livePerformance.startTime || "")) {
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(currentEvent.livePerformance.startTime || "")) {
       currentEvent.livePerformance.startTime = currentEvent.timePlan?.start || "18:00";
     }
+    if (!currentEvent.livePerformance.productionCues || typeof currentEvent.livePerformance.productionCues !== "object") currentEvent.livePerformance.productionCues = {};
     return currentEvent.livePerformance;
   }
   function elapsedLabel(totalSeconds) {
@@ -287,14 +288,15 @@
     const doorLabel = $("live-script-door-time");
     if (doorLabel) doorLabel.textContent = `開場 ${currentEvent.timePlan?.doors || "—"}`;
     const entries = []; let cursorSeconds = 0;
-    const add = (kind, title, description, durationMinutes) => {
+    const add = (kind, title, description, durationMinutes, cueKey) => {
       const lengthSeconds = Math.max(0, Math.round((Number(durationMinutes) || 0) * 60));
-      entries.push({ kind, title, description, start: cursorSeconds, end: cursorSeconds + lengthSeconds });
+      const stableCueKey = cueKey || `${kind}:${String(title).toLowerCase().replace(/\s+/g, "-")}`;
+      entries.push({ kind, title, description, start: cursorSeconds, end: cursorSeconds + lengthSeconds, cueKey: stableCueKey });
       cursorSeconds += lengthSeconds;
     };
     const main = currentEvent.setlist.mainSet || [], encore = currentEvent.setlist.encore || [];
     add("stage", "OPENING", script.opening, 2);
-    const addSong = (song, index, section) => add("song", `${String(index + 1).padStart(2, "0")}  ${song.title}`, `${section} · ${song.artistLabel || song.artist || ""}`, Number(song.estimatedMinutes) || 4);
+    const addSong = (song, index, section) => add("song", `${String(index + 1).padStart(2, "0")}  ${song.title}`, `${section} · ${song.artistLabel || song.artist || ""}`, Number(song.estimatedMinutes) || 4, `song:${song.id || song.compositionKey || song.title}`);
     main.forEach((song, index) => {
       addSong(song, index, "MAIN SET");
       if (index === Math.max(1, Math.floor(main.length * 0.28)) - 1) add("mc", "MC 1", script.mc1, 4);
@@ -313,7 +315,24 @@
       const body = document.createElement("div"); body.className = "live-script-item-copy";
       const heading = document.createElement("strong"); heading.textContent = entry.title;
       const detail = document.createElement("p"); detail.textContent = entry.description;
-      body.append(heading, detail); li.append(time, body); timeline.appendChild(li);
+      body.append(heading, detail);
+      const cue = script.productionCues[entry.cueKey] || {};
+      const panel = document.createElement("details"); panel.className = "production-cue-panel";
+      const panelTitle = document.createElement("summary"); panelTitle.textContent = "PRODUCTION CUES / 演出指示を編集";
+      const cueGrid = document.createElement("div"); cueGrid.className = "production-cue-grid";
+      [["lighting", "LIGHTING / 照明", "色・明るさ・暗転・スポットなど"], ["video", "VIDEO / 映像", "背景映像・スクリーン・映像切替など"], ["stage", "STAGE / ステージ", "立ち位置・登退場・楽器交換など"], ["cue", "CUE & NOTES / 合図・備考", "きっかけ・担当者への指示・注意事項"]].forEach(([field, label, placeholder]) => {
+        const wrap = document.createElement("label"); wrap.className = "production-cue-field";
+        const caption = document.createElement("span"); caption.textContent = label;
+        const input = document.createElement("textarea"); input.rows = 2; input.maxLength = 800; input.placeholder = placeholder; input.value = typeof cue[field] === "string" ? cue[field] : "";
+        input.dataset.cueKey = entry.cueKey; input.dataset.cueField = field;
+        input.addEventListener("input", () => {
+          if (!script.productionCues[entry.cueKey]) script.productionCues[entry.cueKey] = {};
+          script.productionCues[entry.cueKey][field] = input.value.slice(0, 800);
+          updateFavoriteButton();
+        });
+        wrap.append(caption, input); cueGrid.appendChild(wrap);
+      });
+      panel.append(panelTitle, cueGrid); body.appendChild(panel); li.append(time, body); timeline.appendChild(li);
     });
     const totalMinutes = Math.round(cursorSeconds / 60);
     const endTime = clockLabel(script.startTime, cursorSeconds);
@@ -325,13 +344,13 @@
     const script = ensureLiveScript();
     LIVE_SCRIPT_FIELDS.forEach(([key]) => { const field = $(`live-script-${key}`); if (field) script[key] = field.value.slice(0, 1600); });
     const startField = $("live-script-start-time");
-    if (startField && /^([01]\\d|2[0-3]):[0-5]\\d$/.test(startField.value)) script.startTime = startField.value;
+    if (startField && /^([01]\d|2[0-3]):[0-5]\d$/.test(startField.value)) script.startTime = startField.value;
     buildLiveTimeline(); updateFavoriteButton();
   }
   function copyLiveScript() {
     if (!currentEvent?.setlist) { showFeedback("先にセットリストを生成してください。"); return; }
     syncLiveScriptFields(); const script = ensureLiveScript();
-    const lines = [`【${currentEvent.title || "LIVE"} — SHOW SCRIPT】`, `進行予定：${$("live-script-summary").textContent}`, "", ...LIVE_SCRIPT_FIELDS.flatMap(([key, label]) => [`【${label}】`, script[key], ""]), "【MAIN SET】", ...(currentEvent.setlist.mainSet || []).map((song, i) => `${String(i + 1).padStart(2, "0")}. ${song.title}`), "【ENCORE】", ...(currentEvent.setlist.encore || []).map((song, i) => `EN${i + 1}. ${song.title}`), "", "【TIMETABLE】", ...Array.from($("live-script-timeline").querySelectorAll(".live-script-item")).map((item) => item.innerText.replace(/\\n/g, " / ")), "", "※架空の演出・進行案です。実際の公演内容や本人の発言を示すものではありません。"];
+    const lines = [`【${currentEvent.title || "LIVE"} — SHOW SCRIPT】`, `進行予定：${$("live-script-summary").textContent}`, "", ...LIVE_SCRIPT_FIELDS.flatMap(([key, label]) => [`【${label}】`, script[key], ""]), "【MAIN SET】", ...(currentEvent.setlist.mainSet || []).map((song, i) => `${String(i + 1).padStart(2, "0")}. ${song.title}`), "【ENCORE】", ...(currentEvent.setlist.encore || []).map((song, i) => `EN${i + 1}. ${song.title}`), "", "【TIMETABLE】", ...Array.from($("live-script-timeline").querySelectorAll(".live-script-item")).map((item) => item.innerText.replace(/\\n/g, " / ")), "", "【PRODUCTION CUES】", ...Object.entries(script.productionCues || {}).flatMap(([key, cue]) => [`■ ${key}`, `照明: ${cue.lighting || "—"}`, `映像: ${cue.video || "—"}`, `ステージ: ${cue.stage || "—"}`, `合図・備考: ${cue.cue || "—"}`, ""]), "※架空の演出・進行案です。実際の公演内容や本人の発言を示すものではありません。"];
     navigator.clipboard.writeText(lines.join("\n")).then(() => showFeedback("SHOW SCRIPTをコピーしました。")).catch(() => showFeedback("コピーできませんでした。ブラウザの権限をご確認ください。"));
   }
 
