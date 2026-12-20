@@ -311,6 +311,67 @@
     const caption = $("visualizer-caption");
     if (caption) caption.textContent = previewTitle ? `PREVIEW：${previewTitle} ／ 配置・照明・スクリーンの演出イメージ` : "舞台配置と照明カラーを設定すると、ここに演出イメージが表示されます。";
   }
+  let directorEntries = [];
+  let directorIndex = -1;
+  let directorTimer = null;
+  let directorPlaying = false;
+  function stopDirectorTimer() { if (directorTimer) { clearTimeout(directorTimer); directorTimer = null; } }
+  function setDirectorButtons() {
+    const active = directorIndex >= 0 && directorIndex < directorEntries.length;
+    const set = (id, disabled) => { const el = $(id); if (el) el.disabled = disabled; };
+    set("director-prev-button", !active || directorIndex === 0);
+    set("director-next-button", !active || directorIndex >= directorEntries.length - 1);
+    set("director-play-button", !active);
+    set("director-stop-button", !active);
+    const play = $("director-play-button"); if (play) play.textContent = directorPlaying ? "Ⅱ PAUSE" : "▶ RESUME";
+  }
+  function applyDirectorCue(entry) {
+    if (!entry || !currentEvent) return;
+    const script = ensureLiveScript();
+    const cue = script.productionCues[entry.cueKey] || {};
+    const lighting = String(cue.lighting || "").toLowerCase();
+    const colorMap = [["blue", "#4b8fe8"], ["青", "#4b8fe8"], ["purple", "#b34bdb"], ["紫", "#b34bdb"], ["red", "#e34e54"], ["赤", "#e34e54"], ["gold", "#e5b84b"], ["金", "#e5b84b"], ["green", "#4ac7a1"], ["緑", "#4ac7a1"], ["white", "#e8edf5"], ["白", "#e8edf5"]];
+    const match = colorMap.find(([word]) => lighting.includes(word));
+    if (match) script.visualizer.lightColor = match[1];
+    if (String(cue.video || "").trim()) script.visualizer.screenText = String(cue.video).trim().slice(0, 100);
+    updateLiveVisualizer(entry.title);
+    const title = $("director-current-title"), desc = $("director-current-description"), clock = $("director-current-clock"), elapsed = $("director-current-elapsed"), status = $("director-status");
+    if (title) title.textContent = entry.title;
+    if (desc) desc.textContent = [entry.description, cue.stage ? `STAGE：${cue.stage}` : "", cue.cue ? `CUE：${cue.cue}` : ""].filter(Boolean).join(" ／ ");
+    if (clock) clock.textContent = `${clockLabel(script.startTime, entry.start)} – ${clockLabel(script.startTime, entry.end)}`;
+    if (elapsed) elapsed.textContent = `${elapsedLabel(entry.start)} – ${elapsedLabel(entry.end)}`;
+    if (status) status.textContent = `CUE ${directorIndex + 1} / ${directorEntries.length}`;
+    const total = directorEntries[directorEntries.length - 1]?.end || 1;
+    const bar = $("director-progress-bar"); if (bar) bar.style.width = `${Math.min(100, entry.end / total * 100)}%`;
+    document.querySelectorAll(".live-script-item").forEach((item, index) => item.classList.toggle("director-active", index === directorIndex));
+    const activeItem = document.querySelectorAll(".live-script-item")[directorIndex];
+    if (activeItem) activeItem.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    setDirectorButtons();
+  }
+  function advanceDirector() {
+    stopDirectorTimer();
+    if (directorIndex >= directorEntries.length - 1) { directorPlaying = false; const status = $("director-status"); if (status) status.textContent = "SHOW COMPLETE"; setDirectorButtons(); return; }
+    directorIndex += 1; applyDirectorCue(directorEntries[directorIndex]);
+    if (directorPlaying) {
+      const duration = Math.max(1200, (directorEntries[directorIndex].end - directorEntries[directorIndex].start) * 1000);
+      directorTimer = setTimeout(advanceDirector, duration);
+    }
+  }
+  function startDirector() {
+    if (!currentEvent?.setlist) { showFeedback("先にセットリストを生成してください。"); return; }
+    syncLiveScriptFields();
+    directorEntries = Array.from(document.querySelectorAll("#live-script-timeline .live-script-item")).map((item) => ({
+      title: item.querySelector(".live-script-item-copy > strong")?.textContent || "CUE",
+      description: item.querySelector(".live-script-item-copy > p")?.textContent || "",
+      start: 0, end: 0, cueKey: ""
+    }));
+    // Rebuild the exact timing/cue sequence from the rendered timeline's data attributes.
+    directorEntries = window.__caDirectorTimeline || directorEntries;
+    if (!directorEntries.length) { showFeedback("進行キューがありません。"); return; }
+    stopDirectorTimer(); directorIndex = -1; directorPlaying = true;
+    const status = $("director-status"); if (status) status.textContent = "SHOW RUNNING";
+    advanceDirector();
+  }
   function buildLiveTimeline() {
     const timeline = $("live-script-timeline"), summary = $("live-script-summary");
     if (!timeline || !summary) return;
@@ -350,7 +411,9 @@
     }
     add("stage", "CLOSING", script.closing, 2);
     if (script.endingFilmEnabled) add("film", "ENDING FILM / エンディングフィルム", "終演後の映像上映・退場演出", Number(script.endingFilmMinutes) || 3, "film:ending");
-    entries.forEach((entry) => {
+    directorEntries = entries.map((entry) => ({ ...entry }));
+    window.__caDirectorTimeline = directorEntries;
+    entries.forEach((entry, entryIndex) => {
       const li = document.createElement("li"); li.className = `live-script-item live-script-${entry.kind}`;
       const time = document.createElement("span"); time.className = "live-script-time";
       const clock = document.createElement("strong"); clock.className = "live-script-clock"; clock.textContent = `${clockLabel(script.startTime, entry.start)} – ${clockLabel(script.startTime, entry.end)}`;
@@ -1404,6 +1467,24 @@
   });
   $("visualizer-light-color").addEventListener("change", syncLiveScriptFields);
   $("visualizer-screen-text").addEventListener("input", syncLiveScriptFields);
+  $("director-start-button").addEventListener("click", startDirector);
+  $("director-prev-button").addEventListener("click", () => { if (directorIndex > 0) { stopDirectorTimer(); directorPlaying = false; directorIndex -= 1; applyDirectorCue(directorEntries[directorIndex]); } });
+  $("director-next-button").addEventListener("click", () => { if (directorIndex < directorEntries.length - 1) { stopDirectorTimer(); directorPlaying = false; advanceDirector(); } });
+  $("director-play-button").addEventListener("click", () => {
+    if (directorIndex < 0) return;
+    if (directorPlaying) { directorPlaying = false; stopDirectorTimer(); }
+    else { directorPlaying = true; const duration = Math.max(1200, (directorEntries[directorIndex].end - directorEntries[directorIndex].start) * 1000); directorTimer = setTimeout(advanceDirector, duration); }
+    setDirectorButtons();
+    const status = $("director-status"); if (status) status.textContent = directorPlaying ? "SHOW RUNNING" : "SHOW PAUSED";
+  });
+  $("director-stop-button").addEventListener("click", () => {
+    stopDirectorTimer(); directorPlaying = false; directorIndex = -1;
+    const status = $("director-status"), title = $("director-current-title"), desc = $("director-current-description"), bar = $("director-progress-bar");
+    if (status) status.textContent = "STANDBY"; if (title) title.textContent = "SHOW READY";
+    if (desc) desc.textContent = "セットリストと演出キューを準備して、SHOW MODEを開始してください。";
+    if (bar) bar.style.width = "0%";
+    document.querySelectorAll(".live-script-item").forEach((item) => item.classList.remove("director-active")); setDirectorButtons();
+  });
   $("song-meta-search").addEventListener("input", renderSongMetadataEditor);
   $("song-meta-artist").addEventListener("change", renderSongMetadataEditor);
   $("song-meta-list").addEventListener("change", handleSongMetadataChange);

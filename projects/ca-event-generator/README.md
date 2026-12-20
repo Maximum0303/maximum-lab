@@ -1,4 +1,14 @@
-# C&A EVENT GENERATOR — v1.6.0
+# C&A EVENT GENERATOR — v1.7.0
+
+## v1.7.0 — CONCERT DIRECTOR / SHOW MODE
+
+- 開演から終演までの進行キューを順番に再生するSHOW MODEを追加。
+- 現在のキュー名、説明、予定時刻、経過時刻、進行状況を表示。
+- キューごとの照明カラー・スクリーン映像テキストをLIVE VISUALIZERへ反映。
+- 自動進行、前のキュー、次のキュー、一時停止・再開、停止に対応。
+- タイムライン上で再生中のキューをハイライト。
+- 実際の照明・映像機器は制御しない、画面上の演出シミュレーションです。
+
 
 Maximum Lab向けの、CHAGE and ASKA / CHAGE / ASKA / MULTI MAXをテーマにした架空イベント・プロデュースジェネレーターです。GitHub Pagesで動作する静的Webアプリで、サーバーやAPIキーは不要です。
 

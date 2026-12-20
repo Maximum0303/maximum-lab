@@ -688,3 +688,21 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
 .visualizer-preview-button { margin:8px 0 2px; padding:5px 8px; border:1px solid rgba(179,198,222,.24); border-radius:3px; background:rgba(255,255,255,.04); color:var(--gold); cursor:pointer; font:8px var(--mono); letter-spacing:.06em; }
 .visualizer-preview-button:hover { border-color:var(--gold); }
 @media(max-width:560px) { .live-visualizer-controls { grid-template-columns:1fr; }.visualizer-stage { min-height:220px; padding:14px 8px 10px; }.visualizer-position { min-height:40px; } }
+
+/* v1.7.0 — concert director show mode */
+.concert-director-panel { margin:14px 0; padding:14px; border:1px solid rgba(229,184,75,.32); background:linear-gradient(135deg,rgba(229,184,75,.07),rgba(7,14,24,.48)); }
+.concert-director-heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:7px 12px; }
+.concert-director-heading strong { color:var(--gold); font:11px var(--mono); letter-spacing:.1em; }
+.concert-director-heading span,.director-note { color:var(--muted); font-size:9px; }
+.director-now { margin:12px 0 10px; padding:15px; min-height:116px; border:1px solid rgba(179,198,222,.2); background:rgba(3,8,16,.68); }
+.director-eyebrow { display:block; color:var(--gold); font:9px var(--mono); letter-spacing:.12em; }
+.director-now > strong { display:block; margin:8px 0 5px; color:var(--text); font:clamp(16px,3vw,23px) var(--mono); overflow-wrap:anywhere; }
+.director-now p { margin:0; color:var(--muted); font-size:10px; line-height:1.6; white-space:pre-wrap; }
+.director-time { display:flex; justify-content:space-between; gap:10px; margin-top:12px; color:var(--gold); font:10px var(--mono); }
+.director-progress-track { height:4px; overflow:hidden; background:rgba(255,255,255,.1); }
+.director-progress-track span { display:block; width:0; height:100%; background:var(--gold); transition:width .25s ease; }
+.director-controls { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+.director-controls button:disabled { opacity:.35; cursor:not-allowed; }
+.director-note { margin:10px 0 0; line-height:1.6; }
+.live-script-item.director-active { outline:1px solid var(--gold); background:rgba(229,184,75,.12); box-shadow:inset 3px 0 var(--gold); }
+@media(max-width:560px) { .director-controls button { flex:1 1 calc(50% - 7px); }.director-time { flex-direction:column; gap:4px; } }

@@ -28,7 +28,7 @@
       <span><strong>MAXIMUM LAB</strong><small>IDEAS, EXPERIMENTS & LITTLE CREATIONS</small></span>
     </a>
     <div class="header-right">
-      <span class="version-pill">EXPERIMENT 001 <b>v1.6.0</b></span>
+      <span class="version-pill">EXPERIMENT 001 <b>v1.7.0</b></span>
       <a class="back-link" href="#collection">MY COLLECTION <span aria-hidden="true">♡</span></a>
       <a class="back-link" href="#about">ABOUT <span aria-hidden="true">↗</span></a>
     </div>
@@ -382,6 +382,24 @@
                   <input type="time" id="live-script-start-time" value="18:00">
                   <span id="live-script-door-time" class="live-schedule-door-time"></span>
                 </div>
+                <section class="concert-director-panel" aria-labelledby="concert-director-title">
+                  <div class="concert-director-heading"><strong id="concert-director-title">CONCERT DIRECTOR / SHOW MODE</strong><span>開演から終演まで、進行キューを順番に再生</span></div>
+                  <div class="director-now" aria-live="polite">
+                    <span class="director-eyebrow" id="director-status">STANDBY</span>
+                    <strong id="director-current-title">SHOW READY</strong>
+                    <p id="director-current-description">セットリストと演出キューを準備して、SHOW MODEを開始してください。</p>
+                    <div class="director-time"><span id="director-current-clock">--:--</span><span id="director-current-elapsed">+00:00:00</span></div>
+                  </div>
+                  <div class="director-progress-track"><span id="director-progress-bar"></span></div>
+                  <div class="director-controls">
+                    <button type="button" class="secondary-button" id="director-start-button">▶ START SHOW MODE</button>
+                    <button type="button" class="secondary-button" id="director-prev-button" disabled>PREVIOUS</button>
+                    <button type="button" class="secondary-button" id="director-play-button" disabled>PAUSE</button>
+                    <button type="button" class="secondary-button" id="director-next-button" disabled>NEXT CUE</button>
+                    <button type="button" class="secondary-button" id="director-stop-button" disabled>STOP</button>
+                  </div>
+                  <p class="director-note">※実際の照明・映像機器を制御するものではありません。設定した演出キューを画面上で確認するためのシミュレーションです。</p>
+                </section>
                 <div class="live-film-controls">
                   <label class="live-film-option"><input type="checkbox" id="live-opening-film-enabled" checked> OPENING FILM / オープニングフィルム</label>
                   <label>上映時間 <select id="live-opening-film-duration"><option value="2">2分</option><option value="3" selected>3分</option><option value="4">4分</option><option value="5">5分</option><option value="6">6分</option><option value="8">8分</option><option value="10">10分</option></select></label>
@@ -632,7 +650,7 @@
         <div class="roadmap-item complete"><span class="roadmap-version">v0.8.0</span><div><strong>SETLIST EDITOR</strong><p>曲順変更・本編／アンコール間の移動・曲の削除に対応。</p></div><span class="roadmap-state">COMPLETE</span></div>
         <div class="roadmap-item complete"><span class="roadmap-version">v0.9.0</span><div><strong>SETLIST EDITOR PLUS</strong><p>楽曲カタログ検索からの追加・既存曲の入れ替えに対応。</p></div><span class="roadmap-state">COMPLETE</span></div>
         <div class="roadmap-item complete"><span class="roadmap-version">v1.0.0</span><div><strong>SETLIST ARCHIVE</strong><p>複数のセットリスト案の保存・読み込み・複製・比較に対応。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v1.6.0</span><div><strong>LIVE PERFORMANCE / SHOW SCRIPT</strong><p>開演から終演までの進行表、MC・アンコール・終演コメントの台本作成と編集、テキストコピーに対応。</p></div><span class="roadmap-state">CURRENT</span></div>
+        <div class="roadmap-item complete"><span class="roadmap-version">v1.7.0</span><div><strong>CONCERT DIRECTOR / SHOW MODE</strong><p>進行キューを順番に再生し、照明・映像・ステージ演出を切り替えながら公演全体をシミュレーション。</p></div><span class="roadmap-state">CURRENT</span></div>
       </div>
     </section>
 
@@ -643,6 +661,6 @@
     </section>
   </main>
 
-  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v1.6.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v1.7.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>
