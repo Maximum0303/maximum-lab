@@ -32,13 +32,56 @@
     const options = getOptions();
     const previous = history.slice(-15).map((event) => event.title);
     currentEvent = window.CAEventGenerator.create(options, previous);
+    currentEvent.generationOptions = { ...options };
     currentEvent.profile = window.CAEventProfile.create(currentEvent);
-    currentEvent.setlist = window.CASetlistGenerator.create(currentEvent, getSetlistOptions());
+    currentEvent.setlistOptions = getSetlistOptions();
+    currentEvent.setlist = window.CASetlistGenerator.create(currentEvent, currentEvent.setlistOptions);
     history.push(currentEvent);
     render(currentEvent);
   }
 
+  function setFormValue(id, value) {
+    const control = $(id);
+    if (control && value !== undefined && value !== null) control.value = String(value);
+  }
+
+  function syncControlsFromEvent(event) {
+    const options = event.generationOptions || {};
+    setFormValue("artist", options.artist || event.artistKey || "all");
+    setFormValue("event-type", options.eventType || event.eventType || "all");
+    setFormValue("style", options.style || "mix");
+    setFormValue("language", options.language || "mix");
+    setFormValue("scale", options.scale || event.scale || "all");
+    setFormValue("theme", options.theme || "random");
+    setFormValue("custom-keyword", options.customKeyword || event.customKeyword || "");
+    setFormValue("imagination", options.imagination || event.imagination || 3);
+    updateLevel();
+
+    const setlistOptions = event.setlistOptions || {};
+    setFormValue("setlist-count", setlistOptions.trackCount || event.setlist?.trackCount || 18);
+    setFormValue("setlist-style", setlistOptions.style || event.setlist?.style || "balanced");
+    setFormValue("encore-count", setlistOptions.encoreCount || event.setlist?.encoreCount || 3);
+
+    const posterOptions = event.posterOptions || {};
+    setFormValue("poster-style", posterOptions.style || "auto");
+    setFormValue("poster-palette", posterOptions.palette || "auto");
+    setFormValue("poster-ratio", posterOptions.ratio || "portrait");
+    $("poster-include-tagline").checked = posterOptions.includeTagline !== false;
+    $("poster-include-setlist").checked = posterOptions.includeSetlist !== false;
+  }
+
+  function renderEditFields(event) {
+    $("edit-event-title").value = event.title || "";
+    $("edit-event-subtitle").value = event.subtitle || "";
+    $("edit-event-tagline").value = event.tagline || "";
+    $("edit-event-date").value = event.profile?.date || "";
+    $("edit-event-venue").value = event.profile?.venue?.name || "";
+    $("edit-event-concept").value = event.profile?.concept || "";
+    $("edit-event-performers").value = (event.profile?.performers || []).join("\n");
+  }
+
   function render(event) {
+    syncControlsFromEvent(event);
     $("result-empty").hidden = true;
     $("result-content").hidden = false;
     setStatus("EVENT + PROFILE GENERATED ✓");
@@ -59,10 +102,10 @@
     renderProfile(event);
     renderSetlist(event);
     renderPoster(event);
-    const favoriteButton = $("favorite-button");
-    favoriteButton.classList.remove("is-saved");
-    favoriteButton.innerHTML = 'SAVE TO FAVORITES <span>♡</span>';
+    renderEditFields(event);
+    updateFavoriteButton();
     $("saved-feedback").textContent = "";
+    if (typeof renderCollection === "function") renderCollection();
   }
 
   function addTextElement(parent, tagName, className, text) {
@@ -178,11 +221,11 @@
   function regenerateSetlist() {
     if (!currentEvent) return;
     try {
-      currentEvent.setlist = window.CASetlistGenerator.create(currentEvent, getSetlistOptions());
+      currentEvent.setlistOptions = getSetlistOptions();
+      currentEvent.setlist = window.CASetlistGenerator.create(currentEvent, currentEvent.setlistOptions);
       renderSetlist(currentEvent);
       renderPoster(currentEvent);
-      $("favorite-button").classList.remove("is-saved");
-      $("favorite-button").innerHTML = 'SAVE TO FAVORITES <span>♡</span>';
+      updateFavoriteButton();
       showFeedback("セットリストを再生成しました。イベント名と開催概要はそのままです。");
       setStatus("SETLIST RE-GENERATED ✓");
     } catch (error) {
@@ -218,8 +261,7 @@
     if (!currentEvent) return;
     try {
       renderPoster(currentEvent);
-      $("favorite-button").classList.remove("is-saved");
-      $("favorite-button").innerHTML = 'SAVE TO FAVORITES <span>♡</span>';
+      updateFavoriteButton();
       showFeedback("ポスターデザインを更新しました。");
     } catch (error) {
       showFeedback(error.message || "ポスターを更新できませんでした。");
@@ -387,28 +429,243 @@
     copyText(buildProfileText(currentEvent), "イベントプロフィール一式をコピーしました。");
   }
 
-  function getFavorites() {
-    try { return JSON.parse(localStorage.getItem("ca-event-generator-favorites") || "[]"); }
-    catch (error) { return []; }
+  function comparableEvent(event) {
+    const copy = JSON.parse(JSON.stringify(event));
+    delete copy._savedAt;
+    return copy;
+  }
+
+  function updateFavoriteButton() {
+    const button = $("favorite-button");
+    if (!currentEvent) {
+      button.classList.remove("is-saved");
+      button.innerHTML = 'SAVE TO MY COLLECTION <span>♡</span>';
+      return;
+    }
+    const saved = window.CAEventCollection && window.CAEventCollection.find(currentEvent.id);
+    if (!saved) {
+      button.classList.remove("is-saved");
+      button.innerHTML = 'SAVE TO MY COLLECTION <span>♡</span>';
+      return;
+    }
+    const same = JSON.stringify(comparableEvent(saved)) === JSON.stringify(comparableEvent(currentEvent));
+    button.classList.add("is-saved");
+    button.innerHTML = same ? 'SAVED TO MY COLLECTION <span>♥</span>' : 'UPDATE SAVED EVENT <span>↻</span>';
   }
 
   function saveFavorite() {
     if (!currentEvent) return;
-    const favorites = getFavorites();
-    const existingIndex = favorites.findIndex((item) => item.id === currentEvent.id);
     try {
-      if (existingIndex >= 0) {
-        favorites[existingIndex] = currentEvent;
-      } else {
-        favorites.unshift(currentEvent);
-      }
-      localStorage.setItem("ca-event-generator-favorites", JSON.stringify(favorites.slice(0, 100)));
-      $("favorite-button").classList.add("is-saved");
-      $("favorite-button").innerHTML = 'SAVED TO FAVORITES <span>♥</span>';
-      showFeedback(existingIndex >= 0 ? "保存済みイベントのプロフィールを更新しました。" : "イベント名と開催プロフィールをお気に入りに保存しました。このブラウザに保存されています。");
+      const alreadySaved = Boolean(window.CAEventCollection.find(currentEvent.id));
+      window.CAEventCollection.save(currentEvent);
+      updateFavoriteButton();
+      renderCollection();
+      showFeedback(alreadySaved
+        ? "保存済みイベントを更新しました。MY COLLECTIONにも反映されています。"
+        : "イベントをMY COLLECTIONに保存しました。このブラウザに保存されています。");
     } catch (error) {
-      showFeedback("保存できませんでした。ブラウザのストレージ設定をご確認ください。");
+      showFeedback(error.message || "保存できませんでした。ブラウザのストレージ設定をご確認ください。");
     }
+  }
+
+  function downloadJson(payload, filename) {
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function formatSavedDate(value) {
+    if (!value) return "保存日時不明";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "保存日時不明";
+    return `SAVED ${date.toLocaleDateString("ja-JP")}`;
+  }
+
+  function renderCollection() {
+    if (!window.CAEventCollection || !$("collection-list")) return;
+    const events = window.CAEventCollection.getAll();
+    const list = $("collection-list");
+    list.replaceChildren();
+    $("collection-count").textContent = `${events.length} / ${window.CAEventCollection.maxEvents} EVENTS`;
+    $("collection-empty").hidden = events.length > 0;
+    list.hidden = events.length === 0;
+
+    events.forEach((event) => {
+      const card = document.createElement("article");
+      card.className = "collection-card";
+
+      const artwork = document.createElement("div");
+      artwork.className = "collection-card-artwork";
+      artwork.setAttribute("aria-label", `${event.title} のポスターイメージ`);
+      try {
+        const posterOptions = { style: "auto", palette: "auto", ratio: "portrait", ...(event.posterOptions || {}) };
+        artwork.dataset.ratio = posterOptions.ratio;
+        artwork.innerHTML = window.CAPosterStudio.render(event, posterOptions);
+      } catch (error) {
+        artwork.classList.add("collection-card-artwork-fallback");
+        artwork.textContent = "C&A EVENT";
+      }
+
+      const body = document.createElement("div");
+      body.className = "collection-card-body";
+      const top = document.createElement("div");
+      top.className = "collection-card-topline";
+      const artist = document.createElement("span");
+      artist.textContent = event.artistLabel || "C&A EVENT";
+      const saved = document.createElement("span");
+      saved.textContent = formatSavedDate(event._savedAt || event.createdAt);
+      top.append(artist, saved);
+
+      const title = document.createElement("h3");
+      title.textContent = event.title;
+      const subtitle = document.createElement("p");
+      subtitle.className = "collection-card-subtitle";
+      subtitle.textContent = event.subtitle || event.tagline || "";
+
+      const meta = document.createElement("div");
+      meta.className = "collection-card-meta";
+      const profile = event.profile || {};
+      const venue = profile.venue || {};
+      const metaItems = [
+        profile.date || "開催日未設定",
+        venue.name || "会場未設定",
+        event.setlist ? `${event.setlist.trackCount || 0} SONGS` : "SETLIST 未生成"
+      ];
+      metaItems.forEach((value) => {
+        const item = document.createElement("span");
+        item.textContent = value;
+        meta.appendChild(item);
+      });
+
+      const actions = document.createElement("div");
+      actions.className = "collection-card-actions";
+      [
+        ["load", "LOAD & EDIT"],
+        ["export", "EXPORT JSON"],
+        ["delete", "DELETE"]
+      ].forEach(([action, label]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = action === "load" ? "collection-load-button" : action === "delete" ? "collection-delete-button" : "collection-export-button";
+        button.dataset.action = action;
+        button.dataset.id = event.id;
+        button.textContent = label;
+        actions.appendChild(button);
+      });
+
+      body.append(top, title, subtitle, meta, actions);
+      card.append(artwork, body);
+      list.appendChild(card);
+    });
+  }
+
+  function loadCollectionEvent(id) {
+    const saved = window.CAEventCollection.find(id);
+    if (!saved) {
+      setCollectionFeedback("イベントが見つかりませんでした。コレクションを更新してください。");
+      renderCollection();
+      return;
+    }
+    currentEvent = JSON.parse(JSON.stringify(saved));
+    render(currentEvent);
+    setStatus("LOADED FROM MY COLLECTION ✓");
+    showFeedback("保存したイベントを読み込みました。編集後に「UPDATE SAVED EVENT」で更新できます。");
+    $("event-edit-details").open = false;
+    if (window.matchMedia("(max-width: 820px)").matches) {
+      $("result-content").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function setCollectionFeedback(message) {
+    $("collection-feedback").textContent = message;
+  }
+
+  function handleCollectionAction(event) {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+    const id = button.dataset.id;
+    const action = button.dataset.action;
+    if (action === "load") {
+      loadCollectionEvent(id);
+    } else if (action === "delete") {
+      const saved = window.CAEventCollection.find(id);
+      if (!saved || !window.confirm(`「${saved.title}」をMY COLLECTIONから削除しますか？`)) return;
+      window.CAEventCollection.remove(id);
+      renderCollection();
+      updateFavoriteButton();
+      setCollectionFeedback("イベントを削除しました。");
+    } else if (action === "export") {
+      const saved = window.CAEventCollection.find(id);
+      if (!saved) return;
+      const payload = window.CAEventCollection.makeBackup([saved]);
+      downloadJson(payload, `ca-event-${safeFilename(saved.title)}.json`);
+      setCollectionFeedback("選択したイベントをJSONで書き出しました。");
+    }
+  }
+
+  function exportCollection() {
+    const events = window.CAEventCollection.getAll();
+    if (!events.length) {
+      setCollectionFeedback("バックアップするイベントがありません。");
+      return;
+    }
+    const payload = window.CAEventCollection.makeBackup(events);
+    const date = new Date().toISOString().slice(0, 10);
+    downloadJson(payload, `ca-event-generator-backup-${date}.json`);
+    setCollectionFeedback(`${events.length}件のイベントをJSONバックアップしました。`);
+  }
+
+  async function importCollection() {
+    const file = $("import-collection-file").files[0];
+    if (!file) {
+      setCollectionFeedback("先にJSONファイルを選択してください。");
+      return;
+    }
+    if (file.size > window.CAEventCollection.maxImportBytes) {
+      setCollectionFeedback("ファイルサイズが大きすぎます。3 MB以下のJSONを選択してください。");
+      return;
+    }
+    const mode = $("collection-import-mode").value;
+    if (mode === "replace" && !window.confirm("現在のMY COLLECTIONをすべて置き換えます。事前にバックアップしましたか？")) return;
+    try {
+      const text = await file.text();
+      const result = window.CAEventCollection.importText(text, mode);
+      renderCollection();
+      setCollectionFeedback(`${result.imported}件を読み込みました（無効データ ${result.skipped}件を除外）。現在 ${result.total}件です。`);
+      $("import-collection-file").value = "";
+      $("import-collection-button").disabled = true;
+      updateFavoriteButton();
+    } catch (error) {
+      setCollectionFeedback(error.message || "JSONを読み込めませんでした。");
+    }
+  }
+
+  function applyEventEdits() {
+    if (!currentEvent) return;
+    const title = $("edit-event-title").value.trim();
+    if (!title) {
+      showFeedback("イベント名を入力してください。");
+      $("edit-event-title").focus();
+      return;
+    }
+    currentEvent.title = title.slice(0, 180);
+    currentEvent.subtitle = $("edit-event-subtitle").value.trim().slice(0, 240);
+    currentEvent.tagline = $("edit-event-tagline").value.trim().slice(0, 300);
+    if (!currentEvent.profile) currentEvent.profile = {};
+    currentEvent.profile.date = $("edit-event-date").value.trim().slice(0, 80);
+    if (!currentEvent.profile.venue) currentEvent.profile.venue = {};
+    currentEvent.profile.venue.name = $("edit-event-venue").value.trim().slice(0, 120);
+    currentEvent.profile.concept = $("edit-event-concept").value.trim().slice(0, 1200);
+    currentEvent.profile.performers = $("edit-event-performers").value.split(/\r?\n/).map((name) => name.trim()).filter(Boolean).slice(0, 30);
+    render(currentEvent);
+    $("event-edit-details").open = true;
+    showFeedback("イベント情報を編集しました。保存するには「SAVE TO MY COLLECTION」を押してください。");
   }
 
   function regenerateProfile() {
@@ -416,8 +673,8 @@
     currentEvent.profile = window.CAEventProfile.create(currentEvent);
     renderProfile(currentEvent);
     renderPoster(currentEvent);
-    $("favorite-button").classList.remove("is-saved");
-    $("favorite-button").innerHTML = 'SAVE TO FAVORITES <span>♡</span>';
+    updateFavoriteButton();
+    renderEditFields(currentEvent);
     showFeedback("イベント名はそのままに、開催プロフィールを再生成しました。");
     setStatus("PROFILE RE-GENERATED ✓");
   }
@@ -447,6 +704,7 @@
       $("result-content").hidden = true;
       setStatus("AWAITING GENERATION");
       currentEvent = null;
+      updateFavoriteButton();
     }, 0);
   });
 
@@ -466,5 +724,28 @@
   $("download-poster-png").addEventListener("click", downloadPosterPng);
   $("download-event-logo").addEventListener("click", downloadEventLogo);
   $("copy-poster-prompt").addEventListener("click", copyPosterPrompt);
+  $("apply-event-edits-button").addEventListener("click", applyEventEdits);
+  $("collection-list").addEventListener("click", handleCollectionAction);
+  $("export-collection-button").addEventListener("click", exportCollection);
+  $("choose-import-file-button").addEventListener("click", () => $("import-collection-file").click());
+  $("import-collection-file").addEventListener("change", () => {
+    $("import-collection-button").disabled = !$("import-collection-file").files.length;
+    if ($("import-collection-file").files.length) setCollectionFeedback(`${$("import-collection-file").files[0].name} を選択しました。IMPORT SELECTED FILE を押してください。`);
+  });
+  $("import-collection-button").addEventListener("click", importCollection);
+  $("clear-collection-button").addEventListener("click", () => {
+    const count = window.CAEventCollection.getAll().length;
+    if (!count) { setCollectionFeedback("コレクションはすでに空です。"); return; }
+    if (!window.confirm(`保存済みイベント${count}件をすべて削除します。必要な場合は先にJSONバックアップを保存してください。`)) return;
+    window.CAEventCollection.clear();
+    renderCollection();
+    updateFavoriteButton();
+    setCollectionFeedback("MY COLLECTIONを空にしました。");
+  });
+  window.addEventListener("ca-collection-updated", () => {
+    renderCollection();
+    updateFavoriteButton();
+  });
   updateLevel();
+  renderCollection();
 })();
