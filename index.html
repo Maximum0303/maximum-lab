@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Maximum Lab — Webの試作・実験・試験公開プロジェクト">
+<title>Maximum Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131c30;--line:#293651;--text:#f4f6fb;--muted:#a7b2c7;--accent:#8eb8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#1c2b48 0,#0b1020 48%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+main{width:min(960px,calc(100% - 36px));margin:0 auto;padding:64px 0}
+.kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(42px,8vw,72px);letter-spacing:-.055em;line-height:1;margin:15px 0 16px}
+.lead{font-size:clamp(15px,2vw,18px);line-height:1.9;color:var(--muted);max-width:680px;margin:0}
+.section{margin-top:54px}.section h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#c2cce0;margin:0 0 16px}
+.card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(25,38,62,.96),rgba(15,24,42,.94));text-decoration:none;color:inherit;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);border-color:#6386bb}.tag{display:inline-block;border:1px solid #3d5376;border-radius:99px;padding:5px 10px;color:#c5d8fb;font-size:11px;letter-spacing:.05em}
+.card h3{font-size:22px;margin:12px 0 7px}.card p{font-size:14px;line-height:1.7;color:var(--muted);margin:0;max-width:620px}.arrow{font-size:28px;color:var(--accent);flex:none}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:18px;color:#8290a9;font-size:12px;line-height:1.7}
+@media(max-width:600px){main{padding:44px 0}.card{padding:18px}.card h3{font-size:19px}.arrow{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Personal experiment & prototype space</div>
+  <h1>Maximum Lab</h1>
+  <p class="lead">Webの試作、実験的なツール、制作途中のアイデアを形にして公開するための小さなラボです。ここにあるものは、動作検証や試験公開を目的としています。</p>
+  <section class="section">
+    <h2>Projects / 試作・実験</h2>
+    <a class="card" href="./projects/chage-aska-3d-logo/">
+      <div>
+        <span class="tag">3D / WEBGL / EXPERIMENT</span>
+        <h3>CHAGE AND ASKA — 3D Logo Viewer</h3>
+        <p>立体化したロゴをブラウザ上で回転・拡大縮小。クローム、ゴールド、ブラックの仕上げと光の演出を試せます。</p>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+  <footer>Maximum Lab is an experimental project space. Content may change or be removed without notice.<br>掲載物は試作・技術検証を目的としたもので、各名称・ロゴ等の権利はそれぞれの権利者に帰属します。</footer>
+</main>
+</body>
+</html>
