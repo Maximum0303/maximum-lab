@@ -211,7 +211,7 @@
       const copy = document.createElement("div");
       copy.className = "setlist-track-copy";
       addTextElement(copy, "strong", "setlist-song-title", song.title);
-      addTextElement(copy, "span", "setlist-song-meta", `${song.artistLabel} · ${song.year} · ${song.release}`);
+      addTextElement(copy, "span", "setlist-song-meta", `${song.artistLabel} · ${song.year || "年不詳"} · ${song.release || "収録作品不詳"} · ${song.recordingCount || 0}収録記録`);
       row.appendChild(copy);
       const tags = document.createElement("span");
       tags.className = "song-tags";
@@ -242,7 +242,8 @@
     const playableCount = typeof library.getPlayableCount === "function" ? library.getPlayableCount() : library.songs.length;
     const instrumentalCount = typeof library.getInstrumentalCount === "function" ? library.getInstrumentalCount() : library.songs.length - playableCount;
     const uniqueCount = typeof library.getUniqueCompositionCount === "function" ? library.getUniqueCompositionCount() : library.songs.length;
-    $("song-library-count").textContent = `${library.songs.length} RECORDS / ${uniqueCount} SONGS / ${instrumentalCount} INST`;
+    const recordingCount = typeof library.getRecordingCount === "function" ? library.getRecordingCount() : library.songs.length;
+    $("song-library-count").textContent = `${uniqueCount} SONGS / ${recordingCount} RECORDINGS / ${instrumentalCount} INST`;
     $("setlist-summary").textContent = `全${setlist.trackCount}曲 / 本編${setlist.mainCount}曲 + アンコール${setlist.encoreCount}曲`;
     $("setlist-duration").textContent = `約${setlist.estimatedShowLabel}`;
     $("setlist-duration-note").textContent = `楽曲分 約${setlist.estimatedSongMinutes}分 + MC・転換 約${setlist.mcAndTransitionMinutes}分`;
@@ -253,7 +254,7 @@
     const genreNote = setlist.genre && setlist.genre !== "all" ? `ジャンル：${setlist.genreLabel}。` : "ジャンル指定なし。";
     const arrangementNote = setlist.arrangement && setlist.arrangement !== "all" ? `編成：${setlist.arrangementLabel}。` : "";
     const instrumentalNote = setlist.includeInstrumentals ? "インスト曲を候補に含めています。" : "インスト曲は通常選曲から除外しています。";
-    $("setlist-disclaimer").textContent = `${setlist.artistScope} / ${setlist.styleLabel}。${genreNote}${arrangementNote}${setlist.durationNote} ${instrumentalNote}追加曲のジャンル・曲調・編成は未確認が多いため、下のSONG TAG EDITORで確認・修正できます。収録データは個人保有カタログを基に整理したもので、公式ディスコグラフィーの完全収録を保証しません。${setlist.disclaimer}`;
+    $("setlist-disclaimer").textContent = `${setlist.artistScope} / ${setlist.styleLabel}。${genreNote}${arrangementNote}${setlist.durationNote} ${instrumentalNote}楽曲データは通常のCD Album／Singleを基準に整理し、SAMPLER・店頭演奏用・放送／販促盤・カラオケ等は通常選曲から除外しています。ジャンル・曲調・編成は既存タグと作品情報等に基づく仮分類を含むため、下のSONG TAG EDITORで確認・修正できます。公式ディスコグラフィーの完全収録を保証しません。${setlist.disclaimer}`;
   }
 
   function regenerateSetlist() {
@@ -281,7 +282,8 @@
     if (!list || !window.CA_EVENT_SONGS || !window.CASongMetadata) return;
     const query = ($("song-meta-search").value || "").trim().toLowerCase();
     const artistFilter = $("song-meta-artist").value;
-    const songs = window.CA_EVENT_SONGS.getSongs();
+    const rawSongs = window.CA_EVENT_SONGS.getSongs();
+    const songs = window.CASongMetadata.getAll(rawSongs);
     const filtered = songs.filter((song) => {
       if (artistFilter !== "all" && song.artist !== artistFilter) return false;
       if (!query) return true;
@@ -311,7 +313,7 @@
       const info = document.createElement("div");
       info.className = "song-meta-info";
       addTextElement(info, "strong", "", song.title);
-      addTextElement(info, "span", "", `${song.artistLabel} · ${song.year} · ${song.release}`);
+      addTextElement(info, "span", "", `${song.artistLabel} · ${song.year || "年不詳"} · ${song.release || "収録作品不詳"} · ${song.recordingCount || 0}収録記録`);
       const selects = document.createElement("div");
       selects.className = "song-meta-selects";
       selects.appendChild(makeSelect("genre", labels, song.genre, song.id));
@@ -330,13 +332,14 @@
     const genreCounts = songs.reduce((counts, song) => { counts[song.genre] = (counts[song.genre] || 0) + 1; return counts; }, {});
     const remaining = Math.max(0, filtered.length - visibleSongs.length);
     const showingNote = remaining ? ` · FIRST ${visibleSongs.length} SHOWN — SEARCH TO NARROW` : "";
-    $("song-meta-count").textContent = `${filtered.length} MATCHES / ${songs.length} RECORDS · ${window.CA_EVENT_SONGS.getUniqueCompositionCount()} SONGS · ${instrumentalCount} INSTRUMENTAL · ${karaokeCount} KARAOKE (EXCLUDED) · ${Object.keys(genreCounts).length} GENRE LABELS · ${window.CASongMetadata.getOverrideCount()} CUSTOMIZED${showingNote}`;
+    const recordingCount = window.CA_EVENT_SONGS.getRecordingCount();
+    $("song-meta-count").textContent = `${filtered.length} MATCHES / ${songs.length} SONGS · ${recordingCount} RECORDINGS · ${instrumentalCount} INSTRUMENTAL · ${karaokeCount} KARAOKE (EXCLUDED) · ${Object.keys(genreCounts).length} GENRE LABELS · ${window.CASongMetadata.getOverrideCount()} CUSTOMIZED${showingNote}`;
     const undoButton = $("undo-song-meta-reset-button");
     if (undoButton) undoButton.disabled = !window.CASongMetadata.canUndoReset();
     const instrumentals = window.CA_EVENT_SONGS.getInstrumentalCount();
     const uniqueCount = window.CA_EVENT_SONGS.getUniqueCompositionCount();
     const libraryBadge = $("song-library-count");
-    if (libraryBadge) libraryBadge.textContent = `${songs.length} RECORDS / ${uniqueCount} SONGS / ${instrumentals} INST`;
+    if (libraryBadge) libraryBadge.textContent = `${uniqueCount} SONGS / ${recordingCount} RECORDINGS / ${instrumentals} INST`;
   }
 
   function handleSongMetadataChange(event) {
@@ -881,7 +884,8 @@
   $("choose-song-meta-file-button").addEventListener("click", () => $("song-meta-import-file").click());
   $("song-meta-import-file").addEventListener("change", importSongMetadata);
   $("reset-song-meta-button").addEventListener("click", () => {
-    if (!window.confirm("手動で変更した分類を、今回収録した923レコードの仮分類ベースラインに戻します。現在のカスタム分類はUNDOで1回だけ復元できます。続けますか？")) return;
+    const baselineCount = window.CA_EVENT_SONGS?.songs?.length || 0;
+    if (!window.confirm(`手動で変更した分類を、今回の${baselineCount}曲の初期分類ベースラインに戻します。現在のカスタム分類はUNDOで1回だけ復元できます。続けますか？`)) return;
     window.CASongMetadata.resetAll();
     renderSongMetadataEditor();
     if (currentEvent) renderSetlist(currentEvent);

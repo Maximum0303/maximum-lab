@@ -1,4 +1,4 @@
-/* C&A EVENT GENERATOR — editable song metadata v0.6.1 */
+/* C&A EVENT GENERATOR — editable song metadata v0.6.2 */
 (function () {
   "use strict";
 
@@ -44,9 +44,22 @@
 
   let overrides = readOverrides();
 
+  function resolveBase(songId) {
+    const songs = window.CA_EVENT_SONGS?.songs || [];
+    return songs.find((item) => item.id === songId || (item.legacyIds || []).includes(songId)) || null;
+  }
+
+  function patchesFor(song) {
+    const merged = {};
+    // Legacy IDs allow tag backups from earlier catalog versions to survive title/artist corrections.
+    (song.legacyIds || []).forEach((id) => Object.assign(merged, overrides[id] || {}));
+    Object.assign(merged, overrides[song.id] || {});
+    return merged;
+  }
+
   function decorate(song) {
     if (!song) return song;
-    const patch = overrides[song.id] || {};
+    const patch = patchesFor(song);
     const merged = { ...song, ...patch };
     merged.genreLabel = GENRES[merged.genre] || GENRES.unknown;
     merged.energyLabel = ENERGY[merged.energy] || "未設定";
@@ -62,26 +75,45 @@
 
   function get(song) {
     if (!song) return song;
-    const base = window.CA_EVENT_SONGS?.songs?.find((item) => item.id === song.id);
-    return decorate(base ? { ...base, ...song } : song);
+    const base = resolveBase(song.id);
+    if (!base) return decorate(song);
+    return decorate({
+      ...base,
+      ...song,
+      id: base.id,
+      legacyIds: base.legacyIds || [],
+      recordings: base.recordings,
+      recordingCount: base.recordingCount
+    });
   }
 
   function update(songId, patch) {
     if (typeof songId !== "string" || !songId) throw new Error("曲IDがありません。");
+    const base = resolveBase(songId);
+    const canonicalId = base?.id || songId;
     const safe = {};
     if (patch.genre && Object.prototype.hasOwnProperty.call(GENRES, patch.genre)) safe.genre = patch.genre;
     if (patch.energy && Object.prototype.hasOwnProperty.call(ENERGY, patch.energy)) safe.energy = patch.energy;
     if (patch.arrangement && Object.prototype.hasOwnProperty.call(ARRANGEMENTS, patch.arrangement)) safe.arrangement = patch.arrangement;
-    overrides[songId] = { ...(overrides[songId] || {}), ...safe };
+    // Fold any older alias overrides into the current canonical song ID, then save once.
+    const previous = {};
+    (base?.legacyIds || []).forEach((id) => Object.assign(previous, overrides[id] || {}));
+    overrides[canonicalId] = { ...previous, ...(overrides[canonicalId] || {}), ...safe };
+    (base?.legacyIds || []).forEach((id) => { delete overrides[id]; });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides));
-    window.dispatchEvent(new CustomEvent("ca-song-metadata-updated", { detail: { songId } }));
-    return overrides[songId];
+    window.dispatchEvent(new CustomEvent("ca-song-metadata-updated", { detail: { songId: canonicalId } }));
+    return overrides[canonicalId];
   }
 
   function resetOne(songId) {
+    const base = resolveBase(songId);
     delete overrides[songId];
+    if (base) {
+      delete overrides[base.id];
+      (base.legacyIds || []).forEach((id) => { delete overrides[id]; });
+    }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides));
-    window.dispatchEvent(new CustomEvent("ca-song-metadata-updated", { detail: { songId } }));
+    window.dispatchEvent(new CustomEvent("ca-song-metadata-updated", { detail: { songId: base?.id || songId } }));
   }
 
   function resetAll() {
@@ -147,6 +179,7 @@
   }
 
   window.CASongMetadata = {
+    version: "0.6.2",
     genres: GENRES,
     arrangements: ARRANGEMENTS,
     energy: ENERGY,

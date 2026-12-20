@@ -1,4 +1,4 @@
-/* C&A EVENT GENERATOR — setlist engine v0.6.1 */
+/* C&A EVENT GENERATOR — setlist engine v0.6.2 */
 (function () {
   "use strict";
 
@@ -100,9 +100,10 @@
   }
 
   function getPool(event) {
-    const songs = typeof library.getSongs === "function" ? library.getSongs() : library.songs;
-    // Karaoke entries are cataloged for reference, but should never enter the concert setlist pool.
-    const playable = songs.filter((song) => !song.isKaraoke);
+    const rawSongs = typeof library.getSongs === "function" ? library.getSongs() : library.songs;
+    const songs = window.CASongMetadata ? window.CASongMetadata.getAll(rawSongs) : rawSongs;
+    // Promo/sample/Karaoke items are not present in the clean source, and are guarded here too.
+    const playable = songs.filter((song) => !song.isKaraoke && !song.isExcludedFromSetlist);
     if (event.artistKey === "allstars") return playable.filter((song) => ARTISTS.includes(song.artist));
     return playable.filter((song) => song.artist === event.artistKey);
   }
