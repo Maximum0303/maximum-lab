@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="CHAGE and ASKA、CHAGE、ASKA、MULTI MAXの世界から架空のライブ・イベント名を生み出すジェネレーター。">
+  <title>C&A EVENT GENERATOR | Maximum Lab</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="data/catalog.js" defer></script>
+  <script src="assets/js/generator.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="lab-mark" href="#top" aria-label="Maximum Lab トップ">
+      <span class="lab-mark-icon">M</span>
+      <span><strong>MAXIMUM LAB</strong><small>IDEAS, EXPERIMENTS & LITTLE CREATIONS</small></span>
+    </a>
+    <div class="header-right">
+      <span class="version-pill">EXPERIMENT 001 <b>v0.1.0</b></span>
+      <a class="back-link" href="#about">ABOUT <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> MAXIMUM LAB / SPECIAL PROJECT</p>
+        <h1>C&amp;A EVENT<br><em>GENERATOR</em></h1>
+        <p class="hero-lead">夢のライブを、あなたの手でプロデュース。</p>
+        <p class="hero-description">CHAGE and ASKA、CHAGE、ASKA、MULTI MAX。<br class="desktop-only">音楽の世界から、まだ存在しないイベントを生み出そう。</p>
+        <a class="hero-cta" href="#generator">CREATE YOUR EVENT <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="青と金色の光が交差するステージをイメージした抽象的なグラフィック">
+        <div class="art-orbit orbit-a"></div>
+        <div class="art-orbit orbit-b"></div>
+        <div class="art-beam beam-a"></div>
+        <div class="art-beam beam-b"></div>
+        <div class="art-core"><span>CA</span><small>THE STAGE IS YOURS</small></div>
+        <div class="art-caption">IMAGINE<br>THE STAGE.</div>
+        <div class="art-coordinate">43°03' N / 141°21' E</div>
+      </div>
+    </section>
+
+    <section class="generator-section" id="generator">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / GENERATOR</p>
+          <h2>イベントをプロデュースする</h2>
+          <p class="section-subtitle">条件を選んで GENERATE。設定を変えずに何度でも引き直せます。</p>
+        </div>
+        <div class="live-indicator"><span></span> READY TO CREATE</div>
+      </div>
+
+      <div class="workspace">
+        <form class="control-panel" id="event-form">
+          <div class="panel-title-row">
+            <div><span class="panel-index">A.</span><h3>GENERATION SETTINGS</h3></div>
+            <button class="text-button" type="reset" id="reset-button">RESET ↺</button>
+          </div>
+
+          <div class="field-group">
+            <label for="artist">ARTIST / PROJECT <span>対象アーティスト</span></label>
+            <select id="artist" name="artist">
+              <option value="all">ALL — すべて</option>
+              <option value="ca">CHAGE and ASKA</option>
+              <option value="chage">CHAGE</option>
+              <option value="aska">ASKA</option>
+              <option value="multimax">MULTI MAX</option>
+              <option value="allstars">ALL STARS — 夢の共演</option>
+            </select>
+          </div>
+
+          <div class="field-grid two-col">
+            <div class="field-group">
+              <label for="event-type">EVENT TYPE <span>イベント種別</span></label>
+              <select id="event-type" name="eventType">
+                <option value="all">ALL — おまかせ</option>
+                <option value="live">SPECIAL LIVE</option>
+                <option value="tour">TOUR</option>
+                <option value="festival">FESTIVAL</option>
+                <option value="anniversary">ANNIVERSARY</option>
+                <option value="special">SPECIAL PROJECT</option>
+                <option value="fan">FAN EVENT</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="style">NAMING STYLE <span>ネーミング傾向</span></label>
+              <select id="style" name="style">
+                <option value="mix">RANDOM MIX</option>
+                <option value="official">OFFICIAL — 正統派</option>
+                <option value="dramatic">DRAMATIC — 壮大</option>
+                <option value="playful">PLAYFUL — 遊び心</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-grid two-col">
+            <div class="field-group">
+              <label for="language">LANGUAGE <span>言語</span></label>
+              <select id="language" name="language">
+                <option value="mix">MIX — おまかせ</option>
+                <option value="ja">日本語</option>
+                <option value="en">ENGLISH</option>
+                <option value="hybrid">和洋折衷</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="scale">VENUE SCALE <span>イベント規模</span></label>
+              <select id="scale" name="scale">
+                <option value="all">ALL — おまかせ</option>
+                <option value="hall">ホール</option>
+                <option value="arena">アリーナ</option>
+                <option value="dome">ドーム</option>
+                <option value="outdoor">野外・フェス</option>
+                <option value="small">ライブハウス・小規模</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="theme">WORKS THEME <span>作品・時代のモチーフ</span></label>
+            <select id="theme" name="theme">
+              <option value="random">指定なし — ランダム</option>
+              <optgroup label="CHAGE and ASKA">
+                <option value="big-tree">BIG TREE</option>
+                <option value="pride">PRIDE</option>
+                <option value="red-hill">RED HILL</option>
+                <option value="guys">GUYS</option>
+                <option value="say-yes">SAY YES</option>
+                <option value="yah-yah-yah">YAH YAH YAH</option>
+                <option value="on-your-mark">On Your Mark</option>
+              </optgroup>
+              <optgroup label="CHAGE / MULTI MAX">
+                <option value="multi-max">MULTI MAX</option>
+                <option value="windy-road">WINDY ROAD</option>
+                <option value="many-happy">Many Happy Returns</option>
+              </optgroup>
+              <optgroup label="ASKA">
+                <option value="id">ID</option>
+                <option value="uni-verse">UNI-VERSE</option>
+                <option value="晴天">晴天を誉めるなら夕暮れを待て</option>
+                <option value="月が近づけば">月が近づけば少しはましだろう</option>
+              </optgroup>
+              <optgroup label="ERA / CONCEPT">
+                <option value="80s">1980年代の空気感</option>
+                <option value="90s">1990年代の空気感</option>
+                <option value="anniversary">アニバーサリー</option>
+                <option value="future">未来・新章</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="custom-keyword">CUSTOM KEYWORD <span>自由なキーワード（任意）</span></label>
+            <input id="custom-keyword" name="customKeyword" type="text" maxlength="30" placeholder="例：函館、50th、星空、再会">
+          </div>
+
+          <div class="field-group imagination-field">
+            <div class="range-heading"><label for="imagination">IMAGINATION LEVEL <span>妄想度</span></label><output id="imagination-value" for="imagination">3 — ちょっと夢がある</output></div>
+            <input type="range" id="imagination" name="imagination" min="1" max="5" step="1" value="3">
+            <div class="range-labels"><span>現実的</span><span>夢の限界突破</span></div>
+          </div>
+
+          <button class="generate-button" type="submit"><span class="generate-icon">✳</span> GENERATE EVENT <span class="button-arrow">↗</span></button>
+          <p class="panel-footnote">生成されるイベント・開催情報はすべて架空の設定です。</p>
+        </form>
+
+        <section class="result-panel" aria-live="polite" aria-atomic="true">
+          <div class="result-topline"><div><span class="panel-index">B.</span><h3>YOUR GENERATED EVENT</h3></div><span class="result-status" id="result-status">AWAITING GENERATION</span></div>
+          <div class="result-empty" id="result-empty">
+            <div class="empty-symbol"><span>✳</span></div>
+            <p class="empty-kicker">THE NEXT STORY STARTS HERE</p>
+            <h3>まだ見ぬステージを、<br>ここから。</h3>
+            <p>左の条件を選んで、<br>GENERATE EVENT を押してください。</p>
+          </div>
+          <div class="result-content" id="result-content" hidden>
+            <div class="result-artwork" id="result-artwork">
+              <div class="result-art-glow"></div>
+              <div class="result-art-top"><span id="result-artist-label">CHAGE and ASKA</span><span>FICTIONAL EVENT</span></div>
+              <div class="result-art-title-wrap">
+                <p id="result-type-label">SPECIAL LIVE</p>
+                <h2 id="result-title">THE ETERNAL JOURNEY</h2>
+                <h3 id="result-subtitle">時を越えて、まだ見ぬ未来へ。</h3>
+              </div>
+              <div class="result-art-bottom"><span id="result-scale-label">ARENA / DOME TOUR</span><span>MAXIMUM LAB</span></div>
+            </div>
+            <div class="result-meta">
+              <span class="meta-chip" id="result-style-chip">DRAMATIC</span>
+              <span class="meta-chip" id="result-theme-chip">ORIGINAL CONCEPT</span>
+              <span class="meta-chip" id="result-level-chip">IMAGINATION 3/5</span>
+            </div>
+            <div class="tagline-block"><span class="detail-label">CATCHPHRASE</span><p id="result-tagline"></p></div>
+            <div class="result-actions">
+              <button class="secondary-button" id="copy-button" type="button">COPY TITLE <span>▣</span></button>
+              <button class="secondary-button" id="favorite-button" type="button">SAVE TO FAVORITES <span>♡</span></button>
+              <button class="reroll-button" id="reroll-button" type="button">RE-GENERATE ↻</button>
+            </div>
+            <p class="saved-feedback" id="saved-feedback" role="status"></p>
+          </div>
+          <div class="result-footer"><span>MAXIMUM LAB / C&amp;A EVENT GENERATOR</span><span>01 — NAME GENERATION</span></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <div class="section-heading compact-heading">
+        <div><p class="eyebrow">02 / HOW TO PLAY</p><h2>遊び方は、シンプル。</h2></div>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card"><span>01</span><div class="step-icon">☷</div><h3>SELECT</h3><p>アーティストやイベントの条件を選択。</p></article>
+        <article class="step-card"><span>02</span><div class="step-icon">✳</div><h3>GENERATE</h3><p>ボタンひとつで架空イベント名を生成。</p></article>
+        <article class="step-card"><span>03</span><div class="step-icon">♡</div><h3>SAVE</h3><p>お気に入りのタイトルを保存して楽しもう。</p></article>
+      </div>
+    </section>
+
+    <section class="roadmap-section">
+      <div class="section-heading compact-heading"><div><p class="eyebrow">03 / DEVELOPMENT ROADMAP</p><h2>これから広がる機能。</h2></div></div>
+      <div class="roadmap-list">
+        <div class="roadmap-item current"><span class="roadmap-version">v0.1.0</span><div><strong>イベント名ジェネレーター</strong><p>アーティスト・ジャンル・作品モチーフからイベント名を生成。</p></div><span class="roadmap-state">CURRENT</span></div>
+        <div class="roadmap-item"><span class="roadmap-version">v0.2.0</span><div><strong>イベントプロフィール</strong><p>開催日・会場・出演者・コンセプトなどを自動設定。</p></div><span class="roadmap-state">PLANNED</span></div>
+        <div class="roadmap-item"><span class="roadmap-version">v0.3.0</span><div><strong>セットリストメーカー</strong><p>アーティスト別の楽曲データから架空のセットリストを作成。</p></div><span class="roadmap-state">PLANNED</span></div>
+        <div class="roadmap-item"><span class="roadmap-version">v0.4.0</span><div><strong>POSTER STUDIO</strong><p>イベントロゴ・ポスターのデザインと画像書き出し。</p></div><span class="roadmap-state">PLANNED</span></div>
+        <div class="roadmap-item"><span class="roadmap-version">v0.5.0</span><div><strong>MY COLLECTION</strong><p>イベントの編集・お気に入り・データのバックアップ。</p></div><span class="roadmap-state">PLANNED</span></div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <p class="eyebrow">ABOUT THIS PROJECT</p>
+      <h2>これは、ファンの想像力を<br>楽しむための実験です。</h2>
+      <p>本アプリが生成するイベント名・公演内容・開催情報は、すべて架空のものです。CHAGE and ASKA、CHAGE、ASKA、MULTI MAXおよび各作品名等は、アーティスト・作品を識別するために使用しています。本アプリは公式企画・公認サービスではありません。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v0.1.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
+</body>
+</html>
