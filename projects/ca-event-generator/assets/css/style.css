@@ -512,3 +512,16 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
 .setlist-instrumental-check { display: flex !important; flex-direction: row !important; align-items: center; gap: 8px !important; min-height: 37px; margin: 0 !important; color: #c5d2e1 !important; font: 9px var(--sans) !important; letter-spacing: 0 !important; cursor: pointer; }
 .setlist-instrumental-check input { width: 14px; height: 14px; accent-color: var(--blue); }
 .song-library-count { white-space: nowrap; }
+
+
+/* Live-flow note for the structured setlist sequence */
+.setlist-flow-note {
+  margin: 18px 0 14px;
+  padding: 12px 15px;
+  border-left: 2px solid var(--accent, #8ebaff);
+  border-radius: 0 8px 8px 0;
+  background: rgba(110, 155, 210, .08);
+  color: var(--text-muted, #a5b2c8);
+  font-size: 12px;
+  line-height: 1.8;
+}

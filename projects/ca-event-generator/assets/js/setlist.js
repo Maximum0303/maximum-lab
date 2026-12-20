@@ -87,16 +87,106 @@
     return shuffle(picked);
   }
 
+  // Shape the main set like a live concert: explosive opening, sustained lift,
+  // a focused ballad section, a second wind, a climax, then a memorable closer.
+  // The encore remains a separate, freely shuffled section.
   function orderMainSet(selected, style) {
     if (selected.length <= 2) return shuffle(selected);
-    const openerPool = selected.filter((song) => song.roles.includes("opener") || song.energy === "high");
-    const opener = weightedPick(openerPool.length ? openerPool : selected, style) || selected[0];
-    const afterOpener = selected.filter((song) => song.id !== opener.id);
-    const closerPool = afterOpener.filter((song) => song.roles.includes("finale"));
-    const signaturePool = afterOpener.filter((song) => song.tier === "signature");
-    const closer = weightedPick(closerPool.length ? closerPool : signaturePool.length ? signaturePool : afterOpener, style) || afterOpener[afterOpener.length - 1];
-    const middle = shuffle(afterOpener.filter((song) => song.id !== closer.id));
-    return [opener, ...middle, closer];
+
+    const remaining = [...selected];
+    const ordered = [];
+
+    function take(preferred, count, fallback = remaining) {
+      const availablePreferred = preferred.filter((song) => remaining.some((item) => selectionKey(item) === selectionKey(song)));
+      const picked = draw(availablePreferred.length ? availablePreferred : fallback, count, style);
+      picked.forEach((song) => {
+        const index = remaining.findIndex((item) => selectionKey(item) === selectionKey(song));
+        if (index >= 0) remaining.splice(index, 1);
+        ordered.push(song);
+      });
+      // If a preferred category is too small, fill the section from the remaining pool.
+      const missing = count - picked.length;
+      if (missing > 0 && remaining.length) {
+        const extra = draw(remaining, missing, style);
+        extra.forEach((song) => {
+          const index = remaining.findIndex((item) => selectionKey(item) === selectionKey(song));
+          if (index >= 0) remaining.splice(index, 1);
+          ordered.push(song);
+        });
+      }
+    }
+
+    const total = selected.length;
+    const availableBallads = selected.filter((song) => song.energy === "ballad" || song.genre === "ballad").length;
+    const balladCount = Math.min(availableBallads, Math.max(1, Math.round(total * 0.22)), Math.max(1, total - 4));
+    const nonBalladMiddle = total - balladCount - 2; // opener + main-set closer
+    const earlyCount = Math.max(1, Math.round(nonBalladMiddle * 0.38));
+    const rebuildCount = Math.max(1, Math.round(nonBalladMiddle * 0.30));
+    const climaxCount = Math.max(1, nonBalladMiddle - earlyCount - rebuildCount);
+
+    const high = remaining.filter((song) => song.energy === "high");
+    const mid = remaining.filter((song) => song.energy === "mid");
+    const ballads = remaining.filter((song) => song.energy === "ballad" || song.genre === "ballad");
+
+    // 1. Opening: choose a designated opener first, otherwise a high-energy song.
+    const openerPool = remaining.filter((song) => song.roles.includes("opener") || song.energy === "high");
+    take(openerPool, 1);
+
+    // 2. Keep the early momentum with upbeat and mid-tempo songs.
+    take(remaining.filter((song) => song.energy === "high" || song.energy === "mid"), earlyCount);
+
+    // 3. A deliberate ballad corner, kept together rather than scattered.
+    take(remaining.filter((song) => song.energy === "ballad" || song.genre === "ballad"), balladCount);
+
+    // 4. Bring the room back up, then build toward the peak.
+    take(remaining.filter((song) => song.energy === "mid" || song.energy === "high"), rebuildCount);
+    take(remaining.filter((song) => song.energy === "high"), climaxCount);
+
+    // 5. Main-set finale: prefer a designated finale, then a signature song.
+    const finalePool = remaining.filter((song) => song.roles.includes("finale"));
+    const signaturePool = remaining.filter((song) => song.tier === "signature");
+    take(finalePool.length ? finalePool : signaturePool.length ? signaturePool : remaining, 1);
+
+    // Safety fill for small or unusually filtered pools; never lose a selected track.
+    if (remaining.length) ordered.push(...shuffle(remaining));
+    return ordered.slice(0, total);
+  }
+
+  function ensureBalladCorner(selection, pool, style) {
+    if (["upbeat", "midtempo", "ballads"].includes(style) || selection.length < 7) return selection;
+
+    const target = Math.min(3, Math.max(1, Math.round(selection.length * 0.22)));
+    const isBallad = (song) => song.energy === "ballad" || song.genre === "ballad";
+    const current = selection.filter(isBallad).length;
+    if (current >= target) return selection;
+
+    const used = new Set(selection.map(selectionKey));
+    const candidates = pool.filter((song) => isBallad(song) && !used.has(selectionKey(song)));
+    const additions = draw(candidates, target - current, style);
+    if (!additions.length) return selection;
+
+    const result = [...selection];
+    additions.forEach((song) => {
+      // Preserve designated opener/finale candidates where possible; replace a mid-tempo
+      // track first so the overall energy profile remains balanced.
+      let replaceIndex = -1;
+      for (let i = result.length - 1; i >= 0; i -= 1) {
+        const item = result[i];
+        if (!isBallad(item) && !item.roles.includes("opener") && !item.roles.includes("finale") && item.energy === "mid") {
+          replaceIndex = i;
+          break;
+        }
+      }
+      if (replaceIndex < 0) {
+        replaceIndex = result.findIndex((item) => !isBallad(item) && !item.roles.includes("opener") && !item.roles.includes("finale"));
+      }
+      if (replaceIndex >= 0) {
+        used.delete(selectionKey(result[replaceIndex]));
+        result[replaceIndex] = song;
+        used.add(selectionKey(song));
+      }
+    });
+    return result;
   }
 
   function getPool(event) {
@@ -174,6 +264,7 @@
       throw new Error("条件に合う未選曲の曲が不足しました。曲数を減らすか条件を緩めてください。");
     }
 
+    mainSelection = ensureBalladCorner(mainSelection, pool, style);
     const mainSet = orderMainSet(mainSelection, style);
     const encore = shuffle(encoreSelection);
     const allSongs = [...mainSet, ...encore];
