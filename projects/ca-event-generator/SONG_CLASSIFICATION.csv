@@ -1,0 +1,924 @@
+﻿ID,Artist,Title,Year,Release,Genre,Genre confidence,Energy,Energy confidence,Arrangement,Arrangement confidence,Instrumental,Karaoke,Classification basis
+ca-lib-1d0bf8b285,CHAGE and ASKA,あとまわし,1979,ひとり咲き,フォーク／ニューミュージック,low,mid,low,バンドサウンド（推定）,low,False,False,初期活動期のアルバム文脈から推定
+ca-001,CHAGE and ASKA,ひとり咲き,1979,SINGLE,フォーク／ニューミュージック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-002,CHAGE and ASKA,万里の河,1980,熱風 / SINGLE,フォーク／ニューミュージック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-b7ee3c904e,CHAGE and ASKA,冬に置きざり,1980,風舞,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「風舞」の作品傾向から推定
+ca-lib-f3c3475012,CHAGE and ASKA,冬の夜,1980,風舞,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「風舞」の作品傾向から推定
+ca-lib-ac18539381,CHAGE and ASKA,夏は過ぎて,1980,風舞,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「風舞」の作品傾向から推定
+ca-lib-fc63d9beb6,CHAGE and ASKA,夢から夢へ,1980,風舞,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「風舞」の作品傾向から推定
+ca-lib-761aff978a,CHAGE and ASKA,幻夜,1980,万里の河,フォーク／ニューミュージック,low,mid,low,バンドサウンド（推定）,low,False,False,初期活動期のアルバム文脈から推定
+ca-lib-c40cdd8a0a,CHAGE and ASKA,御意見無用,1980,風舞,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「風舞」の作品傾向から推定
+ca-lib-a49aba78f0,CHAGE and ASKA,流恋情歌,1980,風舞,フォーク／ニューミュージック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-1d49bbdfce,CHAGE and ASKA,私の愛した人,1980,風舞,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「風舞」の作品傾向から推定
+ca-lib-313a8a967e,CHAGE and ASKA,終章(エピローグ)~追想の主題,1980,風舞,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「風舞」の作品傾向から推定
+ca-lib-4968482d65,CHAGE and ASKA,追想 <Instrumental>,1980,風舞,フォーク／ニューミュージック,medium,mid,low,電子音・シンセ主体（推定）,low,True,False,収録アルバム「風舞」の作品傾向から推定
+ca-lib-3518aedc62,CHAGE and ASKA,風舞,1980,風舞,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「風舞」の作品傾向から推定
+ca-lib-f6644e9252,CHAGE and ASKA,あばんぎゃるど,1981,熱風,フォーク／ニューミュージック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-36fc4be16a,CHAGE and ASKA,お・や・す・み,1981,熱風,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-eba61ab41b,CHAGE and ASKA,この恋おいらのからまわり,1981,熱風,フォーク／ニューミュージック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-b09b19c11f,CHAGE and ASKA,嘘,1981,熱風,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「熱風」の作品傾向から推定
+ca-lib-5b31a952b1,CHAGE and ASKA,小倉祇園太鼓~THE夏祭り'81<Introduction>,1981,ライブ・イン・田園コロシアム 完全収録盤 ～二人がチャゲ&飛鳥になった日～,フォーク／ニューミュージック,low,mid,low,バンドサウンド（推定）,low,False,False,初期活動期のアルバム文脈から推定
+ca-lib-ed503aa40e,CHAGE and ASKA,悲炎,1981,熱風,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「熱風」の作品傾向から推定
+ca-lib-ff349b3e06,CHAGE and ASKA,放浪人(TABIBITO),1981,放浪人,フォーク／ニューミュージック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-112ee3b79e,CHAGE and ASKA,放浪人~TABIBITO~,1981,ライブ・イン・田園コロシアム 完全収録盤 ～二人がチャゲ&飛鳥になった日～,フォーク／ニューミュージック,low,mid,low,バンドサウンド（推定）,low,False,False,初期活動期のアルバム文脈から推定
+ca-lib-c219af7641,CHAGE and ASKA,歌いつづける,1981,ライブ・イン・田園コロシアム 完全収録盤 ～二人がチャゲ&飛鳥になった日～,フォーク／ニューミュージック,low,mid,low,バンドサウンド（推定）,low,False,False,初期活動期のアルバム文脈から推定
+ca-lib-f0503978c1,CHAGE and ASKA,水面の静 <Instrumental>,1981,熱風,フォーク／ニューミュージック,medium,mid,low,電子音・シンセ主体（推定）,low,True,False,収録アルバム「熱風」の作品傾向から推定
+ca-lib-5400398898,CHAGE and ASKA,熱風,1981,熱風,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「熱風」の作品傾向から推定
+ca-003,CHAGE and ASKA,男と女,1981,SINGLE,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-7ecc8e783b,CHAGE and ASKA,真夏の国境,1981,ライブ・イン・田園コロシアム 完全収録盤 ～二人がチャゲ&飛鳥になった日～,フォーク／ニューミュージック,low,mid,low,バンドサウンド（推定）,low,False,False,初期活動期のアルバム文脈から推定
+ca-lib-f66a5dbe46,CHAGE and ASKA,終章(エピローグ),1981,ライブ・イン・田園コロシアム 完全収録盤 ～二人がチャゲ&飛鳥になった日～,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-d7c5dc0a0c,CHAGE and ASKA,翼,1981,熱風,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「熱風」の作品傾向から推定
+ca-lib-baf70f453f,CHAGE and ASKA,花暦,1981,熱風,フォーク／ニューミュージック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-84bcd6301b,CHAGE and ASKA,草原の静 <Instrumental>,1981,熱風,フォーク／ニューミュージック,medium,mid,low,電子音・シンセ主体（推定）,low,True,False,収録アルバム「熱風」の作品傾向から推定
+ca-lib-bfd69779b0,CHAGE and ASKA,荒野,1981,熱風,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「熱風」の作品傾向から推定
+ca-lib-e2e32e267d,CHAGE and ASKA,長い雨のあとに,1981,男と女,フォーク／ニューミュージック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-d094b213a8,CHAGE and ASKA,MARGARITA,1982,熱い想い,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「熱い想い」の作品傾向から推定
+ca-lib-1783b93207,CHAGE and ASKA,MESSAGE,1982,熱い想い,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「熱い想い」の作品傾向から推定
+ca-lib-8885067cd5,CHAGE and ASKA,OMOIDE <Instrumental>,1982,熱い想い,フォーク／ニューミュージック,medium,mid,low,電子音・シンセ主体（推定）,low,True,False,収録アルバム「熱い想い」の作品傾向から推定
+ca-lib-93ecd44aea,CHAGE and ASKA,THEME FOR “BUJUN” <Instrumental>,1982,熱い想い,フォーク／ニューミュージック,medium,mid,low,電子音・シンセ主体（推定）,low,True,False,収録アルバム「熱い想い」の作品傾向から推定
+ca-lib-4a565387c0,CHAGE and ASKA,THEME FOR “PACINA” <Instrumental>,1982,熱い想い,フォーク／ニューミュージック,medium,mid,low,電子音・シンセ主体（推定）,low,True,False,収録アルバム「熱い想い」の作品傾向から推定
+ca-lib-793af9bf38,CHAGE and ASKA,いろはにほへと,1982,黄昏の騎士,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「黄昏の騎士」の作品傾向から推定
+ca-lib-52c729ae0d,CHAGE and ASKA,カーニバル,1982,熱い想い,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「熱い想い」の作品傾向から推定
+ca-lib-c0cc7edd5f,CHAGE and ASKA,北風物語,1982,熱い想い,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「熱い想い」の作品傾向から推定
+ca-lib-218400322a,CHAGE and ASKA,南十字星,1982,黄昏の騎士,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「黄昏の騎士」の作品傾向から推定
+ca-lib-eabf460eb9,CHAGE and ASKA,夜のジプシー,1982,黄昏の騎士,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「黄昏の騎士」の作品傾向から推定
+ca-lib-79615874b4,CHAGE and ASKA,夢から夢へ <Instrumental>,1982,熱い想い,フォーク／ニューミュージック,medium,mid,low,電子音・シンセ主体（推定）,low,True,False,収録アルバム「熱い想い」の作品傾向から推定
+ca-lib-5fb90f6bda,CHAGE and ASKA,安息の日々,1982,黄昏の騎士,フォーク／ニューミュージック,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-4e71f4eaae,CHAGE and ASKA,御意見無用'82,1982,熱い想い,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「熱い想い」の作品傾向から推定
+ca-lib-16635772b1,CHAGE and ASKA,恋はア・ヤ・フ・ヤ,1982,熱い想い,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「熱い想い」の作品傾向から推定
+ca-lib-088e956f10,CHAGE and ASKA,愛すべきばかちんたちへ,1982,黄昏の騎士,フォーク／ニューミュージック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-adb3fd236a,CHAGE and ASKA,暁,1982,熱い想い,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「熱い想い」の作品傾向から推定
+ca-lib-1db3763951,CHAGE and ASKA,月が海にとける夜,1982,黄昏の騎士,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「黄昏の騎士」の作品傾向から推定
+ca-004,CHAGE and ASKA,熱い想い,1982,熱い想い,フォーク／ニューミュージック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-f786861ea2,CHAGE and ASKA,熱い想い~CLOSING THEME~,1982,熱い想い,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「熱い想い」の作品傾向から推定
+ca-lib-2ffc9b4eb7,CHAGE and ASKA,琥珀色の情景,1982,黄昏の騎士,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「黄昏の騎士」の作品傾向から推定
+ca-lib-c1fe9fad24,CHAGE and ASKA,誓い,1982,黄昏の騎士,フォーク／ニューミュージック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-0d63e64f5f,CHAGE and ASKA,魅惑,1982,熱い想い,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「熱い想い」の作品傾向から推定
+ca-lib-2b191d063e,CHAGE and ASKA,黄昏の騎士,1982,黄昏の騎士,フォーク／ニューミュージック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-7f17ea0c1c,CHAGE and ASKA,21世紀,1983,C&AIV -21世紀-,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「C&AIV -21世紀-」の作品傾向から推定
+ca-lib-99ed6e49c6,CHAGE and ASKA,Fifty-Fifty,1983,C&AIV -21世紀-,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「C&AIV -21世紀-」の作品傾向から推定
+ca-lib-9b695ef031,CHAGE and ASKA,O Domine,1983,C&AIV -21世紀-,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「C&AIV -21世紀-」の作品傾向から推定
+ca-lib-b083f64d51,CHAGE and ASKA,あの娘にハ・レ・ル・ヤ,1983,C&AIV -21世紀-,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「C&AIV -21世紀-」の作品傾向から推定
+ca-005,CHAGE and ASKA,マリオネット,1983,SINGLE,ダンス／シンセポップ,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+ca-lib-61e71a6aec,CHAGE and ASKA,不思議の国,1983,C&AIV -21世紀-,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「C&AIV -21世紀-」の作品傾向から推定
+ca-lib-da0444fb8f,CHAGE and ASKA,声を聞かせて,1983,LIVE IN YOYOGI STADIUM,フォーク／ニューミュージック,low,mid,low,バンドサウンド（推定）,low,False,False,初期活動期のアルバム文脈から推定
+ca-lib-75b2d5a371,CHAGE and ASKA,夢を見ましょうか,1983,C&AIV -21世紀-,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「C&AIV -21世紀-」の作品傾向から推定
+ca-lib-7c10f6d5cf,CHAGE and ASKA,少年,1983,C&AIV -21世紀-,フォーク／ニューミュージック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-33beb15c89,CHAGE and ASKA,御意見無用'83,1983,LIVE IN YOYOGI STADIUM,フォーク／ニューミュージック,low,mid,low,バンドサウンド（推定）,low,False,False,初期活動期のアルバム文脈から推定
+ca-lib-d742463fb4,CHAGE and ASKA,眠ったハートに火をつけて,1983,C&AIV -21世紀-,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「C&AIV -21世紀-」の作品傾向から推定
+ca-lib-788c0c25f6,CHAGE and ASKA,自由,1983,C&AIV -21世紀-,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「C&AIV -21世紀-」の作品傾向から推定
+ca-lib-3c343be2f6,CHAGE and ASKA,草原の静(Overture),1983,LIVE IN YOYOGI STADIUM,フォーク／ニューミュージック,low,mid,low,バンドサウンド（推定）,low,False,False,初期活動期のアルバム文脈から推定
+ca-lib-c1b843677d,CHAGE and ASKA,華やかに傷ついて,1983,華やかに傷ついて,フォーク／ニューミュージック,low,mid,low,バンドサウンド（推定）,low,False,False,初期活動期のアルバム文脈から推定
+ca-lib-96a256bd00,CHAGE and ASKA,謎2遊戯,1983,C&AIV -21世紀-,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「C&AIV -21世紀-」の作品傾向から推定
+ca-lib-c59881bb2f,CHAGE and ASKA,闇,1983,C&AIV -21世紀-,フォーク／ニューミュージック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「C&AIV -21世紀-」の作品傾向から推定
+ca-lib-fb3c51ef10,CHAGE and ASKA,B.G.M.,1984,INSIDE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「INSIDE」の作品傾向から推定
+ca-lib-e5fd41fd84,CHAGE and ASKA,Darlin',1984,INSIDE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「INSIDE」の作品傾向から推定
+ca-006,CHAGE and ASKA,MOON LIGHT BLUES,1984,INSIDE CHAGE&ASKA V,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-21259d59b8,CHAGE and ASKA,RAINBOW,1984,INSIDE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「INSIDE」の作品傾向から推定
+ca-lib-ebe66de9d6,CHAGE and ASKA,TIME KEEP DANCER,1984,INSIDE,ファンク／ソウル,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-8471e13e6b,CHAGE and ASKA,ゆら・ゆら,1984,INSIDE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「INSIDE」の作品傾向から推定
+ca-lib-12649a0435,CHAGE and ASKA,アルマジロ・ヴギ,1984,INSIDE,ファンク／ソウル,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-4f7ed87e2a,CHAGE and ASKA,シナリオ,1984,INSIDE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「INSIDE」の作品傾向から推定
+ca-lib-c31bb2e8bd,CHAGE and ASKA,マリア(Back To The City),1984,標的,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,80年代中後期の作品文脈から推定
+ca-lib-ce123e3815,CHAGE and ASKA,夢のかなた,1984,INSIDE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「INSIDE」の作品傾向から推定
+ca-lib-95a7cc5184,CHAGE and ASKA,東京 CARRY ON,1984,INSIDE,ファンク／ソウル,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-007,CHAGE and ASKA,標的,1984,Z=One / SINGLE,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+ca-lib-92833f3784,CHAGE and ASKA,涙・BOY,1984,INSIDE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「INSIDE」の作品傾向から推定
+ca-lib-86b0fe22a4,CHAGE and ASKA,J's LIFE,1985,Z=One,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Z=One」の作品傾向から推定
+ca-lib-59f95800d1,CHAGE and ASKA,SHAKIN' NIGHT,1985,Z=One,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Z=One」の作品傾向から推定
+ca-lib-1aefddd9b8,CHAGE and ASKA,TWILIGHT ZONE,1985,Z=One,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Z=One」の作品傾向から推定
+ca-lib-3b4e5b7549,CHAGE and ASKA,さようならの幸せ,1985,Z=One,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Z=One」の作品傾向から推定
+ca-008,CHAGE and ASKA,オンリー・ロンリー,1985,Z=One / SINGLE,ポップロック,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+ca-lib-1fb1f55332,CHAGE and ASKA,ボヘミアン,1985,Standing Ovation,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Standing Ovation」の作品傾向から推定
+ca-lib-658559e3c9,CHAGE and ASKA,マドンナ,1985,Z=One,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Z=One」の作品傾向から推定
+ca-lib-26fd2dd04b,CHAGE and ASKA,メゾンノイローゼ,1985,Z=One,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Z=One」の作品傾向から推定
+ca-lib-ce00f40485,CHAGE and ASKA,星屑のシャンデリア,1985,Z=One,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Z=One」の作品傾向から推定
+ca-lib-966365f614,CHAGE and ASKA,棘,1985,Z=One,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Z=One」の作品傾向から推定
+ca-lib-79ad39ad6b,CHAGE and ASKA,真夜中の二人,1985,Z=One,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Z=One」の作品傾向から推定
+ca-lib-7b7b40d583,CHAGE and ASKA,誘惑のベルが鳴る,1985,Z=One,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Z=One」の作品傾向から推定
+ca-lib-0b54298841,CHAGE and ASKA,ADIOS SENORITA,1986,MIX BLOOD,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「MIX BLOOD」の作品傾向から推定
+ca-011,CHAGE and ASKA,Count Down,1986,SINGLE / SUPER BEST II,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-0bdde8d048,CHAGE and ASKA,DIAMOND SAND,1986,黄昏を待たずに,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,80年代中後期の作品文脈から推定
+ca-lib-e20147052b,CHAGE and ASKA,EXPLOSION,1986,MIX BLOOD,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-886c866097,CHAGE and ASKA,Gently,1986,モーニングムーン,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,80年代中後期の作品文脈から推定
+ca-lib-87ffe95687,CHAGE and ASKA,HIDARIMEが感じてる,1986,TURNING POINT,ファンク／ソウル,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-164a25e3c5,CHAGE and ASKA,Key word,1986,TURNING POINT,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「TURNING POINT」の作品傾向から推定
+ca-lib-92bef2af82,CHAGE and ASKA,MIX BLOOD,1986,MIX BLOOD,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「MIX BLOOD」の作品傾向から推定
+ca-lib-125104612f,CHAGE and ASKA,Newsにならない恋,1986,MIX BLOOD,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「MIX BLOOD」の作品傾向から推定
+ca-lib-f2f1a970a3,CHAGE and ASKA,TEKU TEKU,1986,MIX BLOOD,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「MIX BLOOD」の作品傾向から推定
+ca-lib-243593cb06,CHAGE and ASKA,TURNING POINT,1986,TURNING POINT,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「TURNING POINT」の作品傾向から推定
+ca-lib-06c2e050fe,CHAGE and ASKA,WHITE CHRISTMAS,1986,Snow Mail ～add 3 songs～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,80年代中後期の作品文脈から推定
+ca-lib-84d35e6102,CHAGE and ASKA,"WHITE NIGHT, WHITE MOON",1986,Snow Mail ～add 3 songs～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,80年代中後期の作品文脈から推定
+ca-lib-b6740b56f4,CHAGE and ASKA,かけひき,1986,MIX BLOOD,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「MIX BLOOD」の作品傾向から推定
+ca-lib-362ec2fa81,CHAGE and ASKA,くぐりぬけて見れば,1986,TURNING POINT,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「TURNING POINT」の作品傾向から推定
+ca-lib-e05a4aa0f6,CHAGE and ASKA,やさしさの向こう側,1986,指環が泣いた,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,80年代中後期の作品文脈から推定
+ca-lib-cddf5ebb2a,CHAGE and ASKA,やっぱりJAPANESE,1986,MIX BLOOD,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「MIX BLOOD」の作品傾向から推定
+ca-lib-63a91cac1a,CHAGE and ASKA,キャンディー・ラブになり過ぎて,1986,TURNING POINT,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「TURNING POINT」の作品傾向から推定
+ca-lib-738c4f9fe7,CHAGE and ASKA,キューピットはタップ・ダンス,1986,TURNING POINT,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「TURNING POINT」の作品傾向から推定
+ca-lib-d3819d2360,CHAGE and ASKA,ショート・ショート,1986,TURNING POINT,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「TURNING POINT」の作品傾向から推定
+ca-lib-ec753770b2,CHAGE and ASKA,シルバーパラダイス,1986,Snow Mail ～add 3 songs～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,80年代中後期の作品文脈から推定
+ca-lib-f2c2fdf91e,CHAGE and ASKA,シングル・ベッド,1986,MIX BLOOD,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「MIX BLOOD」の作品傾向から推定
+ca-lib-640de902a6,CHAGE and ASKA,ボニーの白い息,1986,Snow Mail ～add 3 songs～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,80年代中後期の作品文脈から推定
+ca-009,CHAGE and ASKA,モーニングムーン,1986,SINGLE / SUPER BEST II,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-1d2b0fc152,CHAGE and ASKA,ロンリー・ガール,1986,TURNING POINT,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「TURNING POINT」の作品傾向から推定
+ca-lib-46a60304ad,CHAGE and ASKA,不条理なkissを忘れない,1986,MIX BLOOD,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「MIX BLOOD」の作品傾向から推定
+ca-lib-8182d21f79,CHAGE and ASKA,世界にMerry X'mas <Orchestra Version>,1986,Snow Mail ～add 3 songs～,ポップロック,low,mid,low,オーケストラ／シンフォニック,high,False,False,80年代中後期の作品文脈から推定
+ca-lib-e521eba91d,CHAGE and ASKA,今宵二人でX'mas,1986,Snow Mail ～add 3 songs～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,80年代中後期の作品文脈から推定
+ca-lib-c5eabe9737,CHAGE and ASKA,恋人との別れ方(女の場合、男の場合),1986,Count Down,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,80年代中後期の作品文脈から推定
+ca-012,CHAGE and ASKA,指環が泣いた,1986,Mr.ASIA / SINGLE,ポップロック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-7575354957,CHAGE and ASKA,星に願いを ~WHEN YOU WISH UPON A STAR,1986,Snow Mail ～add 3 songs～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,80年代中後期の作品文脈から推定
+ca-lib-a1969d4235,CHAGE and ASKA,月のしずく,1986,MIX BLOOD,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「MIX BLOOD」の作品傾向から推定
+ca-lib-af45235a5c,CHAGE and ASKA,砂漠のイリュージョン,1986,TURNING POINT,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「TURNING POINT」の作品傾向から推定
+ca-010,CHAGE and ASKA,黄昏を待たずに,1986,SINGLE / SUPER BEST II,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-898855ce99,CHAGE and ASKA,LONDON POWER TOWN,1987,Mr.ASIA,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-2f4018a0d3,CHAGE and ASKA,mebius,1987,Mr.ASIA,ポップロック,medium,high,medium,バンドサウンド（推定）,low,False,False,収録アルバム「Mr.ASIA」の作品傾向から推定
+ca-lib-3281942125,CHAGE and ASKA,Mr.ASIA,1987,Mr.ASIA,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-813b2ef827,CHAGE and ASKA,PLASTIC KISS,1987,Mr.ASIA,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Mr.ASIA」の作品傾向から推定
+ca-013,CHAGE and ASKA,SAILOR MAN,1987,Mr.ASIA / SINGLE,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-5b5b71781e,CHAGE and ASKA,どのくらい “I love you”,1987,Mr.ASIA,ファンク／ソウル,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-7f1eef3bf5,CHAGE and ASKA,わき役でほほえんで,1987,SAILOR MAN,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,80年代中後期の作品文脈から推定
+ca-lib-c1d3c29b00,CHAGE and ASKA,スローダウン,1987,Mr.ASIA,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Mr.ASIA」の作品傾向から推定
+ca-014,CHAGE and ASKA,ロマンシングヤード,1987,SINGLE,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-55e35f3a19,CHAGE and ASKA,噂のトラブル・メーカー,1987,Mr.ASIA,ファンク／ソウル,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-defe1bbb28,CHAGE and ASKA,夏の終わり,1987,Mr.ASIA,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Mr.ASIA」の作品傾向から推定
+ca-lib-05b7adc73a,CHAGE and ASKA,BELIEVE IT?,1988,RHAPSODY,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「RHAPSODY」の作品傾向から推定
+ca-lib-5aee5c3d9c,CHAGE and ASKA,Energy,1988,ENERGY,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ENERGY」の作品傾向から推定
+ca-lib-ef3d64b67d,CHAGE and ASKA,Far Away,1988,ENERGY,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ENERGY」の作品傾向から推定
+ca-lib-95d1a921c1,CHAGE and ASKA,Love Affair,1988,ENERGY,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ENERGY」の作品傾向から推定
+ca-lib-6150d1bdf7,CHAGE and ASKA,MIDNIGHT 2 CALL,1988,オリジナルカラオケ,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-39035adb20,CHAGE and ASKA,MY Mr. LONELY HEART,1988,オリジナルカラオケ,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,80年代中後期の作品文脈から推定
+ca-lib-0fb4579274,CHAGE and ASKA,Rainy Night,1988,ENERGY,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ENERGY」の作品傾向から推定
+ca-lib-3c95ec4246,CHAGE and ASKA,ripple ring,1988,ENERGY,ダンス／シンセポップ,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-017,CHAGE and ASKA,Trip,1988,ENERGY / SINGLE,ポップロック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-75d2f3c54e,CHAGE and ASKA,あきらめのBlue Day,1988,恋人はワイン色,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,80年代中後期の作品文脈から推定
+ca-lib-8420f5a211,CHAGE and ASKA,ソプラノ,1988,Trip,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,80年代中後期の作品文脈から推定
+ca-lib-468998a00a,CHAGE and ASKA,ミステリー,1988,RHAPSODY,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「RHAPSODY」の作品傾向から推定
+ca-016,CHAGE and ASKA,ラプソディ,1988,SINGLE / ENERGY,ダンス／シンセポップ,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-723095f709,CHAGE and ASKA,レノンのミスキャスト,1988,RHAPSODY,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「RHAPSODY」の作品傾向から推定
+ca-lib-cbbe970f22,CHAGE and ASKA,夢のあとさき,1988,ENERGY,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ENERGY」の作品傾向から推定
+ca-lib-9959a63ac9,CHAGE and ASKA,失恋男のモンタージュ,1988,RHAPSODY,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「RHAPSODY」の作品傾向から推定
+ca-lib-a3aac0c780,CHAGE and ASKA,待ちぼうけ LONELY TOWN,1988,RHAPSODY,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「RHAPSODY」の作品傾向から推定
+ca-015,CHAGE and ASKA,恋人はワイン色,1988,SINGLE,ダンス／シンセポップ,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-8577c844e9,CHAGE and ASKA,東京Doll,1988,ENERGY,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-5e399afbe4,CHAGE and ASKA,焦燥,1988,RHAPSODY,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-4c0efaa1c5,CHAGE and ASKA,狂想曲(ラプソディ),1988,RHAPSODY,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-b397e412d6,CHAGE and ASKA,赤いベッド,1988,ENERGY,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ENERGY」の作品傾向から推定
+ca-lib-7537d2a624,CHAGE and ASKA,迷宮のReplicant,1988,ENERGY,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ENERGY」の作品傾向から推定
+ca-lib-6c657995da,CHAGE and ASKA,風のライオン,1988,RHAPSODY,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「RHAPSODY」の作品傾向から推定
+ca-lib-77be6954a1,CHAGE and ASKA,Break an egg,1989,PRIDE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「PRIDE」の作品傾向から推定
+ca-lib-ae99ca0c29,CHAGE and ASKA,"Don't Cry, Don't Touch",1989,PRIDE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「PRIDE」の作品傾向から推定
+ca-lib-88cefb2824,CHAGE and ASKA,HOTEL,1989,PRIDE,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-019,CHAGE and ASKA,LOVE SONG,1989,SINGLE / PRIDE,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-020,CHAGE and ASKA,PRIDE,1989,PRIDE,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-4cc9cfd7aa,CHAGE and ASKA,SHINING DANCE,1989,PRIDE,ファンク／ソウル,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-018,CHAGE and ASKA,WALK,1989,SINGLE / PRIDE,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-3693e5e4c3,CHAGE and ASKA,さよならは踊る,1989,PRIDE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「PRIDE」の作品傾向から推定
+ca-lib-e914bdb219,CHAGE and ASKA,天気予報の恋人,1989,PRIDE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「PRIDE」の作品傾向から推定
+ca-lib-37cae724eb,CHAGE and ASKA,抱いたメモリー -as time goes by-,1989,WALK,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「WALK」の作品傾向から推定
+ca-lib-2d9f27ccae,CHAGE and ASKA,流れ星のゆくえ,1989,PRIDE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「PRIDE」の作品傾向から推定
+ca-lib-bf00ef31b8,CHAGE and ASKA,砂時計のくびれた場所,1989,PRIDE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「PRIDE」の作品傾向から推定
+ca-lib-129054ca09,CHAGE and ASKA,絶対的関係,1989,PRIDE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「PRIDE」の作品傾向から推定
+ca-lib-94230e04e4,CHAGE and ASKA,CHAGE and ASKA - NON STOP CD For Promotion,1990,NON STOP CD For Promotion,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-021,CHAGE and ASKA,DO YA DO,1990,SINGLE / SEE YA,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+ca-lib-0c4c3fe2a4,CHAGE and ASKA,Primrose Hill,1990,SEE YA,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「SEE YA」の作品傾向から推定
+ca-lib-de47f38c47,CHAGE and ASKA,Reason,1990,SEE YA,ポップロック,medium,ballad,medium,バンドサウンド（推定）,low,False,False,収録アルバム「SEE YA」の作品傾向から推定
+ca-lib-ff039c51f7,CHAGE and ASKA,ROLLING DAYS,1990,SEE YA,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「SEE YA」の作品傾向から推定
+ca-lib-66e635e46b,CHAGE and ASKA,YELLOW MEN,1990,SEE YA,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「SEE YA」の作品傾向から推定
+ca-lib-7758030233,CHAGE and ASKA,すごくこまるんだ,1990,SEE YA,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「SEE YA」の作品傾向から推定
+ca-lib-32c6c70900,CHAGE and ASKA,ゼロの向こうの GOOD LUCK,1990,SEE YA,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「SEE YA」の作品傾向から推定
+ca-lib-6dbc9cdfce,CHAGE and ASKA,モナリザの背中よりも,1990,SEE YA,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「SEE YA」の作品傾向から推定
+ca-lib-de149cbf2a,CHAGE and ASKA,僕は僕なりの,1990,SEE YA,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「SEE YA」の作品傾向から推定
+ca-lib-028b9dda4a,CHAGE and ASKA,心のボール,1990,THE STORY of BALLAD,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-c01d9f987f,CHAGE and ASKA,水の部屋,1990,SEE YA,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「SEE YA」の作品傾向から推定
+ca-lib-010a226483,CHAGE and ASKA,BAD NEWS GOOD NEWS,1991,TREE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「TREE」の作品傾向から推定
+ca-025,CHAGE and ASKA,BIG TREE,1991,TREE,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+ca-lib-7040d1704b,CHAGE and ASKA,CAT WALK,1991,TREE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「TREE」の作品傾向から推定
+ca-lib-053bdbeb39,CHAGE and ASKA,CATCH & RELEASE,1991,TREE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「TREE」の作品傾向から推定
+ca-lib-f8db6f3802,CHAGE and ASKA,MOZART VIRUS DAY,1991,TREE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「TREE」の作品傾向から推定
+ca-023,CHAGE and ASKA,SAY YES,1991,TREE / SINGLE,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-4a9f063b7f,CHAGE and ASKA,SAY YES (オリジナルカラオケ),1991,SAY YES,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,True,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-758425bec4,CHAGE and ASKA,SOME DAY,1991,太陽と埃の中で,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-lib-cb31856e19,CHAGE and ASKA,tomorrow,1991,TREE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「TREE」の作品傾向から推定
+ca-lib-9dd1c03535,CHAGE and ASKA,TREE Digest,1991,僕はこの瞳で嘘をつく,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-lib-cf49191ebb,CHAGE and ASKA,はじまりはいつも雨,1991,TREE 店頭演奏用,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-026,CHAGE and ASKA,クルミを割れた日,1991,TREE,ポップロック,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+ca-024,CHAGE and ASKA,僕はこの瞳で嘘をつく,1991,TREE / SINGLE,ファンク／ソウル,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-4d916255a9,CHAGE and ASKA,僕はこの瞳で嘘をつく (オリジナル・カラオケ),1991,僕はこの瞳で嘘をつく,ファンク／ソウル,high,high,medium,バンドサウンド（推定）,low,False,True,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-ef444aca95,CHAGE and ASKA,告白,1991,SAY YES,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-lib-146b57e34c,CHAGE and ASKA,夜のうちに,1991,TREE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「TREE」の作品傾向から推定
+ca-022,CHAGE and ASKA,太陽と埃の中で,1991,SINGLE / SEE YA,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-c56a9babc4,CHAGE and ASKA,明け方の君,1991,TREE,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-63923a6b3d,CHAGE and ASKA,誰かさん ~CLOSE YOUR EYES~,1991,TREE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「TREE」の作品傾向から推定
+ca-lib-42aa32b98a,CHAGE and ASKA,CRIMSON,1992,GUYS,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「GUYS」の作品傾向から推定
+ca-029,CHAGE and ASKA,GUYS,1992,GUYS,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-636818ac7e,CHAGE and ASKA,HANG UP THE PHONE,1992,GUYS,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-028,CHAGE and ASKA,if,1992,SINGLE / Yin&Yang,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-5a1d6065ef,CHAGE and ASKA,if (オリジナル・カラオケ),1992,if,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,True,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-a6b61359b4,CHAGE and ASKA,LOVE SONG (オリジナルカラオケ),1992,LOVE SONG,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,True,曲名ベースの既知曲・カバー曲の個別補正
+ca-027,CHAGE and ASKA,no no darlin',1992,GUYS / SINGLE,ポップロック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-a38642ed2f,CHAGE and ASKA,no no darlin' (オリジナル・カラオケ),1992,no no darlin',ポップロック,high,mid,low,バンドサウンド（推定）,low,False,True,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-9a4641f71b,CHAGE and ASKA,WALK (オリジナルカラオケ),1992,WALK,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,True,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-5aa7993027,CHAGE and ASKA,WHY,1992,GUYS,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「GUYS」の作品傾向から推定
+ca-lib-815435e7e7,CHAGE and ASKA,だから...,1992,GUYS,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「GUYS」の作品傾向から推定
+ca-lib-c537be3051,CHAGE and ASKA,世界にMerry X'mas,1992,GUYS,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「GUYS」の作品傾向から推定
+ca-lib-c81be82c11,CHAGE and ASKA,今日は...こんなに元気です,1992,GUYS,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-d1ef96c1ee,CHAGE and ASKA,光と影,1992,GUYS,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「GUYS」の作品傾向から推定
+ca-lib-53e80d27f7,CHAGE and ASKA,夢,1992,GUYS,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「GUYS」の作品傾向から推定
+ca-lib-80c81a296e,CHAGE and ASKA,野いちごがゆれるように,1992,GUYS,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「GUYS」の作品傾向から推定
+ca-lib-0062da504c,CHAGE and ASKA,Knock,1993,なぜに君は帰らない,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-beb9f8810c,CHAGE and ASKA,Mr.Jの悲劇は岩より重い,1993,RED HILL,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-034,CHAGE and ASKA,RED HILL,1993,RED HILL,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-031,CHAGE and ASKA,Sons and Daughters,1993,SINGLE / RED HILL,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-dc21bba595,CHAGE and ASKA,Sons and Daughters~それより僕が伝えたいのは,1993,RED HILL,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-421928cc6d,CHAGE and ASKA,Sons and Daughters~それより僕が伝えたいのは (オリジナル・カラオケ),1993,Sons and Daughters～それより僕が伝えたいのは,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,True,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-2d15a5b529,CHAGE and ASKA,TAO,1993,RED HILL,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-dbe6d7b3d7,CHAGE and ASKA,THE TIME,1993,RED HILL,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-030,CHAGE and ASKA,YAH YAH YAH,1993,SINGLE / RED HILL,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-032,CHAGE and ASKA,You are free,1993,SINGLE / RED HILL,ポップス,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-6651a5f40e,CHAGE and ASKA,You are free (オリジナルカラオケ),1993,You are free,ポップス,high,ballad,medium,バンドサウンド（推定）,low,False,True,曲名ベースの既知曲・カバー曲の個別補正
+ca-033,CHAGE and ASKA,なぜに君は帰らない,1993,SINGLE / RED HILL,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-936bc499b1,CHAGE and ASKA,なぜに君は帰らない (オリジナルカラオケ),1993,なぜに君は帰らない,ロック,high,high,medium,バンドサウンド（推定）,low,False,True,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-494ad0276f,CHAGE and ASKA,はじまりはいつも雨/ASKA,1993,倆心知～原創紀念歌集,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-lib-2b47535994,CHAGE and ASKA,世界にMerry X'mas (Orchestra Version),1993,You are free,ポップロック,low,mid,low,オーケストラ／シンフォニック,high,False,False,90年代前半の作品文脈から推定
+ca-lib-5bf1fb4edc,CHAGE and ASKA,今夜ちょっとさ,1993,RED HILL,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-12cf0ad9d5,CHAGE and ASKA,伝わりますか/ASKA,1993,倆心知～原創紀念歌集,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-lib-3e2cae5ff9,CHAGE and ASKA,君はなにも知らないまま,1993,RED HILL,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「RED HILL」の作品傾向から推定
+ca-lib-004e170d2a,CHAGE and ASKA,夜明けは沈黙のなかへ,1993,RED HILL,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「RED HILL」の作品傾向から推定
+ca-lib-8b778502bd,CHAGE and ASKA,夢の番人,1993,RED HILL,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-1de3496a62,CHAGE and ASKA,終章(Epilogue)~追想の主題,1993,倆心知～原創紀念歌集,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-lib-03028a76ae,CHAGE and ASKA,螢,1993,RED HILL,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「RED HILL」の作品傾向から推定
+ca-lib-d335e8eae0,CHAGE and ASKA,Dream,1994,Singles - The European Collection,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-035,CHAGE and ASKA,HEART,1994,SINGLE / Code Name.1 Brother Sun,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+ca-lib-b7323fdff0,CHAGE and ASKA,If Only I Could Tell You,1994,Singles - The European Collection,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-lib-ce15a1c768,CHAGE and ASKA,Invitation for “Yang”,1994,Yin&Yang,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Yin&Yang」の作品傾向から推定
+ca-lib-b5831df14f,CHAGE and ASKA,Invitation for “Yin”,1994,Yin&Yang,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Yin&Yang」の作品傾向から推定
+ca-lib-5369df3fd5,CHAGE and ASKA,Love's Cradle,1994,Singles - The European Collection,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-lib-097fc3b95c,CHAGE and ASKA,NATURAL,1994,HEART／NATURAL／On Your Mark,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-036,CHAGE and ASKA,On Your Mark,1994,SINGLE / Code Name.1 Brother Sun,ポップロック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-5e41ad206a,CHAGE and ASKA,Raspberry,1994,Singles - The European Collection,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-lib-aba392a909,CHAGE and ASKA,SINCE1979 15th Anniversary 8.25 1994,1994,SINCE1979 15th Anniversary 8.25 1994,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-lib-da8da39f4f,CHAGE and ASKA,STRINGS from “THE TIME”,1994,Yin&Yang,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Yin&Yang」の作品傾向から推定
+ca-lib-1c2ab772f1,CHAGE and ASKA,THE TIME -reprise-,1994,Yin&Yang,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Yin&Yang」の作品傾向から推定
+ca-037,CHAGE and ASKA,めぐり逢い,1994,SINGLE / Code Name.1 Brother Sun,ポップス,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-9ad6ae0265,CHAGE and ASKA,めぐり逢い (オリジナルカラオケ),1994,めぐり逢い,ポップス,high,ballad,medium,バンドサウンド（推定）,low,False,True,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-9e769c183c,CHAGE and ASKA,濡れた夢,1994,めぐり逢い,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-lib-ba7cd50bac,CHAGE and ASKA,201号,1995,Code Name.1 Brother Sun,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Code Name.1 Brother Sun」の作品傾向から推定
+ca-lib-0c0541ffcb,CHAGE and ASKA,BROTHER,1995,Code Name.1 Brother Sun,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-9a54fa1235,CHAGE and ASKA,can do now,1995,Code Name.1 Brother Sun,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Code Name.1 Brother Sun」の作品傾向から推定
+ca-lib-1b749dcd41,CHAGE and ASKA,From coast to coast,1995,Code Name.1 Brother Sun,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Code Name.1 Brother Sun」の作品傾向から推定
+ca-lib-3b0533f215,CHAGE and ASKA,NO PAIN NO GAIN,1995,Code Name.1 Brother Sun,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-038,CHAGE and ASKA,Something There,1995,SINGLE / Code Name.1 Brother Sun,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-188837c6a7,CHAGE and ASKA,ある晴れた金曜日の朝,1995,Code Name.1 Brother Sun,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Code Name.1 Brother Sun」の作品傾向から推定
+ca-lib-bd398f478a,CHAGE and ASKA,ベンチ,1995,Code Name.1 Brother Sun,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-64c5b05edd,CHAGE and ASKA,君の好きだった歌,1995,Code Name.1 Brother Sun,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-d1f2bd20dd,CHAGE and ASKA,紫陽花と向日葵,1995,Code Name.1 Brother Sun,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-0f65a85059,CHAGE and ASKA,Brother (Grant's Rezet Fury Edit),1996,Brother,ロック,high,high,medium,電子音・シンセ主体（推定）,high,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-7f7f759c93,CHAGE and ASKA,Brother (Grant's Rezet Fury Mix),1996,Brother,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-bd6cd11c1f,CHAGE and ASKA,Brother (Sure Is Pure Dub),1996,Brother,ロック,high,high,medium,電子音・シンセ主体（推定）,high,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-7c44d80348,CHAGE and ASKA,Brother (Sure Is Pure Vocal Mix),1996,Brother,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-8066c61a36,CHAGE and ASKA,CASTLES IN THE AIR,1996,CHAGE&ASKA MTV UNPLUGGED LIVE,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-lib-668117be78,CHAGE and ASKA,HANG UP THE PHONE II,1996,CHAGE&ASKA MTV UNPLUGGED LIVE,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-lib-761a837466,CHAGE and ASKA,I'm a singer,1996,Code Name.2 Sister Moon,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Code Name.2 Sister Moon」の作品傾向から推定
+ca-lib-212e2719ff,CHAGE and ASKA,Morning Moon (Darkside Dub),1996,Morning Moon,ポップロック,low,mid,low,電子音・シンセ主体（推定）,high,False,False,90年代前半の作品文脈から推定
+ca-lib-6efcdbcc0c,CHAGE and ASKA,Morning Moon (Longer Pete Heller Mix),1996,Morning Moon,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-lib-ea7a689d61,CHAGE and ASKA,Morning Moon (Longer Planetary Mix),1996,Morning Moon,ポップロック,low,mid,low,電子音・シンセ主体（推定）,high,False,False,90年代前半の作品文脈から推定
+ca-lib-e0b62d5c0e,CHAGE and ASKA,Morning Moon (Pete Heller Edit),1996,Morning Moon,ポップロック,low,mid,low,電子音・シンセ主体（推定）,high,False,False,90年代前半の作品文脈から推定
+ca-lib-0314f28a47,CHAGE and ASKA,Morning Moon (Planetary Edit),1996,Morning Moon,ポップロック,low,mid,low,電子音・シンセ主体（推定）,high,False,False,90年代前半の作品文脈から推定
+ca-lib-29171776a1,CHAGE and ASKA,NとLの野球帽,1996,Code Name.2 Sister Moon,ポップロック,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-879ec21948,CHAGE and ASKA,One Day,1996,Code Name.2 Sister Moon,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Code Name.2 Sister Moon」の作品傾向から推定
+ca-039,CHAGE and ASKA,river,1996,SINGLE,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-8a5da1be78,CHAGE and ASKA,river (オリジナルカラオケ),1996,river,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,True,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-bd3bff29f3,CHAGE and ASKA,Sea of Gray,1996,Code Name.2 Sister Moon,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Code Name.2 Sister Moon」の作品傾向から推定
+ca-lib-3ecb63899b,CHAGE and ASKA,THE RIVER,1996,CHAGE&ASKA MTV UNPLUGGED LIVE,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,90年代前半の作品文脈から推定
+ca-lib-3241372691,CHAGE and ASKA,もうすぐだ,1996,Code Name.2 Sister Moon,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-37c1f6f0d3,CHAGE and ASKA,ピクニック,1996,Code Name.2 Sister Moon,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Code Name.2 Sister Moon」の作品傾向から推定
+ca-lib-e6748b69eb,CHAGE and ASKA,好きになる,1996,Code Name.2 Sister Moon,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-e4f3b6a956,CHAGE and ASKA,港に潜んだ潜水艇,1996,Code Name.2 Sister Moon,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Code Name.2 Sister Moon」の作品傾向から推定
+ca-lib-96c70e0d67,CHAGE and ASKA,青春の鼓動,1996,Code Name.2 Sister Moon,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Code Name.2 Sister Moon」の作品傾向から推定
+ca-lib-68bcd5d43a,CHAGE and ASKA,Boku Wa Konome De Uso Wo Tsuku,1998,GREATEST HITS,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-32309c9ce2,CHAGE and ASKA,Meguri Ai,1998,GREATEST HITS,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-e0839aede9,CHAGE and ASKA,Naze Ni Kimi Wa Kaeranai,1998,GREATEST HITS,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-4c2b8e0390,CHAGE and ASKA,Sons & Daughters,1998,GREATEST HITS,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-5401ac4ed6,CHAGE and ASKA,higher ground,1999,NO DOUBT,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-bee975e1b9,CHAGE and ASKA,no doubt,1999,NO DOUBT,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-76c4333931,CHAGE and ASKA,swear,1999,NO DOUBT,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「NO DOUBT」の作品傾向から推定
+ca-lib-6fa4060565,CHAGE and ASKA,the corner,1999,NO DOUBT,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「NO DOUBT」の作品傾向から推定
+ca-lib-a1a0328c0c,CHAGE and ASKA,two of us,1999,NO DOUBT,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-9b41a4a88a,CHAGE and ASKA,vision,1999,NO DOUBT,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「NO DOUBT」の作品傾向から推定
+ca-040,CHAGE and ASKA,この愛のために,1999,SINGLE / NO DOUBT,ポップロック,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+ca-lib-986b9168e5,CHAGE and ASKA,もうすぐ僕らはふたつの時代を超える恋になる,1999,NO DOUBT,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「NO DOUBT」の作品傾向から推定
+ca-lib-9d84b931ad,CHAGE and ASKA,僕がここに来る前に,1999,NO DOUBT,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-4c5aff6987,CHAGE and ASKA,晴天を誉めるなら夕暮れを待て,1999,この愛のために／VISION／ASKA the BEST SPECIAL SAMPLER,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-b3d21bd2ec,CHAGE and ASKA,止まった時計 (New Version),1999,この愛のために／VISION／ASKA the BEST SPECIAL SAMPLER,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-c8babfe27c,CHAGE and ASKA,熱帯魚,1999,NO DOUBT,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-041,CHAGE and ASKA,群れ,1999,SINGLE / NO DOUBT,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+ca-lib-5487db3563,CHAGE and ASKA,Born the trap,2001,C-46,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-044,CHAGE and ASKA,C-46,2001,SINGLE / NOT AT ALL,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-f99e9ef38d,CHAGE and ASKA,C-46 remix,2001,C-46,ポップロック,low,mid,low,電子音・シンセ主体（推定）,high,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-042,CHAGE and ASKA,not at all,2001,NOT AT ALL,バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+ca-lib-4f3bf24282,CHAGE and ASKA,ふたりなら,2001,NOT AT ALL,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「NOT AT ALL」の作品傾向から推定
+ca-lib-c540a9cd26,CHAGE and ASKA,アジアンレストランにて,2001,NOT AT ALL,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-045,CHAGE and ASKA,パラシュートの部屋で,2001,SINGLE / NOT AT ALL,ポップロック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-043,CHAGE and ASKA,ロケットの樹の下で,2001,SINGLE / NOT AT ALL,ポップロック,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+ca-lib-41adefc331,CHAGE and ASKA,凛,2001,NOT AT ALL,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-046,CHAGE and ASKA,夢の飛礫,2001,SINGLE / NOT AT ALL,ポップロック,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+ca-lib-2c93b8ed87,CHAGE and ASKA,鏡が映したふたりでも,2001,NOT AT ALL,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「NOT AT ALL」の作品傾向から推定
+ca-lib-dbf589a995,CHAGE and ASKA,そんなもんだろう,2002,STAMP,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「STAMP」の作品傾向から推定
+ca-lib-41424eaaad,CHAGE and ASKA,21世紀~「CHAGE & ASUKA IV -21世紀-」,2004,CHAGE and ASKA 25th Anniversary BOX-1 1980-1985 VOX.1 ダイジェスト盤,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-047,CHAGE and ASKA,36度線 -1995夏-,2004,SINGLE,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-26ffa5ec01,CHAGE and ASKA,crossroad~いまを生きる僕を~,2004,僕はMusic,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-e8a76f7e9d,CHAGE and ASKA,intro,2004,CHAGE and ASKA COUNTDOWN LIVE 03≫04 in SAPPORO DOME,ポップロック,low,mid,low,電子音・シンセ主体（推定）,low,True,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-2466c7d9c3,CHAGE and ASKA,MOON LIGHT BLUES~「INSIDE CHAGE & ASUKA V」,2004,CHAGE and ASKA 25th Anniversary BOX-1 1980-1985 VOX.1 ダイジェスト盤,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-7f9eb1dd1f,CHAGE and ASKA,ひとり咲き~「風舞」,2004,CHAGE and ASKA 25th Anniversary BOX-1 1980-1985 VOX.1 ダイジェスト盤,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-7d42494242,CHAGE and ASKA,オンリーロンリー~「Z=One」,2004,CHAGE and ASKA 25th Anniversary BOX-1 1980-1985 VOX.1 ダイジェスト盤,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-67819a2cc4,CHAGE and ASKA,万里の河~「熱風」,2004,CHAGE and ASKA 25th Anniversary BOX-1 1980-1985 VOX.1 ダイジェスト盤,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-048,CHAGE and ASKA,僕はMusic,2004,SINGLE,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-3846592243,CHAGE and ASKA,光の羅針盤,2004,36度線 -1995夏-,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-39da501203,CHAGE and ASKA,光の羅針盤(コンパス),2004,36度線 -1995夏-,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-2896b18945,CHAGE and ASKA,夢を見ましょうか~「CHAGE & ASUKA IV -21世紀-」,2004,CHAGE and ASKA 25th Anniversary BOX-1 1980-1985 VOX.1 ダイジェスト盤,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-3a25a66db8,CHAGE and ASKA,安息の日々~「黄昏の騎士」,2004,CHAGE and ASKA 25th Anniversary BOX-1 1980-1985 VOX.1 ダイジェスト盤,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-31c90e809e,CHAGE and ASKA,熱い想い~「熱い想い」,2004,CHAGE and ASKA 25th Anniversary BOX-1 1980-1985 VOX.1 ダイジェスト盤,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-3219480fb8,CHAGE and ASKA,男と女~「黄昏の騎士」,2004,CHAGE and ASKA 25th Anniversary BOX-1 1980-1985 VOX.1 ダイジェスト盤,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-2e785c6518,CHAGE and ASKA,終章(エピローグ)~「風舞」,2004,CHAGE and ASKA 25th Anniversary BOX-1 1980-1985 VOX.1 ダイジェスト盤,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-c123eaa832,CHAGE and ASKA,終章~エピローグ~,2004,CHAGE and ASKA COUNTDOWN LIVE 03≫04 in SAPPORO DOME,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-b5271b1351,CHAGE and ASKA,追想 (instrumental),2004,CHAGE and ASKA COUNTDOWN LIVE 03≫04 in SAPPORO DOME,ポップロック,low,mid,low,電子音・シンセ主体（推定）,low,True,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-42c7f33b82,CHAGE and ASKA,ripple ring~Reprise~,2006,CHAGE and ASKA CONCERT TOUR 2004 two-five,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-15963fbd96,CHAGE and ASKA,心に花の咲く方へ,2006,CHAGE and ASKA CONCERT TOUR 2004 two-five,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-f8cb57d865,CHAGE and ASKA,36度線 -1995夏- album ver,2007,DOUBLE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「DOUBLE」の作品傾向から推定
+ca-lib-8f95ff2485,CHAGE and ASKA,36度線-1995夏- (New Arrangement New Recording featuring Satoshi Gogo),2007,DOUBLE [曲順不同・仮マスタリング音源・OA不可],ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-d44b5dddd1,CHAGE and ASKA,crossroad~いまを生きる僕を~ (New Arrangement New Recording),2007,DOUBLE [曲順不同・仮マスタリング音源・OA不可],ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「DOUBLE [曲順不同・仮マスタリング音源・OA不可]」の作品傾向から推定
+ca-lib-2c18a3ad9b,CHAGE and ASKA,crossroad~いまを生きる僕を~ album ver,2007,DOUBLE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「DOUBLE」の作品傾向から推定
+ca-lib-e07def79f4,CHAGE and ASKA,Here & There -improvisation mix,2007,Man and Woman,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-049,CHAGE and ASKA,Here&There,2007,SINGLE,バラード,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-050,CHAGE and ASKA,Man and Woman,2007,SINGLE,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-838d9d71f2,CHAGE and ASKA,Man and Woman -orchestra ver,2007,Here & There,バラード,high,ballad,low,オーケストラ／シンフォニック,high,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-5b6b9e6a5a,CHAGE and ASKA,Wasting Time,2007,DOUBLE,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-86b5d1ff84,CHAGE and ASKA,パパラッチはどっち,2007,DOUBLE,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-b3378d58e8,CHAGE and ASKA,ボクラのカケラ,2007,DOUBLE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「DOUBLE」の作品傾向から推定
+ca-lib-245bdecaf3,CHAGE and ASKA,光の羅針盤 (New Arrangement New Recording),2007,DOUBLE [曲順不同・仮マスタリング音源・OA不可],ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-d3762152cd,CHAGE and ASKA,光の羅針盤 album ver,2007,DOUBLE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「DOUBLE」の作品傾向から推定
+ca-lib-574536c2be,CHAGE and ASKA,光の羅針盤(コンパス) album ver,2007,DOUBLE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「DOUBLE」の作品傾向から推定
+ca-lib-84ac5f9b77,CHAGE and ASKA,地球生まれの宇宙人,2007,DOUBLE,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+ca-lib-187b9eaf64,CHAGE and ASKA,[7] -CHAGE,2008,Asian Communications Best,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-97d20fea5d,CHAGE and ASKA,Girl -ASKA,2008,Asian Communications Best,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-5d4d27a91a,CHAGE and ASKA,GIVE&TAKE -CHAGE,2008,Asian Communications Best,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-cc89874f3b,CHAGE and ASKA,good time -ASKA,2008,Asian Communications Best,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-20d6d335e8,CHAGE and ASKA,MIDNIGHT 2 CALL -ASKA,2008,Asian Communications Best,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-f4d99ed205,CHAGE and ASKA,Mr. LIVERPOOL -CHAGE,2008,Asian Communications Best,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-3574dd1b8c,CHAGE and ASKA,SOME DAY -MULTI MAX,2008,Asian Communications Best,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-f8bd3351e0,CHAGE and ASKA,WINDY ROAD -MULTI MAX,2008,Asian Communications Best,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-3b8d10e2a2,CHAGE and ASKA,トウキョータワー -CHAGE,2008,Asian Communications Best,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-b85ce128e2,CHAGE and ASKA,勇気の言葉 -MULTI MAX,2008,Asian Communications Best,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-6091b35db8,CHAGE and ASKA,同じ時代を -ASKA,2008,Asian Communications Best,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-cd6d526808,CHAGE and ASKA,君が愛を語れ -ASKA,2008,Asian Communications Best,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-6848f620be,CHAGE and ASKA,心に花の咲く方へ -ASKA,2008,Asian Communications Best,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-6ad8eb97b1,CHAGE and ASKA,恋 -ASKA,2008,Asian Communications Best,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-41f077baf1,CHAGE and ASKA,晴天を誉めるなら夕暮れを待て -ASKA,2008,Asian Communications Best,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,アーティスト・年代の一般的な作品文脈から推定
+ca-lib-b487d66577,CHAGE and ASKA,終章(Epilogue),2008,Asian Communications Best,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-a146d80f31,CHAGE SOLO,12色のクレヨン,1998,2nd,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「2nd」の作品傾向から推定
+chage-lib-7083398e1c,CHAGE SOLO,[7],1998,2nd,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「2nd」の作品傾向から推定
+chage-lib-f415fc68af,CHAGE SOLO,CRIMSON,1998,2nd,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「2nd」の作品傾向から推定
+chage-lib-696903bae4,CHAGE SOLO,GIVE&TAKE,1998,2nd,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「2nd」の作品傾向から推定
+chage-lib-ee56e705d6,CHAGE SOLO,Love,1998,恰克 CHAGE精選集,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-34bb7f479d,CHAGE SOLO,Mr. Liverpool,1998,恰克 CHAGE精選集,ポップロック,low,high,medium,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-bb8647a791,CHAGE SOLO,NとLの野球帽,1998,恰克 CHAGE精選集,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-b7e6a5e8cb,CHAGE SOLO,PATIENCE,1998,2nd,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「2nd」の作品傾向から推定
+chage-lib-42382a2951,CHAGE SOLO,Reason,1998,恰克 CHAGE精選集,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-aa987ed68a,CHAGE SOLO,Some Day,1998,CHAGE BEST SONGS／PROLOGUE,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-cbcac86e25,CHAGE SOLO,TRANCE⇔ENTRANCE,1998,2nd,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「2nd」の作品傾向から推定
+chage-lib-9b09bbdcb3,CHAGE SOLO,UNDO,1998,2nd,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「2nd」の作品傾向から推定
+chage-lib-0c7eed6e33,CHAGE SOLO,U・P・K・,1998,2nd,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「2nd」の作品傾向から推定
+chage-lib-244d92cc29,CHAGE SOLO,Windy Road,1998,恰克 CHAGE精選集,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-051,CHAGE SOLO,トウキョータワー,1998,PROLOGUE / SINGLE,ポップロック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-a8dd180e92,CHAGE SOLO,トウキョータワー (instrumental),1998,トウキョータワー,ポップロック,high,mid,low,電子音・シンセ主体（推定）,low,True,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-de67606f12,CHAGE SOLO,ベンチ,1998,恰克 CHAGE精選集,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-27873e1b1c,CHAGE SOLO,僕が見つけた気持ちのいい場所,1998,2nd,フォーク／ニューミュージック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-ba087ac812,CHAGE SOLO,勇気の言葉,1998,恰克 CHAGE精選集,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-f33d739767,CHAGE SOLO,告白,1998,恰克 CHAGE精選集,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-43227531a1,CHAGE SOLO,夢を見ましょうか,1998,CHAGE BEST SONGS／PROLOGUE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「CHAGE BEST SONGS／PROLOGUE」の作品傾向から推定
+chage-lib-ca862873eb,CHAGE SOLO,月が言い訳をしてる,1998,恰克 CHAGE精選集,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-1c597190d0,CHAGE SOLO,終章(エピローグ),1998,CHAGE BEST SONGS／PROLOGUE,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-7904d917a7,CHAGE SOLO,終章~追想の主題,1998,恰克 CHAGE精選集,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-0efa6a0b29,CHAGE SOLO,BOYS LIFE,2008,アイシテル,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「アイシテル」の作品傾向から推定
+chage-lib-5d04fbe832,CHAGE SOLO,RAINY BLUES,2008,アイシテル,ブルース,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-052,CHAGE SOLO,waltz,2008,SINGLE,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-053,CHAGE SOLO,アイシテル,2008,アイシテル,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-90ab663f1a,CHAGE SOLO,クールで行こう!,2008,アイシテル,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「アイシテル」の作品傾向から推定
+chage-lib-30e6065920,CHAGE SOLO,マシュマロ,2008,アイシテル,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「アイシテル」の作品傾向から推定
+chage-lib-0a18cfaf33,CHAGE SOLO,夜のイキモノ,2008,アイシテル,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「アイシテル」の作品傾向から推定
+chage-lib-e365e9fbd5,CHAGE SOLO,永遠の謎,2008,アイシテル,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「アイシテル」の作品傾向から推定
+chage-lib-e12daabfcd,CHAGE SOLO,花暦 (2008年3月1日「大友直人Produce Popular Week CHAGE CONCERT」より),2008,waltz,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「waltz」の作品傾向から推定
+chage-lib-ac8e755012,CHAGE SOLO,Hello Goodby,2009,Many Happy Returns,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Many Happy Returns」の作品傾向から推定
+chage-054,CHAGE SOLO,Many Happy Returns,2009,Many Happy Returns,ポップス,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-4f8d23a212,CHAGE SOLO,Many Happy Returns with ザ・ブーメランズ,2009,Many Happy Returns,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Many Happy Returns」の作品傾向から推定
+chage-lib-50542ba811,CHAGE SOLO,Reason(オルゴール),2009,CHAGE Works Music box selection,バラード,high,ballad,medium,アコースティック,high,True,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-bb313518ee,CHAGE SOLO,SOME DAY(オルゴール),2009,CHAGE Works Music box selection,ポップロック,high,mid,low,アコースティック,high,True,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-fdb2b28314,CHAGE SOLO,WINDY ROAD (オルゴール),2009,CHAGE Works Music box selection,ポップロック,high,mid,low,アコースティック,high,True,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-058,CHAGE SOLO,ふたりの愛ランド 2009,2009,Many Happy Returns,ポップス,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-9a21712448,CHAGE SOLO,トウキョータワー with スガ シカオ,2009,Many Happy Returns,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Many Happy Returns」の作品傾向から推定
+chage-055,CHAGE SOLO,トウキョータワー（SINGLE VERSION）,2009,Many Happy Returns,ポップロック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-85632f57f5,CHAGE SOLO,トウキョータワー(オルゴール),2009,CHAGE Works Music box selection,ポップロック,high,mid,low,アコースティック,high,True,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-056,CHAGE SOLO,レノンのミスキャスト,2009,Many Happy Returns,フォーク／ニューミュージック,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-lib-fc1ebb1bb8,CHAGE SOLO,レノンのミスキャスト with キマグレン,2009,Many Happy Returns,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Many Happy Returns」の作品傾向から推定
+chage-lib-9e935c7c6d,CHAGE SOLO,今夜だけきっと with 根本 要 (STARDUST REVUE),2009,Many Happy Returns,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Many Happy Returns」の作品傾向から推定
+chage-057,CHAGE SOLO,他愛もない僕の唄だけど,2009,Many Happy Returns,ポップス,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-a7ca63ac01,CHAGE SOLO,僕はどうかな with 夏川りみ,2009,Many Happy Returns,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Many Happy Returns」の作品傾向から推定
+chage-lib-e5873f3a66,CHAGE SOLO,告白 with 加藤いづみ,2009,Many Happy Returns,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Many Happy Returns」の作品傾向から推定
+chage-lib-ecd0a6a715,CHAGE SOLO,嘘 (オルゴール),2009,CHAGE Works Music box selection,ポップロック,low,mid,low,アコースティック,high,True,False,Chageソロの作品文脈から推定
+chage-lib-b73aca08f4,CHAGE SOLO,嘘 with 手嶌 葵,2009,Many Happy Returns,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Many Happy Returns」の作品傾向から推定
+chage-lib-b0dacd57e5,CHAGE SOLO,夢のほとり,2009,Many Happy Returns,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-1361628e05,CHAGE SOLO,終章(エピローグ) with 服部隆之,2009,Many Happy Returns,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Many Happy Returns」の作品傾向から推定
+chage-lib-38509ac64e,CHAGE SOLO,終章(オルゴール),2009,CHAGE Works Music box selection,バラード,high,ballad,medium,アコースティック,high,True,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-a7079ea16a,CHAGE SOLO,遠くで汽笛を聞きながら with 谷村新司,2009,Many Happy Returns,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Many Happy Returns」の作品傾向から推定
+chage-lib-1728f9170d,CHAGE SOLO,飾りじゃないのよ涙は with 松浦亜弥、佐田大陸,2009,Many Happy Returns,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Many Happy Returns」の作品傾向から推定
+chage-059,CHAGE SOLO,&C,2010,&C,ポップス,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-065,CHAGE SOLO,All You Need Is Live,2010,&C,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-061,CHAGE SOLO,Knockin' On The Hill,2010,&C,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-067,CHAGE SOLO,Windy Road 2010,2010,&C,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-062,CHAGE SOLO,ふわり,2010,&C,バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-060,CHAGE SOLO,まわせ大きな地球儀,2010,&C / SINGLE,ポップロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-lib-ca80febf06,CHAGE SOLO,まわせ大きな地球儀 (Instrumental),2010,まわせ大きな地球儀,ポップロック,low,mid,low,電子音・シンセ主体（推定）,low,True,False,Chageソロの作品文脈から推定
+chage-063,CHAGE SOLO,手を握った,2010,&C,バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-064,CHAGE SOLO,春の雪,2010,&C,バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-066,CHAGE SOLO,無敵の海へ The Fishes,2010,&C,ファンク／ソウル,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-lib-3a083f7c3f,CHAGE SOLO,無敵の海へ The Fishes (Instrumental),2010,まわせ大きな地球儀,ポップロック,low,mid,low,電子音・シンセ主体（推定）,low,True,False,Chageソロの作品文脈から推定
+chage-lib-1c9b2beaf8,CHAGE SOLO,Milky Way Blues,2011,Chage Live Tour 10-11 まわせ大きな地球儀,ブルース,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-5fe1c03e92,CHAGE SOLO,Style,2011,Chage Live Tour 10-11 まわせ大きな地球儀,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-068,CHAGE SOLO,TOKYO MOON,2011,TOKYO MOON,ポップス,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-lib-7af69f3391,CHAGE SOLO,TOKYO MOON (Instrumental),2011,TOKYO MOON,ポップロック,low,mid,low,電子音・シンセ主体（推定）,low,True,False,Chageソロの作品文脈から推定
+chage-lib-6467f07d4a,CHAGE SOLO,天使の休息,2011,Chage Live Tour 10-11 まわせ大きな地球儀,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-8a05c44804,CHAGE SOLO,遠くへ行きたい,2011,TOKYO MOON,フォーク／ニューミュージック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-73d63e382e,CHAGE SOLO,遠くへ行きたい (Instrumental),2011,TOKYO MOON,フォーク／ニューミュージック,high,mid,low,電子音・シンセ主体（推定）,low,True,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-069,CHAGE SOLO,GO! GO! GO!,2012,GO! GO! GO!,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-172697f606,CHAGE SOLO,TOKYO MOON 2012,2012,ＧＯ！ＧＯ！ＧＯ！,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-cfe4a7f316,CHAGE SOLO,ふたりの愛ランド~チャゲトルズ・カヴァーバージョン~,2012,ＧＯ！ＧＯ！ＧＯ！,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-cd7c901dc3,CHAGE SOLO,3月のタンポポ,2013,Chageの茶会2012～座・藍燈横濱～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-70d49747a8,CHAGE SOLO,Here&There,2013,Chageの茶会2012～座・藍燈横濱～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-239447ab6e,CHAGE SOLO,ブルーライトヨコハマ,2013,Chageの茶会2012～座・藍燈横濱～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-d16920f242,CHAGE SOLO,ボクラのカケラ,2013,Chageの茶会2012～座・藍燈横濱～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-a37dc9e509,CHAGE SOLO,嘘,2013,Chageの茶会2012～座・藍燈横濱～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-ac48c930af,CHAGE SOLO,悲しみにさよなら,2013,Chageの茶会2012～座・藍燈横濱～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-eeb375993b,CHAGE SOLO,月が海にとける夜,2013,Chageの茶会2012～座・藍燈横濱～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-e36b2d39a0,CHAGE SOLO,花暦,2013,Chageの茶会2012～座・藍燈横濱～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-0db5446502,CHAGE SOLO,螢,2013,Chageの茶会2012～座・藍燈横濱～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-071,CHAGE SOLO,equal,2014,equal,ロック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-a814717600,CHAGE SOLO,equal LIVE Ver.,2014,equal LIVE Ver.,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-070,CHAGE SOLO,永い一日,2014,永い一日,バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-lib-cef9feb411,CHAGE SOLO,永い一日 ~あの日からのラブレター~,2014,永い一日,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-fa657db761,CHAGE SOLO,Hurray! Hurray!,2015,hurray!,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「hurray!」の作品傾向から推定
+chage-lib-9f388f2907,CHAGE SOLO,ロマンシング ヤード 2015,2015,hurray!,ポップロック,medium,high,medium,バンドサウンド（推定）,low,False,False,収録アルバム「hurray!」の作品傾向から推定
+chage-lib-bba287ce21,CHAGE SOLO,光の羅針盤 2015,2015,hurray!,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「hurray!」の作品傾向から推定
+chage-072,CHAGE SOLO,天使がくれたハンマー,2015,hurray!,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-2da7e7e6d5,CHAGE SOLO,幻灯綺談,2015,hurray!,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「hurray!」の作品傾向から推定
+chage-lib-0b2c85ce60,CHAGE SOLO,Make You Feel My Love,2016,Another Love Song,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Another Love Song」の作品傾向から推定
+chage-lib-6ab2a37d46,CHAGE SOLO,NとLの野球帽 (2016 Single version),2016,もうひとつのLOVE SONG,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-74909f9837,CHAGE SOLO,NとLの野球帽(2016),2016,Another Love Song,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-717b3719a4,CHAGE SOLO,ripple ring,2016,Chage Live Tour 2015 ～天使がくれたハンマー～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-f317a05259,CHAGE SOLO,SEA OF GRAY~KNOCK,2016,Chage Live Tour 2015 ～天使がくれたハンマー～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-980c9d10d5,CHAGE SOLO,TAO,2016,Chage Live Tour 2015 ～天使がくれたハンマー～,ポップロック,low,high,medium,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-efb8ec3fb3,CHAGE SOLO,YAH YAH YAH,2016,Chage Live Tour 2016 ～もうひとつのLOVE SONG～,ポップロック,low,high,medium,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-a455873a45,CHAGE SOLO,ふたりの愛ランド,2016,Chage Live Tour 2015 ～天使がくれたハンマー～,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-073,CHAGE SOLO,もうひとつのLOVE SONG,2016,Another Love Song,ロック,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-0e2d95350f,CHAGE SOLO,もうひとつのLOVE SONG (Single version),2016,もうひとつのLOVE SONG,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-5bcb2d3d0a,CHAGE SOLO,光の羅針盤,2016,Chage Live Tour 2015 ～天使がくれたハンマー～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-9ac5a6b17b,CHAGE SOLO,君の瞳に恋してる,2016,Chage Live Tour 2016 ～もうひとつのLOVE SONG～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-0c8ed947ef,CHAGE SOLO,君はなにも知らないまま,2016,Chage Live Tour 2015 ～天使がくれたハンマー～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-3a8c9565a8,CHAGE SOLO,夏の終わり(2016),2016,Another Love Song,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Another Love Song」の作品傾向から推定
+chage-lib-e0e2bf5e3e,CHAGE SOLO,夏は過ぎて,2016,Chage Live Tour 2015 ～天使がくれたハンマー～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-b5e51187b3,CHAGE SOLO,空飛ぶ電車とPancake,2016,Another Love Song,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Another Love Song」の作品傾向から推定
+chage-lib-4349f86d68,CHAGE SOLO,終章(エピローグ)~追想のテーマ~,2016,Chage Live Tour 2015 ～天使がくれたハンマー～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-6dadb700cd,CHAGE SOLO,誘惑のベルが鳴る,2016,Chage Live Tour 2015 ～天使がくれたハンマー～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-371be953f6,CHAGE SOLO,迷い猫のシャッフル,2016,Another Love Song,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Another Love Song」の作品傾向から推定
+chage-074,CHAGE SOLO,たった一度の人生ならば,2017,SINGLE / 音道,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-0d29016b87,CHAGE SOLO,愛すべきばかちんたちへ,2017,たった一度の人生ならば／愛すべきばかちんたちへ,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-268ea5dd24,CHAGE SOLO,CATCH & RELEASE,2018,CHAGE “大いに唄う”in 武道館 20th Anniversary Edition,ポップロック,low,mid,low,電子音・シンセ主体（推定）,high,False,False,Chageソロの作品文脈から推定
+chage-lib-670540cf3a,CHAGE SOLO,Ending(Bonus Track),2018,Feeling Place,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Feeling Place」の作品傾向から推定
+chage-lib-5d391bf3f3,CHAGE SOLO,Hello!,2018,Feeling Place,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Feeling Place」の作品傾向から推定
+chage-lib-6957ed82c3,CHAGE SOLO,Mr.Jの悲劇は岩より重い,2018,CHAGE CONCERT TOUR 2008 アイシテル,ポップロック,medium,high,medium,バンドサウンド（推定）,low,False,False,収録アルバム「CHAGE CONCERT TOUR 2008 アイシテル」の作品傾向から推定
+chage-lib-2d828b3d56,CHAGE SOLO,overture,2018,CHAGE CONCERT TOUR 2008 アイシテル,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「CHAGE CONCERT TOUR 2008 アイシテル」の作品傾向から推定
+chage-lib-e3e4d9112f,CHAGE SOLO,TRANCE⇆ENTRANCE,2018,Feeling Place,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Feeling Place」の作品傾向から推定
+chage-075,CHAGE SOLO,Viva! Happy Birthday!,2018,音道,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-6f68515348,CHAGE SOLO,ふたりの愛ランド/石川優子とチャゲ,2018,音道,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「音道」の作品傾向から推定
+chage-lib-2661598f2a,CHAGE SOLO,ピクニック,2018,Feeling Place,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Feeling Place」の作品傾向から推定
+chage-lib-28c4874e11,CHAGE SOLO,ロマンシング ヤード,2018,CHAGE “大いに唄う”in 武道館 20th Anniversary Edition,ポップロック,low,high,medium,電子音・シンセ主体（推定）,high,False,False,Chageソロの作品文脈から推定
+chage-lib-c280efa5eb,CHAGE SOLO,夏の終わり,2018,CHAGE “大いに唄う”in 武道館 20th Anniversary Edition,ポップロック,low,mid,low,電子音・シンセ主体（推定）,high,False,False,Chageソロの作品文脈から推定
+chage-lib-b0b6c1bbe7,CHAGE SOLO,夢,2018,CHAGE “大いに唄う”in 武道館 20th Anniversary Edition,ポップロック,low,mid,low,電子音・シンセ主体（推定）,high,False,False,Chageソロの作品文脈から推定
+chage-lib-609953902a,CHAGE SOLO,東京Doll,2018,CHAGE “大いに唄う”in 武道館 20th Anniversary Edition,ポップロック,low,high,medium,電子音・シンセ主体（推定）,high,False,False,Chageソロの作品文脈から推定
+chage-lib-81f38826ef,CHAGE SOLO,紫陽花と向日葵,2018,CHAGE “大いに唄う”in 武道館 20th Anniversary Edition,ポップロック,low,mid,low,電子音・シンセ主体（推定）,high,False,False,Chageソロの作品文脈から推定
+chage-lib-9b557683ef,CHAGE SOLO,終章 (MEMORIAL VERSION),2018,終章／Viva! Happy Birthday!,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-076,CHAGE SOLO,終章（エピローグ） MEMORIAL VERSION,2018,音道,バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-lib-5ffc00b5fb,CHAGE SOLO,赤いベッド,2018,CHAGE “大いに唄う”in 武道館 20th Anniversary Edition,ポップロック,low,mid,low,電子音・シンセ主体（推定）,high,False,False,Chageソロの作品文脈から推定
+chage-lib-9fc31a442f,CHAGE SOLO,Graduation,2019,Chage Live Tour 2019 feedback,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Chage Live Tour 2019 feedback」の作品傾向から推定
+chage-lib-1d362290d9,CHAGE SOLO,Kitsch Kiss Yeah Yeah,2019,feedback,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「feedback」の作品傾向から推定
+chage-078,CHAGE SOLO,Love Balance,2019,feedback,ポップロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-077,CHAGE SOLO,Mimosa,2019,feedback,ポップス,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-lib-7fa3a60c5f,CHAGE SOLO,あきらめのBlue Day,2019,Chage Live Tour 2019 feedback,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Chage Live Tour 2019 feedback」の作品傾向から推定
+chage-lib-317541100c,CHAGE SOLO,たどりついたらいつも雨ふり~あの時君は若かった,2019,feedback,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「feedback」の作品傾向から推定
+chage-lib-7b86d6e02f,CHAGE SOLO,二人だけ,2019,feedback,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「feedback」の作品傾向から推定
+chage-lib-ea8fc84ed6,CHAGE SOLO,夢の飛礫,2019,Chage Live Tour 2019 feedback,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Chage Live Tour 2019 feedback」の作品傾向から推定
+chage-lib-23be35358f,CHAGE SOLO,好きさ 好きさ 好きさ~悲しき願い,2019,feedback,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「feedback」の作品傾向から推定
+chage-081,CHAGE SOLO,No.3,2020,Boot up!!,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-080,CHAGE SOLO,Swing＆Groove,2020,Boot up!!,ファンク／ソウル,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-083,CHAGE SOLO,うたたね,2020,Boot up!!,バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-lib-0e2c8a15d3,CHAGE SOLO,それが愛ならOK,2020,Boot up !!,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-bde48cbcf6,CHAGE SOLO,たどり着いたらいつも雨降り~あの時君は若かった,2020,Chage New Year & Birthday Party 2020 @ Billboard Live OSAKA,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-aabfdf33a9,CHAGE SOLO,なごり雪,2020,Taku - Roku,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Taku - Roku」の作品傾向から推定
+chage-lib-059704ab2d,CHAGE SOLO,クリスマス・イブ,2020,Taku - Roku,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Taku - Roku」の作品傾向から推定
+chage-lib-305d664d89,CHAGE SOLO,サボテンの花,2020,Taku - Roku,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Taku - Roku」の作品傾向から推定
+chage-lib-03168abca8,CHAGE SOLO,ファイト!,2020,Taku - Roku,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Taku - Roku」の作品傾向から推定
+chage-lib-4b33a2938b,CHAGE SOLO,ルージュの伝言,2020,Taku - Roku,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Taku - Roku」の作品傾向から推定
+chage-lib-25a094a8a6,CHAGE SOLO,今宵の月のように,2020,Chage New Year & Birthday Party 2020 @ Billboard Live OSAKA,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-45319e2f83,CHAGE SOLO,今日までそして明日から,2020,Taku - Roku,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Taku - Roku」の作品傾向から推定
+chage-082,CHAGE SOLO,僕だけのピンナップガール,2020,Boot up!!,ポップス,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+chage-lib-744d39a754,CHAGE SOLO,勝手にしやがれ,2020,Taku - Roku,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Taku - Roku」の作品傾向から推定
+chage-079,CHAGE SOLO,君に逢いたいだけ,2020,Boot up!!,ポップス,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-04cbc49e47,CHAGE SOLO,夢で逢えたら,2020,Taku - Roku,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Taku - Roku」の作品傾向から推定
+chage-lib-3e21c3db18,CHAGE SOLO,新しいラプソディー,2020,Taku - Roku,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Taku - Roku」の作品傾向から推定
+chage-lib-3c4dcd51ec,CHAGE SOLO,真夏の果実,2020,Taku - Roku,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Taku - Roku」の作品傾向から推定
+chage-lib-b1d691faa9,CHAGE SOLO,絶対的関係,2020,Chage New Year & Birthday Party 2020 @ Billboard Live OSAKA,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-834c4f9f16,CHAGE SOLO,酒と泪と男と女,2020,Taku - Roku,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Taku - Roku」の作品傾向から推定
+chage-lib-450abc0975,CHAGE SOLO,1224,2021,Chage's Christmas～チャゲクリ～,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Chage's Christmas～チャゲクリ～」の作品傾向から推定
+chage-lib-187aaab116,CHAGE SOLO,1224 (Instrumental),2021,Chage's Christmas～チャゲクリ～,ポップス,medium,mid,low,電子音・シンセ主体（推定）,low,True,False,収録アルバム「Chage's Christmas～チャゲクリ～」の作品傾向から推定
+chage-lib-12c0a9a0f3,CHAGE SOLO,Inst,2021,Chage Christmas Party 2020,ポップロック,low,mid,low,オーケストラ／シンフォニック,low,True,False,Chageソロの作品文脈から推定
+chage-lib-ce70535cd6,CHAGE SOLO,"Well,Well,Well",2021,Chage Christmas Party 2020,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-2f64bb5c66,CHAGE SOLO,どうだい,2021,Chage Christmas Party 2020,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-965dbd6153,CHAGE SOLO,クリスマス予報,2021,Chage's Christmas～チャゲクリ～,ポップス,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Chage's Christmas～チャゲクリ～」の作品傾向から推定
+chage-lib-95c4a75cbf,CHAGE SOLO,クリスマス予報 (Instrumental),2021,Chage's Christmas～チャゲクリ～,ポップス,medium,mid,low,電子音・シンセ主体（推定）,low,True,False,収録アルバム「Chage's Christmas～チャゲクリ～」の作品傾向から推定
+chage-lib-648203f70a,CHAGE SOLO,バンザイ~好きでよかった~,2021,Taku - Roku 2nd Season,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Taku - Roku 2nd Season」の作品傾向から推定
+chage-lib-24fa1778be,CHAGE SOLO,ボニーの白い息,2021,Chage Christmas Party 2020,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-f75c76152f,CHAGE SOLO,ルビーの指環,2021,Taku - Roku 2nd Season,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Taku - Roku 2nd Season」の作品傾向から推定
+chage-lib-568ebecf10,CHAGE SOLO,ワインレッドの心,2021,Taku - Roku 2nd Season,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Taku - Roku 2nd Season」の作品傾向から推定
+chage-lib-abe4818976,CHAGE SOLO,今日は...こんなに元気です,2021,Chage Christmas Party 2020,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-df783c1b18,CHAGE SOLO,元気を出して,2021,Taku - Roku 2nd Season,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Taku - Roku 2nd Season」の作品傾向から推定
+chage-lib-180e19562d,CHAGE SOLO,君は天然色,2021,Taku - Roku 2nd Season,ポップス,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-14ce387e17,CHAGE SOLO,君は風,2021,Taku - Roku 2nd Season,フォーク／ニューミュージック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-2fca87a2a6,CHAGE SOLO,接吻,2021,Taku - Roku 2nd Season,ファンク／ソウル,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-818ddfbb8c,CHAGE SOLO,時の流れに身をまかせ,2021,Taku - Roku 2nd Season,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-07b260bd53,CHAGE SOLO,異邦人,2021,Taku - Roku 2nd Season,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-501c1ee642,CHAGE SOLO,秋桜,2021,Taku - Roku 2nd Season,フォーク／ニューミュージック,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-2661d74806,CHAGE SOLO,街の灯り,2021,Taku - Roku 2nd Season,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-39019b5e16,CHAGE SOLO,赤いスイートピー,2021,Taku - Roku 2nd Season,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-fa19ad3f6e,CHAGE SOLO,Gently,2022,Chage 08-11 Live ～Selected 21 Songs～,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-b1d76c8493,CHAGE SOLO,My Treasure,2022,Chage 2021 Winter Event,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-4c62ea6b20,CHAGE SOLO,POP,2022,YOU'RE THE ONE,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-17bdceef2a,CHAGE SOLO,two of us,2022,Chage 08-11 Live ～Selected 21 Songs～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-1c4624158d,CHAGE SOLO,そういうひと,2022,YOU'RE THE ONE,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-5b76d1e968,CHAGE SOLO,機嫌が悪いの,2022,Chage 08-11 Live ～Selected 21 Songs～,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-109f76f895,CHAGE SOLO,箱の中身はなんだろう,2022,Chage 08-11 Live ～Selected 21 Songs～,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-85ff2c2c7b,CHAGE SOLO,紫野'09,2022,Chage 08-11 Live ～Selected 21 Songs～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,Chageソロの作品文脈から推定
+chage-lib-a287576063,CHAGE SOLO,終章,2022,Chage 08-11 Live ～Selected 21 Songs～,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-3435213502,CHAGE SOLO,遠い街から,2022,Chage 2021 Winter Event,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-1295451487,CHAGE SOLO,飾りじゃないのよ涙は,2022,Chage 08-11 Live ～Selected 21 Songs～,ファンク／ソウル,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-98e6db0e34,CHAGE SOLO,トウキョータワー -25th Ver.-,2023,青い空だけじゃない,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-1391f4b152,CHAGE SOLO,トウキョータワー -25th Ver.- (Radio Edit),2023,青い空だけじゃない,ポップロック,high,mid,low,電子音・シンセ主体（推定）,high,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-b14799c1cf,CHAGE SOLO,ラヴ・イズ・オーヴァー,2023,Taku - Roku 3rd Season,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-a71b222e6c,CHAGE SOLO,幸せな不条理,2023,青い空だけじゃない,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-3c1c46c757,CHAGE SOLO,幸せな不条理 -Acoustic Ver.-,2023,青い空だけじゃない,ポップロック,high,mid,low,アコースティック,high,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-2dc95400ec,CHAGE SOLO,悪女,2023,Taku - Roku 3rd Season,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-9a62b416e0,CHAGE SOLO,月のあかり,2023,Taku - Roku 3rd Season,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-fb2a57bd7d,CHAGE SOLO,笑顔見せて,2023,青い空だけじゃない,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「青い空だけじゃない」の作品傾向から推定
+chage-lib-6e5b521490,CHAGE SOLO,青い空だけじゃない,2023,青い空だけじゃない,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-608dc0930b,CHAGE SOLO,青い空だけじゃない -Album Ver.-,2023,青い空だけじゃない,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-7ac38a6e4d,CHAGE SOLO,Begins Now~万華鏡の刹那~,2024,飾りのない歌,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-085,CHAGE SOLO,Begins Now〜万華鏡の刹那〜,2024,飾りのない歌,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-995230259a,CHAGE SOLO,equal -1/6 ver.-,2024,飾りのない歌,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-051d6b784d,CHAGE SOLO,Reason -1/6 ver.-,2024,飾りのない歌,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-2b590eac15,CHAGE SOLO,SOME DAY -1/6 ver.-,2024,飾りのない歌,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-ef53ff8511,CHAGE SOLO,TOKYO MOON -1/6 ver.-,2024,飾りのない歌,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「飾りのない歌」の作品傾向から推定
+chage-lib-e68af5b53c,CHAGE SOLO,お嫁においで,2024,Chageのずっと細道 特別編 Live at Spa Resort Hawaiians,フォーク／ニューミュージック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-6a7a39e704,CHAGE SOLO,すごくこまるんだ -1/6 ver.-,2024,飾りのない歌,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「飾りのない歌」の作品傾向から推定
+chage-lib-37b1463d82,CHAGE SOLO,ロマンシングヤード -1/6 ver.-,2024,飾りのない歌,ポップロック,medium,high,medium,バンドサウンド（推定）,low,False,False,収録アルバム「飾りのない歌」の作品傾向から推定
+chage-lib-49641715dc,CHAGE SOLO,勇気の言葉 -1/6 ver.-,2024,飾りのない歌,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-6ab4e5b01d,CHAGE SOLO,御意見無用,2024,Chageのずっと細道 特別編 Live at Spa Resort Hawaiians,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,近年のChageソロ作品の文脈から推定
+chage-086,CHAGE SOLO,横顔の月,2024,飾りのない歌,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-084,CHAGE SOLO,飾りのない歌,2024,飾りのない歌,ポップロック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-f982d90dd8,CHAGE SOLO,LOVE -Acoustic Ver.-,2025,Instinto,ポップロック,medium,mid,low,アコースティック,high,False,False,収録アルバム「Instinto」の作品傾向から推定
+chage-lib-7712d40407,CHAGE SOLO,Newsにならない恋,2025,Instinto,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-59744b27ab,CHAGE SOLO,One Love ~二人だけの軌跡~-Acoustic Ver.-,2025,Instinto,ラテン／ワールド,high,mid,low,アコースティック,high,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-b45342cd2b,CHAGE SOLO,THE WOMAN I LOVE,2025,Chage Live Tour 2024 ～ちゃげっていうひと～,ロック,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-6baef019ec,CHAGE SOLO,two of us -Acoustic Ver.-,2025,Instinto,ポップロック,medium,mid,low,アコースティック,high,False,False,収録アルバム「Instinto」の作品傾向から推定
+chage-lib-10114e4ca6,CHAGE SOLO,さよならは踊る,2025,Instinto,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-a9e711292c,CHAGE SOLO,すごくこまるんだ,2025,Chage Live Tour 2024 ～ちゃげっていうひと～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,近年のChageソロ作品の文脈から推定
+chage-lib-c8405962b5,CHAGE SOLO,ショート・ショート,2025,Instinto,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-2de6efe47a,CHAGE SOLO,ベンチ -Acoustic Ver.-,2025,Instinto,バラード,high,ballad,medium,アコースティック,high,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-33e61b3c76,CHAGE SOLO,僕と君のように,2025,Instinto,ポップロック,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-8c558b126c,CHAGE SOLO,僕の人生の今は何章目ぐらいだろう,2025,Vandange_1958 Vol.2,ファンク／ソウル,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-c83f566c49,CHAGE SOLO,真夏のInstinto -Acoustic Ver.-,2025,Instinto,ラテン／ワールド,high,mid,low,アコースティック,high,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-e2559475a0,CHAGE SOLO,真夜中の二人,2025,Instinto,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「Instinto」の作品傾向から推定
+chage-lib-6bf48041c4,CHAGE SOLO,組曲WANDERING,2025,Chage Live Tour 2024 ～ちゃげっていうひと～,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,近年のChageソロ作品の文脈から推定
+chage-lib-1cd826acac,CHAGE SOLO,飾りのない歌 (Acoustic ver.),2025,飾りのない歌,ポップロック,high,mid,low,アコースティック,high,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-2a52ac8cb5,CHAGE SOLO,飾りのない歌 -Acoustic Ver.-,2025,Instinto,ポップロック,high,mid,low,アコースティック,high,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-ed02c10e37,CHAGE SOLO,Knock,2026,Chage Live Tour 2025 Mr.November,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,近年のChageソロ作品の文脈から推定
+chage-lib-beee0e66a9,CHAGE SOLO,Sea of Gray,2026,Chage Live Tour 2025 Mr.November,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,近年のChageソロ作品の文脈から推定
+chage-lib-2624087df9,CHAGE SOLO,SURPRISE,2026,Chage Live Tour 2025 Mr.November,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-5341cd3ad4,CHAGE SOLO,Working,2026,Chage Live Tour 2025 Mr.November,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+chage-lib-04309b404f,CHAGE SOLO,港に潜んだ潜水艇,2026,Chage Live Tour 2025 Mr.November,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,近年のChageソロ作品の文脈から推定
+chage-lib-85e49f1363,CHAGE SOLO,真夏のInstinto,2026,Chage Live Tour 2025 Mr.November,ラテン／ワールド,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-096,ASKA SOLO,MIDNIGHT 2 CALL,1988,SCENE / Made in ASKA,バラード,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-090,ASKA SOLO,MY Mr.LONELY HEART,1988,SCENE,バラード,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-092,ASKA SOLO,SCENE,1988,SCENE,ポップス,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-093,ASKA SOLO,ふたり,1988,SCENE,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-089,ASKA SOLO,予感,1988,SCENE,バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-094,ASKA SOLO,今でも,1988,SCENE,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-087,ASKA SOLO,伝わりますか,1988,SCENE,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-091,ASKA SOLO,夢はるか,1988,SCENE,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-095,ASKA SOLO,最後の場面,1988,SCENE,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-088,ASKA SOLO,蘇州夜曲,1988,SCENE,フォーク／ニューミュージック,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-100,ASKA SOLO,DAYS OF DREAM,1991,SCENE II,バラード,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-099,ASKA SOLO,Love is alive,1991,SCENE II,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-104,ASKA SOLO,PLEASE,1991,SCENE II,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-098,ASKA SOLO,けれど空は青〜close friend〜,1991,SCENE II,ポップロック,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-097,ASKA SOLO,はじまりはいつも雨,1991,SCENE II / SINGLE,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-4cbb5c9bd0,ASKA SOLO,僕は僕なりの,1991,SCENE II,バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,収録アルバム「SCENE II」の作品傾向から推定
+aska-105,ASKA SOLO,君が愛を語れ,1991,SCENE II,バラード,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-d176770faf,ASKA SOLO,太陽と埃の中で,1991,SCENE II,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-101,ASKA SOLO,恋,1991,SCENE II,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-106,ASKA SOLO,止まった時計,1991,SCENE II,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-f544e0267c,ASKA SOLO,水の部屋,1991,SCENE II,バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,収録アルバム「SCENE II」の作品傾向から推定
+aska-102,ASKA SOLO,都会の空,1991,SCENE II,ポップス,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-103,ASKA SOLO,風の住む町,1991,SCENE II,ポップロック,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-lib-7823810d08,ASKA SOLO,HELLO,1995,NEVER END,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-c28bbe5aa1,ASKA SOLO,NEVER END,1995,NEVER END,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-79a2e6e3e7,ASKA SOLO,next door,1995,NEVER END,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「NEVER END」の作品傾向から推定
+aska-lib-bf5af5d858,ASKA SOLO,どうってことないさ,1995,NEVER END,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「NEVER END」の作品傾向から推定
+aska-lib-a9b1405a7b,ASKA SOLO,はるかな国から,1995,NEVER END,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「NEVER END」の作品傾向から推定
+aska-lib-9c02adb902,ASKA SOLO,オンリー ロンリー,1995,NEVER END,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「NEVER END」の作品傾向から推定
+aska-lib-aa9b145112,ASKA SOLO,君をのせて,1995,NEVER END,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-107,ASKA SOLO,晴天を誉めるなら夕暮れを待て,1995,SINGLE,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-7e4ee4d80d,ASKA SOLO,晴天を誉めるなら夕暮れを待て オリジナルカラオケ,1995,晴天を誉めるなら夕暮れを待て,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,True,ASKAソロの作品文脈から推定
+aska-lib-551ba07bd2,ASKA SOLO,晴天を誉めるなら夕暮れを待て~HELLO~NEVER END~晴天を誉めるなら夕暮れを待て~next door~月が近づけば少しはましだろう,1995,NEVER END 店頭演奏用CD,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「NEVER END 店頭演奏用CD」の作品傾向から推定
+aska-lib-41be0dc820,ASKA SOLO,晴天を誉めるなら夕暮れを待て~HELLO~NEVER END~晴天を誉めるなら夕暮れを待て~next door~月が近づけば少しはましだろう~晴天を誉めるなら夕暮れを待て,1995,NEVER END 店頭演奏用CD,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「NEVER END 店頭演奏用CD」の作品傾向から推定
+aska-108,ASKA SOLO,月が近づけば少しはましだろう,1995,SINGLE,ポップロック,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-109,ASKA SOLO,ID,1997,ID,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-b9aadee029,ASKA SOLO,ID (Instrumental),1997,ID,ポップロック,high,mid,low,電子音・シンセ主体（推定）,low,True,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-79b97d16cd,ASKA SOLO,こんなふうに,1997,ONE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ONE」の作品傾向から推定
+aska-lib-934f27f8a0,ASKA SOLO,バーガーショップで逢いましょう,1997,ONE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ONE」の作品傾向から推定
+aska-lib-92c7ef2a6f,ASKA SOLO,ブラックマーケット,1997,ONE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ONE」の作品傾向から推定
+aska-lib-36c167d9ea,ASKA SOLO,僕はすっかり,1997,ONE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ONE」の作品傾向から推定
+aska-lib-5cbbc07a81,ASKA SOLO,共謀者,1997,ONE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ONE」の作品傾向から推定
+aska-lib-a1f25fc4cf,ASKA SOLO,君が家に帰ったときに,1997,ONE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ONE」の作品傾向から推定
+aska-lib-9824ed1dc2,ASKA SOLO,帰宅,1997,ONE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ONE」の作品傾向から推定
+aska-lib-0ad0974c45,ASKA SOLO,着地点,1997,ONE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ONE」の作品傾向から推定
+aska-lib-6079365be2,ASKA SOLO,草原にソファを置いて,1997,ONE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ONE」の作品傾向から推定
+aska-lib-9ba81dcdf7,ASKA SOLO,風の引力,1997,ONE,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ONE」の作品傾向から推定
+aska-lib-5687570f45,ASKA SOLO,Girl,1998,kicks,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-a04c2dfe15,ASKA SOLO,Girl (Another Version),1998,kicks,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-b140c7e867,ASKA SOLO,Kicks Street,1998,kicks,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-13292042bd,ASKA SOLO,No Way,1998,kicks,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-2b78c9f29b,ASKA SOLO,Now,1998,kicks,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-1c2a59a4a3,ASKA SOLO,Tattoo,1998,kicks,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-b8e94f69af,ASKA SOLO,同じ時代を,1998,kicks,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-7a52188e2b,ASKA SOLO,花は咲いたか,1998,kicks,ロック,medium,high,low,バンドサウンド（推定）,low,False,False,収録アルバム「kicks」の作品傾向から推定
+aska-lib-ae0fa8f952,ASKA SOLO,遊星,1998,kicks,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-db29705ba0,ASKA SOLO,馬を下りた王様,1998,kicks,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-adf785c85b,ASKA SOLO,けれど空は青 -close friend-,1999,ASKA the BEST Selection 1988-1998,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,ASKAソロの作品文脈から推定
+aska-lib-011300ca43,ASKA SOLO,止まった時計 (new version),1999,ASKA the BEST Selection 1988-1998,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-ee8314cf06,ASKA SOLO,good life (instrumental version featuring “good time”),2000,good time,ポップロック,medium,mid,low,電子音・シンセ主体（推定）,low,True,False,収録アルバム「good time」の作品傾向から推定
+aska-lib-aa64824250,ASKA SOLO,good time,2000,good time,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-7ac745c634,ASKA SOLO,judge by myself,2000,good time,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-110,ASKA SOLO,ONE,2001,ONE,ポップス,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-111,ASKA SOLO,心に花の咲く方へ,2003,SCENE III,ポップロック,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-d6a8ea0da0,ASKA SOLO,心に花の咲く方へ (instrument ver.),2003,心に花の咲く方へ,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-2ba19ee223,ASKA SOLO,birth,2005,SCENE III,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-cc0fc3c2ba,ASKA SOLO,birth<radio edit ver.>,2005,SCENE I／SCENE II／SCENE III オンエア用サンプラー,ポップロック,high,mid,low,電子音・シンセ主体（推定）,high,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-a4e0bf8902,ASKA SOLO,good time (album ver.),2005,SCENE III,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-1c8eaa03ef,ASKA SOLO,loop (“birth” reconstructive mix),2005,SCENE III,バラード,medium,ballad,low,電子音・シンセ主体（推定）,high,False,False,収録アルバム「SCENE III」の作品傾向から推定
+aska-lib-2f8a765399,ASKA SOLO,walking around the Xmas,2005,SCENE III,バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,収録アルバム「SCENE III」の作品傾向から推定
+aska-lib-13540228d6,ASKA SOLO,君の好きだった歌へのプロローグ,2005,SCENE III,バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,収録アルバム「SCENE III」の作品傾向から推定
+aska-lib-88145b98c9,ASKA SOLO,心に花の咲く方へ (album ver.),2005,SCENE III,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-3cf2f3ccc2,ASKA SOLO,愛温計,2005,SCENE III,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-25ea75cc6a,ASKA SOLO,愛温計<radio edit ver.>,2005,SCENE I／SCENE II／SCENE III オンエア用サンプラー,バラード,high,ballad,low,電子音・シンセ主体（推定）,high,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-1b3188d7c2,ASKA SOLO,抱き合いし恋人,2005,SCENE III,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-4dfea767c4,ASKA SOLO,背中で聞こえるユーモレスク,2005,SCENE III,バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,収録アルバム「SCENE III」の作品傾向から推定
+aska-lib-066c82a915,ASKA SOLO,birth from「SCENE III」,2006,"SCENE of SCENE ～ selected 6 songs from SCENE I,II,III ～",バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,"収録アルバム「SCENE of SCENE ～ selected 6 songs from SCENE I,II,III ～」の作品傾向から推定"
+aska-lib-f8ced01f51,ASKA SOLO,MIDNIGHT 2 CALL from「SCENE I」,2006,"SCENE of SCENE ～ selected 6 songs from SCENE I,II,III ～",バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,"収録アルバム「SCENE of SCENE ～ selected 6 songs from SCENE I,II,III ～」の作品傾向から推定"
+aska-lib-303ddb875b,ASKA SOLO,はじまりはいつも雨 from「SCENE II」,2006,"SCENE of SCENE ～ selected 6 songs from SCENE I,II,III ～",バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,"収録アルバム「SCENE of SCENE ～ selected 6 songs from SCENE I,II,III ～」の作品傾向から推定"
+aska-lib-689acf219f,ASKA SOLO,伝わりますか from「SCENE I」,2006,"SCENE of SCENE ～ selected 6 songs from SCENE I,II,III ～",バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,"収録アルバム「SCENE of SCENE ～ selected 6 songs from SCENE I,II,III ～」の作品傾向から推定"
+aska-lib-5ea709785f,ASKA SOLO,君が愛を語れ from「SCENE II」,2006,"SCENE of SCENE ～ selected 6 songs from SCENE I,II,III ～",バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,"収録アルバム「SCENE of SCENE ～ selected 6 songs from SCENE I,II,III ～」の作品傾向から推定"
+aska-lib-1019784e65,ASKA SOLO,愛温計 from「SCENE III」,2006,"SCENE of SCENE ～ selected 6 songs from SCENE I,II,III ～",バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,"収録アルバム「SCENE of SCENE ～ selected 6 songs from SCENE I,II,III ～」の作品傾向から推定"
+aska-lib-6a6cf46a6a,ASKA SOLO,SAY YES,2008,ASKA SYMPHONIC CONCERT TOUR 2008 “SCENE”at The Bay,バラード,medium,ballad,medium,オーケストラ／シンフォニック,high,False,False,収録アルバム「ASKA SYMPHONIC CONCERT TOUR 2008 “SCENE”at The Bay」の作品傾向から推定
+aska-112,ASKA SOLO,UNI-VERSE,2008,KICKS / Made in ASKA,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-113,ASKA SOLO,いろんな人が歌ってきたように,2008,We are the Fellows,ポップロック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-967b6543d1,ASKA SOLO,君の好きだった歌へのプロローグ~背中で聞こえるユーモレスク,2008,ASKA SYMPHONIC CONCERT TOUR 2008 “SCENE”at The Bay,バラード,medium,ballad,low,オーケストラ／シンフォニック,high,False,False,収録アルバム「ASKA SYMPHONIC CONCERT TOUR 2008 “SCENE”at The Bay」の作品傾向から推定
+aska-lib-2ea98bc425,ASKA SOLO,砂時計のくびれた場所,2008,ASKA SYMPHONIC CONCERT TOUR 2008 “SCENE”at The Bay,バラード,medium,ballad,low,オーケストラ／シンフォニック,high,False,False,収録アルバム「ASKA SYMPHONIC CONCERT TOUR 2008 “SCENE”at The Bay」の作品傾向から推定
+aska-lib-6a55df9e4f,ASKA SOLO,Good Night,2009,STANDARD,ジャズ／スウィング,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-5d15dfee45,ASKA SOLO,L&R,2009,あなたが泣くことはない,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-2e0cbb4818,ASKA SOLO,Smile,2009,STANDARD,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-e3f5512fbe,ASKA SOLO,Stardust,2009,STANDARD,ジャズ／スウィング,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-859a079929,ASKA SOLO,The Christmas Song,2009,STANDARD,ジャズ／スウィング,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-7802b8e2ea,ASKA SOLO,あなたが泣くことはない,2009,あなたが泣くことはない,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-d428520018,ASKA SOLO,世界にMerry X'mas,2009,STANDARD,ジャズ／スウィング,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「STANDARD」の作品傾向から推定
+aska-lib-0da60a471a,ASKA SOLO,201号,2010,君の知らない君の歌,バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,収録アルバム「君の知らない君の歌」の作品傾向から推定
+aska-lib-21c9455c0e,ASKA SOLO,B.G.M,2010,君の知らない君の歌,バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,収録アルバム「君の知らない君の歌」の作品傾向から推定
+aska-lib-11ab8f2aba,ASKA SOLO,C-46,2010,君の知らない君の歌,バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,収録アルバム「君の知らない君の歌」の作品傾向から推定
+aska-lib-8be8dedaa3,ASKA SOLO,DO YA DO,2010,12,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-6343545ac3,ASKA SOLO,Far Away,2010,君の知らない君の歌,バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,収録アルバム「君の知らない君の歌」の作品傾向から推定
+aska-lib-db05f57a04,ASKA SOLO,LOVE SONG,2010,12,ポップロック,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-aa2954d944,ASKA SOLO,no doubt,2010,君の知らない君の歌,バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,収録アルバム「君の知らない君の歌」の作品傾向から推定
+aska-lib-46256c9cd2,ASKA SOLO,PRIDE,2010,12,ポップロック,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-6a92444494,ASKA SOLO,WALK,2010,12,ポップロック,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-b9785b6d5e,ASKA SOLO,お・や・す・み,2010,12,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「12」の作品傾向から推定
+aska-lib-b792c25dc6,ASKA SOLO,くぐりぬけて見れば,2010,君の知らない君の歌,バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,収録アルバム「君の知らない君の歌」の作品傾向から推定
+aska-lib-d13158c839,ASKA SOLO,めぐり逢い,2010,君の知らない君の歌,バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,収録アルバム「君の知らない君の歌」の作品傾向から推定
+aska-lib-ed7aeb9b48,ASKA SOLO,パラシュートの部屋で,2010,君の知らない君の歌,バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,収録アルバム「君の知らない君の歌」の作品傾向から推定
+aska-lib-7b64a03ce3,ASKA SOLO,君の好きだった歌,2010,君の知らない君の歌,バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,収録アルバム「君の知らない君の歌」の作品傾向から推定
+aska-lib-2198fe578c,ASKA SOLO,天気予報の恋人,2010,12,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-f744d4ae17,ASKA SOLO,好きになる,2010,君の知らない君の歌,バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,収録アルバム「君の知らない君の歌」の作品傾向から推定
+aska-lib-82e2d1520f,ASKA SOLO,恋人はワイン色,2010,12,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「12」の作品傾向から推定
+aska-lib-8129162641,ASKA SOLO,明け方の君,2010,君の知らない君の歌,バラード,medium,ballad,low,バンドサウンド（推定）,low,False,False,収録アルバム「君の知らない君の歌」の作品傾向から推定
+aska-lib-5032fc775d,ASKA SOLO,風のライオン,2010,12,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「12」の作品傾向から推定
+aska-lib-bc32cf9845,ASKA SOLO,Have Yourself A Merry Little Christmas,2011,BOOKEND,ジャズ／スウィング,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-3e974744f5,ASKA SOLO,Let It Snow! Let It Snow! Let It Snow!,2011,BOOKEND,ジャズ／スウィング,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-bb80fe3b81,ASKA SOLO,Love Is A Many-Splendored Thing,2011,BOOKEND,ジャズ／スウィング,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-3ee6c34954,ASKA SOLO,My Life,2011,BOOKEND,ジャズ／スウィング,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-755998750d,ASKA SOLO,What A Wonderful World,2011,BOOKEND,ジャズ／スウィング,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-2d8a40a42a,ASKA SOLO,あの鐘を鳴らすのはあなた,2011,ASKA CONCERT TOUR 10≫11 FACES,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-14927dc8f0,ASKA SOLO,上を向いて歩こう,2011,上を向いて歩こう,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-d79f229c0f,ASKA SOLO,巴里にひとり,2011,巴里にひとり,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-b709796d04,ASKA SOLO,廃墟の鳩,2011,廃墟の鳩,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-3a65a50c70,ASKA SOLO,思い出すなら,2011,BOOKEND,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-8b521d6f3f,ASKA SOLO,旅人よ,2011,旅人よ,フォーク／ニューミュージック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-0f0f6b8bd0,ASKA SOLO,BROTHER,2012,ASKA CONCERT2012 昭和が見ていたクリスマス！？ Prelude to The Bookend,ポップロック,medium,high,medium,バンドサウンド（推定）,low,False,False,収録アルバム「ASKA CONCERT2012 昭和が見ていたクリスマス！？ Prelude to The Bookend」の作品傾向から推定
+aska-lib-e75c25a9fa,ASKA SOLO,L&R (Album Mix),2012,SCRAMBLE,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-8b6597a492,ASKA SOLO,MOON LIGHT BLUES,2012,ASKA CONCERT2012 昭和が見ていたクリスマス！？ Prelude to The Bookend,ポップロック,medium,ballad,medium,バンドサウンド（推定）,low,False,False,収録アルバム「ASKA CONCERT2012 昭和が見ていたクリスマス！？ Prelude to The Bookend」の作品傾向から推定
+aska-lib-d5288d5386,ASKA SOLO,SCRAMBLE,2012,SCRAMBLE,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-e81fa64c5a,ASKA SOLO,UNI-VERSE (Album Mix),2012,SCRAMBLE,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-968364679f,ASKA SOLO,あの鐘を鳴らすのをあなた,2012,ASKA CONCERT2012 昭和が見ていたクリスマス！？ Prelude to The Bookend,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ASKA CONCERT2012 昭和が見ていたクリスマス！？ Prelude to The Bookend」の作品傾向から推定
+aska-lib-7293664ffe,ASKA SOLO,どんなことがあっても,2012,SCRAMBLE,ロック,medium,high,low,バンドサウンド（推定）,low,False,False,収録アルバム「SCRAMBLE」の作品傾向から推定
+aska-lib-87a8376594,ASKA SOLO,また逢う日まで,2012,ASKA CONCERT2012 昭和が見ていたクリスマス！？ Prelude to The Bookend,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-f37177fd30,ASKA SOLO,僕の来た道,2012,SCRAMBLE,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-8a29b5ee60,ASKA SOLO,僕はこの瞳で嘘をつく,2012,ASKA CONCERT2012 昭和が見ていたクリスマス！？ Prelude to The Bookend,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-dd138ebb4e,ASKA SOLO,夢のかなた,2012,ASKA CONCERT2012 昭和が見ていたクリスマス！？ Prelude to The Bookend,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ASKA CONCERT2012 昭和が見ていたクリスマス！？ Prelude to The Bookend」の作品傾向から推定
+aska-lib-8e5f8171a7,ASKA SOLO,天使の誘惑,2012,ASKA CONCERT2012 昭和が見ていたクリスマス！？ Prelude to The Bookend,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ASKA CONCERT2012 昭和が見ていたクリスマス！？ Prelude to The Bookend」の作品傾向から推定
+aska-lib-97fe0d841c,ASKA SOLO,朝をありがとう,2012,SCRAMBLE,ロック,medium,high,low,バンドサウンド（推定）,low,False,False,収録アルバム「SCRAMBLE」の作品傾向から推定
+aska-lib-41ff7e795c,ASKA SOLO,木綿のハンカチーフ,2012,木綿のハンカチーフ,フォーク／ニューミュージック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-5e2cf0532d,ASKA SOLO,歌の中には不自由がない,2012,SCRAMBLE,ロック,medium,high,low,バンドサウンド（推定）,low,False,False,収録アルバム「SCRAMBLE」の作品傾向から推定
+aska-lib-4122e50c84,ASKA SOLO,水ゆるく流れ,2012,SCRAMBLE,ロック,medium,high,low,バンドサウンド（推定）,low,False,False,収録アルバム「SCRAMBLE」の作品傾向から推定
+aska-lib-6bde75d658,ASKA SOLO,野いちごがゆれるように,2012,ASKA CONCERT2012 昭和が見ていたクリスマス！？ Prelude to The Bookend,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ASKA CONCERT2012 昭和が見ていたクリスマス！？ Prelude to The Bookend」の作品傾向から推定
+aska-lib-b4120cc6cc,ASKA SOLO,ここに幸あり,2013,「僕にできること」いま歌うシリーズ,ポップロック,low,mid,low,バンドサウンド（推定）,low,False,False,ASKAソロの作品文脈から推定
+aska-lib-9d266459f4,ASKA SOLO,さらば恋人,2013,「僕にできること」いま歌うシリーズ,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-3cc10e04e8,ASKA SOLO,七色のしあわせ,2013,「僕にできること」いま歌うシリーズ,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-dbfb5c990e,ASKA SOLO,冬の夜,2013,ASKA CONCERT TOUR 12＞＞13 ROCKET,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ASKA CONCERT TOUR 12＞＞13 ROCKET」の作品傾向から推定
+aska-lib-670cf6772e,ASKA SOLO,君は薔薇より美しい,2013,「僕にできること」いま歌うシリーズ,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-763598e314,ASKA SOLO,生きがい,2013,「僕にできること」いま歌うシリーズ,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-f829ac96b7,ASKA SOLO,蒼い星くず,2013,「僕にできること」いま歌うシリーズ,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-fa339231dc,ASKA SOLO,見上げてごらん夜の星を,2013,「僕にできること」いま歌うシリーズ,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-946248e88c,ASKA SOLO,Be Free(Demo),2014,Be Free,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-115,ASKA SOLO,Be free,2017,Too many people,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-922907986b,ASKA SOLO,Black&White,2017,Black&White,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-0faea1773b,ASKA SOLO,Fellows,2017,Black&White,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-251acb4691,ASKA SOLO,Fellows(Instrumental),2017,Fellows,ロック,high,high,low,電子音・シンセ主体（推定）,low,True,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-114,ASKA SOLO,FUKUOKA,2017,Too many people / Made in ASKA,ポップロック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-322adde038,ASKA SOLO,London~38 east end road,2017,Black&White,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-ff951de94e,ASKA SOLO,Loneliness,2017,Black&White,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-120,ASKA SOLO,Too many people,2017,Too many people,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-118,ASKA SOLO,X1,2017,Too many people,ダンス／シンセポップ,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-126,ASKA SOLO,しゃぼん,2017,Too many people,バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-119,ASKA SOLO,それでいいんだ今は,2017,Too many people,バラード,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-121,ASKA SOLO,と、いう話さ,2017,Too many people,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-lib-191128f9f1,ASKA SOLO,オレンジの海,2017,Black&White,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-116,ASKA SOLO,リハーサル,2017,Too many people,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-lib-4722e9f1c8,ASKA SOLO,今がいちばんいい,2017,Black&White,ロック,medium,high,low,バンドサウンド（推定）,low,False,False,収録アルバム「Black&White」の作品傾向から推定
+aska-124,ASKA SOLO,信じることが楽さ,2017,Too many people,ポップス,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-lib-8ab0f3984d,ASKA SOLO,僕であるために,2017,Black&White,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-122,ASKA SOLO,元気か自分,2017,Too many people,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-lib-ff3ec00925,ASKA SOLO,君と春が来る,2017,Black&White,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-f5e947a94b,ASKA SOLO,塗りつぶして行け!,2017,Black&White,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-71db9e59c0,ASKA SOLO,夢でいてくれるでしょう,2017,Black&White,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-125,ASKA SOLO,未来の勲章,2017,Too many people,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-117,ASKA SOLO,東京,2017,Too many people,ポップス,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-lib-d1dc3d4209,ASKA SOLO,石の風が吹く道,2017,Black&White,ロック,medium,high,low,バンドサウンド（推定）,low,False,False,収録アルバム「Black&White」の作品傾向から推定
+aska-lib-39688c8a68,ASKA SOLO,誰がために鐘は鳴る,2017,Black&White,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-123,ASKA SOLO,通り雨,2017,Too many people,バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-lib-1d5add61a2,ASKA SOLO,風景が僕をためしている,2017,Black&White,ロック,medium,high,low,バンドサウンド（推定）,low,False,False,収録アルバム「Black&White」の作品傾向から推定
+aska-lib-40395f2444,ASKA SOLO,黄昏を待たずに,2017,Black&White,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,収録アルバム「Black&White」の作品傾向から推定
+aska-127,ASKA SOLO,cry,2018,Made in ASKA,バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-128,ASKA SOLO,I'm busy,2018,Made in ASKA,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-130,ASKA SOLO,In My Circle,2018,Made in ASKA,ポップス,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-129,ASKA SOLO,you ＆ me,2018,Made in ASKA,ポップス,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-lib-92a3acc4d7,ASKA SOLO,イイ天気,2018,イイ天気,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-131,ASKA SOLO,メリーゴーランド,2018,Made in ASKA,ポップロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+aska-lib-bc113364f1,ASKA SOLO,修羅を行く,2018,修羅を行く,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-8d51e9dbfa,ASKA SOLO,大人じゃなくていい <Bonus Track>,2018,SCENE -Remix ver.-,バラード,medium,ballad,low,電子音・シンセ主体（推定）,high,False,False,収録アルバム「SCENE -Remix ver.-」の作品傾向から推定
+aska-lib-f5701247d8,ASKA SOLO,憲兵も王様も居ない城,2018,憲兵も王様も居ない城,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-e0e7803237,ASKA SOLO,星は何でも知っている,2018,星は何でも知っている,ロック,low,high,low,バンドサウンド（推定）,low,False,False,近年のASKA作品の文脈から推定
+aska-lib-a9bf56dce6,ASKA SOLO,未来の人よ,2018,未来の人よ,ロック,low,high,low,バンドサウンド（推定）,low,False,False,近年のASKA作品の文脈から推定
+aska-lib-e6e2a70cd4,ASKA SOLO,虹の花,2018,虹の花,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-7c10415832,ASKA SOLO,Breath of Bless~すべてのアスリートたちへ,2019,歌になりたい,ロック,medium,high,low,バンドサウンド（推定）,low,False,False,収録アルバム「歌になりたい」の作品傾向から推定
+aska-lib-0751b63cd7,ASKA SOLO,Man and Woman,2019,ASKA CONCERT TOUR 2019 Made in ASKA -40年のありったけ- in 日本武道館,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ASKA CONCERT TOUR 2019 Made in ASKA -40年のありったけ- in 日本武道館」の作品傾向から推定
+aska-lib-b508ff4ba3,ASKA SOLO,YAH YAH YAH,2019,ASKA CONCERT TOUR 2019 Made in ASKA -40年のありったけ- in 日本武道館,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-5f8435c6be,ASKA SOLO,YOUNG MAN (Y.M.C.A),2019,ASKA CONCERT TOUR 2019 Made in ASKA -40年のありったけ- in 日本武道館,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ASKA CONCERT TOUR 2019 Made in ASKA -40年のありったけ- in 日本武道館」の作品傾向から推定
+aska-lib-8e754aba45,ASKA SOLO,ロケットの樹の下で,2019,ASKA CONCERT TOUR 2019 Made in ASKA -40年のありったけ- in 日本武道館,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「ASKA CONCERT TOUR 2019 Made in ASKA -40年のありったけ- in 日本武道館」の作品傾向から推定
+aska-lib-2ea0defaee,ASKA SOLO,歌になりたい,2019,歌になりたい,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-a276313f04,ASKA SOLO,BIG TREE,2020,ASKA premium ensemble concert -higher ground- 2019≫2020,ロック,low,high,low,バンドサウンド（推定）,low,False,False,近年のASKA作品の文脈から推定
+aska-lib-3db4c5ff79,ASKA SOLO,HEART,2020,ASKA premium ensemble concert -higher ground- 2019≫2020,ロック,low,high,low,バンドサウンド（推定）,low,False,False,近年のASKA作品の文脈から推定
+aska-lib-c0a3e5b812,ASKA SOLO,higher ground,2020,ASKA premium ensemble concert -higher ground- 2019≫2020,ロック,low,high,low,バンドサウンド（推定）,low,False,False,近年のASKA作品の文脈から推定
+aska-lib-b0e16867be,ASKA SOLO,higher ground- overture,2020,ASKA premium ensemble concert -higher ground- 2019≫2020,ロック,low,high,low,バンドサウンド（推定）,low,False,False,近年のASKA作品の文脈から推定
+aska-lib-5bb15a2dbc,ASKA SOLO,RED HILL,2020,ASKA premium ensemble concert -higher ground- 2019≫2020,ロック,low,high,medium,バンドサウンド（推定）,low,False,False,近年のASKA作品の文脈から推定
+aska-lib-f4aec5d15f,ASKA SOLO,We Love Music,2020,Breath of Bless,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-4336f10fd6,ASKA SOLO,じゃんがじゃんがりん,2020,Breath of Bless,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-ad73029d3d,ASKA SOLO,どうしたの?,2020,Breath of Bless,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-35eafd3cbc,ASKA SOLO,一度きりの笑顔,2020,ASKA premium ensemble concert -higher ground- 2019≫2020,ロック,low,high,low,バンドサウンド（推定）,low,False,False,近年のASKA作品の文脈から推定
+aska-lib-fa4f6b2eb4,ASKA SOLO,僕のwonderful world,2020,僕のwonderful world,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-914f99cb23,ASKA SOLO,僕はMusic,2020,ASKA premium ensemble concert -higher ground- 2019≫2020,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-d5a95ca389,ASKA SOLO,幸せの黄色い風船,2020,幸せの黄色い風船,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-f87acd6d55,ASKA SOLO,忘れ物はあったかい,2020,Breath of Bless,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-ba0afc8127,ASKA SOLO,消えても忘れられても,2020,Breath of Bless,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-f96cbcb5b6,ASKA SOLO,百花繚乱,2020,Breath of Bless,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-3c4df22648,ASKA SOLO,自分じゃないか,2020,自分じゃないか,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-9ad15c0ba9,ASKA SOLO,青い海になる,2020,Breath of Bless,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-097dc9835b,ASKA SOLO,青春の鼓動,2020,ASKA premium ensemble concert -higher ground- 2019≫2020,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-6a022286a7,ASKA SOLO,I feel so good,2021,PRIDE,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-a0311f9412,ASKA SOLO,プラネタリウム,2021,笑って歩こうよ,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-101c635d16,ASKA SOLO,笑って歩こうよ,2021,笑って歩こうよ,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-edfb59175e,ASKA SOLO,Another one higher ground- overture,2022,ASKA premium concert tour -higher ground- アンコール公演 2022,ロック,low,high,low,バンドサウンド（推定）,low,False,False,近年のASKA作品の文脈から推定
+aska-lib-b933b209c7,ASKA SOLO,NO PAIN NO GAIN,2022,ASKA premium concert tour -higher ground- アンコール公演 2022,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-4dcbe16799,ASKA SOLO,not at all,2022,ASKA premium concert tour -higher ground- アンコール公演 2022,ロック,low,high,low,バンドサウンド（推定）,low,False,False,近年のASKA作品の文脈から推定
+aska-lib-6b673bb0c7,ASKA SOLO,それだけさ,2022,Wonderful world,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-50a8c0eafe,ASKA SOLO,だからって,2022,Wonderful world,ロック,medium,high,low,バンドサウンド（推定）,low,False,False,収録アルバム「Wonderful world」の作品傾向から推定
+aska-lib-6d085d8778,ASKA SOLO,どんな顔で笑えばいい,2022,Wonderful world,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-89bdc0e221,ASKA SOLO,なぜに君は帰らない,2022,ASKA premium concert tour -higher ground- アンコール公演 2022,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-e33b74e459,ASKA SOLO,パラダイス銀河,2022,ASKA premium concert tour -higher ground- アンコール公演 2022,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-cac3e1fa4f,ASKA SOLO,君,2022,Wonderful world,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-2e906f5f9d,ASKA SOLO,熱い想い,2022,ASKA premium concert tour -higher ground- アンコール公演 2022,ロック,low,high,low,バンドサウンド（推定）,low,False,False,近年のASKA作品の文脈から推定
+aska-lib-7ba5efefec,ASKA SOLO,誰の空,2022,Wonderful world,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-17c78f6b13,ASKA SOLO,On Your Mark,2023,ASKA Premium Concert Tour Wonderful World 2023,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-55539fb7a5,ASKA SOLO,To Love You More,2023,ASKA Premium Concert Tour Wonderful World 2023,ロック,medium,high,low,バンドサウンド（推定）,low,False,False,収録アルバム「ASKA Premium Concert Tour Wonderful World 2023」の作品傾向から推定
+aska-lib-36d5e488c0,ASKA SOLO,Touch the earth,2023,ASKA Premium Concert Tour Wonderful World 2023,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-ba88674af3,ASKA SOLO,Trip,2023,ASKA Premium Concert Tour Wonderful World 2023,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-3659ea1573,ASKA SOLO,You Raise Me Up,2023,ASKA Premium Concert Tour Wonderful World 2023,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-5de658daf8,ASKA SOLO,モーニングムーン,2023,ASKA Premium Concert Tour Wonderful World 2023,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-b6b900a375,ASKA SOLO,地球という名の都,2023,ASKA Premium Concert Tour Wonderful World 2023,ロック,medium,high,low,バンドサウンド（推定）,low,False,False,収録アルバム「ASKA Premium Concert Tour Wonderful World 2023」の作品傾向から推定
+aska-lib-30fbe96b13,ASKA SOLO,PRIDE [tiny desk concerts JAPAN],2025,tiny desk concerts JAPAN,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-11a5653383,ASKA SOLO,SAY YES [tiny desk concerts JAPAN],2025,tiny desk concerts JAPAN,ロック,low,high,low,バンドサウンド（推定）,low,False,False,近年のASKA作品の文脈から推定
+aska-lib-7c49be4e37,ASKA SOLO,はじまりはいつも雨 [tiny desk concerts JAPAN],2025,tiny desk concerts JAPAN,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-53def3a465,ASKA SOLO,僕はこの瞳で嘘をつく [tiny desk concerts JAPAN],2025,tiny desk concerts JAPAN,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+aska-lib-19928c3c71,ASKA SOLO,太陽と埃の中で [tiny desk concerts JAPAN],2025,tiny desk concerts JAPAN,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-141,MULTI MAX,BELIEVE,1989,HEAVEN,ポップス,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-140,MULTI MAX,BON VOYAGE,1989,HEAVEN,ポップス,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-lib-7b12743bfa,MULTI MAX,Darlin',1989,SOME DAY,ポップロック,medium,mid,low,バンドサウンド（推定）,low,False,False,収録アルバム「SOME DAY」の作品傾向から推定
+multimax-139,MULTI MAX,GO CRAZY,1989,HEAVEN,ファンク／ソウル,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-lib-bdb54dc226,MULTI MAX,HEAVEN,1989,HEAVEN,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-137,MULTI MAX,I MISS YOU,1989,HEAVEN,ポップス,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-lib-2ce69a3865,MULTI MAX,KIGEN GA WARUINO,1989,HEAVEN,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-135,MULTI MAX,MEBIUS,1989,HEAVEN,ファンク／ソウル,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-132,MULTI MAX,MOFU,1989,HEAVEN,ロック,medium,high,medium,電子音・シンセ主体（推定）,low,True,False,既存の初期タグを維持（暫定）
+multimax-138,MULTI MAX,MOON,1989,HEAVEN,バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-133,MULTI MAX,MULTI MAXのテーマ,1989,HEAVEN,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-134,MULTI MAX,OH MY GOD!,1989,HEAVEN,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-lib-da4b1973d8,MULTI MAX,QUIET H (Instrumental),1989,HEAVEN,ロック,medium,high,low,電子音・シンセ主体（推定）,low,True,False,収録アルバム「HEAVEN」の作品傾向から推定
+multimax-136,MULTI MAX,SOME DAY,1989,HEAVEN / SINGLE,ポップロック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-144,MULTI MAX,DEEP,1991,STILL,ロック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-150,MULTI MAX,FAIRY TALE,1991,STILL,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-145,MULTI MAX,LEAVE IT TO THE FUTURE,1991,STILL,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-147,MULTI MAX,Milky Way Blues,1991,STILL / Oki Doki!,バラード,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-lib-a2988896dc,MULTI MAX,SO SO,1991,LOVE,ポップス,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-lib-d03d855956,MULTI MAX,STILL,1991,STILL,バラード,high,ballad,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-143,MULTI MAX,SURPRISE,1991,STILL,ファンク／ソウル,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-149,MULTI MAX,THAT'S LIFE,1991,STILL,ロック,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-146,MULTI MAX,THE WOMAN I LOVE,1991,STILL,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-142,MULTI MAX,WINDY ROAD,1991,STILL / SINGLE,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-148,MULTI MAX,WORKING,1991,STILL,ファンク／ソウル,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-153,MULTI MAX,I JUST WANNA SLEEP,1992,Human,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-156,MULTI MAX,LOVE,1992,Human / SINGLE,ポップス,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-lib-459ecc1c92,MULTI MAX,MOFU III (馬亜日酒の日々),1992,Human,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-151,MULTI MAX,MOFUII,1992,Human,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-158,MULTI MAX,NO EXCUSE,1992,Human,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-152,MULTI MAX,PARADISE,1992,Human,ファンク／ソウル,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-154,MULTI MAX,RAINY DAY,1992,Human,バラード,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-159,MULTI MAX,TIME IS FLYING,1992,Human / SINGLE,ファンク／ソウル,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-157,MULTI MAX,僕と君のように,1992,Human,ポップロック,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-155,MULTI MAX,島の娘,1992,Human,ポップス,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-lib-957797e951,MULTI MAX,遠い街から,1992,Human,ポップロック,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-lib-b15d8cbe67,MULTI MAX,遠い街から(オリジナルカラオケ),1992,遠い街から,ポップロック,high,ballad,medium,バンドサウンド（推定）,low,False,True,曲名ベースの既知曲・カバー曲の個別補正
+multimax-161,MULTI MAX,Hello!,1993,RE-BIRTH,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-162,MULTI MAX,I CAN'T STOP EATING-食わずにはいられない,1993,RE-BIRTH,ファンク／ソウル,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-164,MULTI MAX,TEARS,1993,RE-BIRTH / SINGLE,バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-160,MULTI MAX,WANNA BE YOUR MAN,1993,RE-BIRTH,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-165,MULTI MAX,勇気の言葉,1993,RE-BIRTH / SINGLE,ポップロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-lib-43a12cbbf5,MULTI MAX,勇気の言葉 (オリジナル・カラオケ),1993,勇気の言葉,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,True,曲名ベースの既知曲・カバー曲の個別補正
+multimax-163,MULTI MAX,愛してる,1993,RE-BIRTH,バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-166,MULTI MAX,組曲 WANDERING,1993,RE-BIRTH,その他・実験的,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-174,MULTI MAX,MARRY ME,1994,"Well,Well,Well",バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-lib-1b32bdcea4,MULTI MAX,MOFU IV,1994,"Well, Well, Well",ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-168,MULTI MAX,MUSIC,1994,"Well,Well,Well",ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-lib-f337ee0001,MULTI MAX,"Well, Well, Well",1994,"Well, Well, Well",ポップロック,high,mid,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-171,MULTI MAX,いいんじゃあないのｫ,1994,"Well,Well,Well",ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-169,MULTI MAX,ひらひら,1994,"Well,Well,Well",ポップロック,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-167,MULTI MAX,愛がお前をすくい投げ,1994,"Well,Well,Well",ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-173,MULTI MAX,愛の空で,1994,"Well,Well,Well / SINGLE",ポップロック,high,ballad,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-lib-6f84e2c9b4,MULTI MAX,愛の空で (オリジナル・カラオケ),1994,愛の空で,ポップロック,high,mid,low,バンドサウンド（推定）,low,False,True,曲名ベースの既知曲・カバー曲の個別補正
+multimax-170,MULTI MAX,月が言い訳をしてる,1994,"Well,Well,Well",バラード,medium,ballad,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-172,MULTI MAX,螺旋の舞台,1994,"Well,Well,Well / SINGLE",ポップロック,medium,mid,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-179,MULTI MAX,Cheer Up,1996,Oki Doki!,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-lib-4c39062226,MULTI MAX,MOFU V,1996,Oki doki!,ロック,high,high,low,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-182,MULTI MAX,Mr.Liverpool,1996,Oki Doki! / SINGLE,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-lib-9366f6fa9b,MULTI MAX,Mr.LIVERPOOL (オリジナル・カラオケ),1996,どうだい,ロック,high,high,low,バンドサウンド（推定）,low,False,True,曲名ベースの既知曲・カバー曲の個別補正
+multimax-180,MULTI MAX,My Treasure,1996,Oki Doki!,ポップス,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-178,MULTI MAX,Style,1996,Oki Doki!,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-176,MULTI MAX,どうだい,1996,Oki Doki! / SINGLE,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-lib-35a20d9f01,MULTI MAX,どうだい (オリジナル・カラオケ),1996,どうだい,ロック,high,high,medium,バンドサウンド（推定）,low,False,True,曲名ベースの既知曲・カバー曲の個別補正
+multimax-183,MULTI MAX,官能のEsplendida!,1996,Oki Doki!,ロック,medium,high,medium,バンドサウンド（推定）,low,False,False,既存の初期タグを維持（暫定）
+multimax-175,MULTI MAX,暁の三匹,1996,Oki Doki!,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-177,MULTI MAX,機嫌が悪いの(Oki Doki!),1996,Oki Doki!,ロック,high,high,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正
+multimax-181,MULTI MAX,箱の中身はなんだろう,1996,Oki Doki!,ポップス,high,mid,medium,バンドサウンド（推定）,low,False,False,曲名ベースの既知曲・カバー曲の個別補正

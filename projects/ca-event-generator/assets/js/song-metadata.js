@@ -1,8 +1,9 @@
-/* C&A EVENT GENERATOR — editable song metadata v0.6.0 */
+/* C&A EVENT GENERATOR — editable song metadata v0.6.1 */
 (function () {
   "use strict";
 
   const STORAGE_KEY = "ca-event-generator-song-metadata-v1";
+  const UNDO_KEY = "ca-event-generator-song-metadata-undo-v1";
   const GENRES = {
     pop: "ポップス",
     poprock: "ポップロック",
@@ -50,7 +51,8 @@
     merged.genreLabel = GENRES[merged.genre] || GENRES.unknown;
     merged.energyLabel = ENERGY[merged.energy] || "未設定";
     merged.arrangementLabel = ARRANGEMENTS[merged.arrangement] || ARRANGEMENTS.unknown;
-    merged.genreStatus = patch.genre ? "user" : (merged.genre === "unknown" ? "unverified" : "provisional");
+    merged.genreStatus = patch.genre ? "user" : (merged.genreStatus || (merged.genre === "unknown" ? "unverified" : "provisional"));
+    merged.genreConfidence = patch.genre ? "high" : (merged.genreConfidence || "low");
     return merged;
   }
 
@@ -83,17 +85,44 @@
   }
 
   function resetAll() {
+    // Preserve the current custom tags before resetting to the fully classified baseline.
+    localStorage.setItem(UNDO_KEY, JSON.stringify({ savedAt: new Date().toISOString(), overrides }));
     overrides = {};
     localStorage.removeItem(STORAGE_KEY);
     window.dispatchEvent(new CustomEvent("ca-song-metadata-updated", { detail: { reset: true } }));
   }
 
+  function undoReset() {
+    try {
+      const snapshot = JSON.parse(localStorage.getItem(UNDO_KEY) || "null");
+      if (!snapshot || !snapshot.overrides || typeof snapshot.overrides !== "object") return 0;
+      overrides = snapshot.overrides;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides));
+      localStorage.removeItem(UNDO_KEY);
+      window.dispatchEvent(new CustomEvent("ca-song-metadata-updated", { detail: { undo: true } }));
+      return Object.keys(overrides).length;
+    } catch (_) {
+      return 0;
+    }
+  }
+
   function exportData() {
+    const all = window.CA_EVENT_SONGS?.songs || [];
+    const snapshot = {};
+    all.forEach((song) => {
+      const merged = decorate(song);
+      snapshot[song.id] = {
+        genre: merged.genre,
+        energy: merged.energy,
+        arrangement: merged.arrangement
+      };
+    });
     return {
       format: "ca-event-generator-song-metadata",
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
-      overrides
+      scope: "full-library-snapshot",
+      overrides: snapshot
     };
   }
 
@@ -129,6 +158,8 @@
     exportData,
     importText,
     getOverrideCount: () => Object.keys(overrides).length,
+    undoReset,
+    canUndoReset: () => Boolean(localStorage.getItem(UNDO_KEY)),
     getStorageKey: () => STORAGE_KEY
   };
 })();

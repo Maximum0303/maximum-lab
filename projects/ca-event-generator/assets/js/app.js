@@ -215,7 +215,7 @@
       row.appendChild(copy);
       const tags = document.createElement("span");
       tags.className = "song-tags";
-      const genreStatusLabel = song.genreStatus === "user" ? "調整済" : (song.genreStatus === "unverified" ? "未確認" : "仮");
+      const genreStatusLabel = song.genreStatus === "user" ? "調整済" : (song.genreStatus === "unverified" ? "未確認" : `仮・${({high:"高",medium:"中",low:"低"})[song.genreConfidence] || "低"}確度`);
       const genreText = `${song.genreLabel || "ジャンル未確認"} · ${genreStatusLabel}`;
       addTextElement(tags, "span", `genre-pill genre-${song.genre || "unknown"}`, genreText);
       addTextElement(tags, "span", `energy-pill energy-${song.energy}`, ({ high: "アップテンポ", mid: "ミドル", ballad: "スロー", unknown: "曲調未確認" })[song.energy] || "曲調未確認");
@@ -326,9 +326,13 @@
       list.appendChild(row);
     });
     const instrumentalCount = songs.filter((song) => song.isInstrumental).length;
+    const karaokeCount = songs.filter((song) => song.isKaraoke).length;
+    const genreCounts = songs.reduce((counts, song) => { counts[song.genre] = (counts[song.genre] || 0) + 1; return counts; }, {});
     const remaining = Math.max(0, filtered.length - visibleSongs.length);
     const showingNote = remaining ? ` · FIRST ${visibleSongs.length} SHOWN — SEARCH TO NARROW` : "";
-    $("song-meta-count").textContent = `${filtered.length} MATCHES / ${songs.length} RECORDS · ${window.CA_EVENT_SONGS.getUniqueCompositionCount()} SONGS · ${instrumentalCount} INSTRUMENTAL · ${window.CASongMetadata.getOverrideCount()} CUSTOMIZED${showingNote}`;
+    $("song-meta-count").textContent = `${filtered.length} MATCHES / ${songs.length} RECORDS · ${window.CA_EVENT_SONGS.getUniqueCompositionCount()} SONGS · ${instrumentalCount} INSTRUMENTAL · ${karaokeCount} KARAOKE (EXCLUDED) · ${Object.keys(genreCounts).length} GENRE LABELS · ${window.CASongMetadata.getOverrideCount()} CUSTOMIZED${showingNote}`;
+    const undoButton = $("undo-song-meta-reset-button");
+    if (undoButton) undoButton.disabled = !window.CASongMetadata.canUndoReset();
     const instrumentals = window.CA_EVENT_SONGS.getInstrumentalCount();
     const uniqueCount = window.CA_EVENT_SONGS.getUniqueCompositionCount();
     const libraryBadge = $("song-library-count");
@@ -877,11 +881,17 @@
   $("choose-song-meta-file-button").addEventListener("click", () => $("song-meta-import-file").click());
   $("song-meta-import-file").addEventListener("change", importSongMetadata);
   $("reset-song-meta-button").addEventListener("click", () => {
-    if (!window.confirm("手動で変更した全曲のジャンル・曲調・編成タグを初期分類に戻しますか？")) return;
+    if (!window.confirm("手動で変更した分類を、今回収録した923レコードの仮分類ベースラインに戻します。現在のカスタム分類はUNDOで1回だけ復元できます。続けますか？")) return;
     window.CASongMetadata.resetAll();
     renderSongMetadataEditor();
     if (currentEvent) renderSetlist(currentEvent);
-    $("song-meta-feedback").textContent = "すべてのカスタム分類を初期値に戻しました。";
+    $("song-meta-feedback").textContent = "全曲を分類済みの初期ベースラインへ戻しました。必要ならUNDO LAST RESETで直前のカスタム分類を復元できます。";
+  });
+  $("undo-song-meta-reset-button").addEventListener("click", () => {
+    const restored = window.CASongMetadata.undoReset();
+    renderSongMetadataEditor();
+    if (currentEvent) renderSetlist(currentEvent);
+    $("song-meta-feedback").textContent = restored ? `${restored}件の直前のカスタム分類を復元しました。` : "復元できるリセット履歴はありません。";
   });
   ["poster-style", "poster-palette", "poster-ratio", "poster-include-tagline", "poster-include-setlist"].forEach((id) => {
     $(id).addEventListener("change", updatePosterPreview);
