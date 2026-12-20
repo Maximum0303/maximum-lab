@@ -212,7 +212,10 @@
     if (!library || !Array.isArray(library.songs)) throw new Error("楽曲データを読み込めませんでした。");
 
     const count = Math.max(8, Math.min(24, Number(options.trackCount) || 18));
-    const encoreCount = Math.max(1, Math.min(count - 4, Number(options.encoreCount) || 3));
+    const requestedEncoreCount = Number(options.encoreCount);
+    const encoreCount = options.encoreCount === 0 || requestedEncoreCount === 0
+      ? 0
+      : Math.max(1, Math.min(count - 4, requestedEncoreCount || 3));
     const style = options.style || "balanced";
     const genre = options.genre || "all";
     const arrangement = options.arrangement || "all";
@@ -240,7 +243,12 @@
     let mainSelection;
     let encoreSelection;
 
-    if (event.artistKey === "allstars") {
+    if (encoreCount === 0) {
+      mainSelection = event.artistKey === "allstars"
+        ? drawForArtists(pool, count, style)
+        : draw(pool, count, style);
+      encoreSelection = [];
+    } else if (event.artistKey === "allstars") {
       mainSelection = drawForArtists(pool, mainCount, style);
       const used = new Set(mainSelection.map(selectionKey));
       const encorePool = pool.filter((song) => song.roles.includes("encore") || song.tier === "signature");

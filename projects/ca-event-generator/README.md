@@ -1,4 +1,4 @@
-# C&A EVENT GENERATOR — v1.3.0
+# C&A EVENT GENERATOR — v1.4.0
 
 Maximum Lab向けの、CHAGE and ASKA / CHAGE / ASKA / MULTI MAXをテーマにした架空イベント・プロデュースジェネレーターです。GitHub Pagesで動作する静的Webアプリで、サーバーやAPIキーは不要です。
 
@@ -8,7 +8,7 @@ Maximum Lab向けの、CHAGE and ASKA / CHAGE / ASKA / MULTI MAXをテーマに�
 
 公開URL：`https://maximum0303.github.io/maximum-lab/projects/ca-event-generator/`
 
-## v1.3.0 — LIVE TIMELINE DISPLAY FIX
+## v1.4.0 — LIVE TIMELINE DISPLAY FIX
 
 - 経過時間を`+HH:MM:SS`形式に統一し、小数秒・浮動小数点誤差が表示されないよう修正。
 - 演奏時間を秒単位に丸めて積算し、合計時間も分単位の整数で表示。

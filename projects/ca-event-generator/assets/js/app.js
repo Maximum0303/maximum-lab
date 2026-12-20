@@ -257,6 +257,10 @@
       currentEvent.livePerformance.startTime = currentEvent.timePlan?.start || "18:00";
     }
     if (!currentEvent.livePerformance.productionCues || typeof currentEvent.livePerformance.productionCues !== "object") currentEvent.livePerformance.productionCues = {};
+    if (typeof currentEvent.livePerformance.openingFilmEnabled !== "boolean") currentEvent.livePerformance.openingFilmEnabled = true;
+    if (typeof currentEvent.livePerformance.endingFilmEnabled !== "boolean") currentEvent.livePerformance.endingFilmEnabled = true;
+    if (!Number.isFinite(Number(currentEvent.livePerformance.openingFilmMinutes))) currentEvent.livePerformance.openingFilmMinutes = 3;
+    if (!Number.isFinite(Number(currentEvent.livePerformance.endingFilmMinutes))) currentEvent.livePerformance.endingFilmMinutes = 3;
     return currentEvent.livePerformance;
   }
   function elapsedLabel(totalSeconds) {
@@ -287,6 +291,8 @@
     if (startField && document.activeElement !== startField) startField.value = script.startTime;
     const doorLabel = $("live-script-door-time");
     if (doorLabel) doorLabel.textContent = `開場 ${currentEvent.timePlan?.doors || "—"}`;
+    [["live-opening-film-enabled", "openingFilmEnabled"], ["live-ending-film-enabled", "endingFilmEnabled"]].forEach(([id, key]) => { const field = $(id); if (field && document.activeElement !== field) field.checked = script[key]; });
+    [["live-opening-film-duration", "openingFilmMinutes"], ["live-ending-film-duration", "endingFilmMinutes"]].forEach(([id, key]) => { const field = $(id); if (field && document.activeElement !== field) field.value = String(script[key]); });
     const entries = []; let cursorSeconds = 0;
     const add = (kind, title, description, durationMinutes, cueKey) => {
       const lengthSeconds = Math.max(0, Math.round((Number(durationMinutes) || 0) * 60));
@@ -295,6 +301,7 @@
       cursorSeconds += lengthSeconds;
     };
     const main = currentEvent.setlist.mainSet || [], encore = currentEvent.setlist.encore || [];
+    if (script.openingFilmEnabled) add("film", "OPENING FILM / オープニングフィルム", "開演時の映像上映・暗転から本編への導入", Number(script.openingFilmMinutes) || 3, "film:opening");
     add("stage", "OPENING", script.opening, 2);
     const addSong = (song, index, section) => add("song", `${String(index + 1).padStart(2, "0")}  ${song.title}`, `${section} · ${song.artistLabel || song.artist || ""}`, Number(song.estimatedMinutes) || 4, `song:${song.id || song.compositionKey || song.title}`);
     main.forEach((song, index) => {
@@ -303,9 +310,12 @@
       if (index === Math.max(2, Math.floor(main.length * 0.62)) - 1) add("mc", "MC 2", script.mc2, 4);
       if (index === main.length - 2 && main.length > 4) add("mc", "MC 3", script.mc3, 3);
     });
-    add("stage", "ENCORE CALL / 転換", "本編終了・アンコール待ち・再登場", 4);
-    encore.forEach((song, index) => { if (index === 0) add("mc", "ENCORE MC", script.encore, 2); addSong(song, index, "ENCORE"); });
+    if (encore.length) {
+      add("stage", "ENCORE CALL / 転換", "本編終了・アンコール待ち・再登場", 4, "stage:encore-call");
+      encore.forEach((song, index) => { if (index === 0) add("mc", "ENCORE MC", script.encore, 2, "mc:encore"); addSong(song, index, "ENCORE"); });
+    }
     add("stage", "CLOSING", script.closing, 2);
+    if (script.endingFilmEnabled) add("film", "ENDING FILM / エンディングフィルム", "終演後の映像上映・退場演出", Number(script.endingFilmMinutes) || 3, "film:ending");
     entries.forEach((entry) => {
       const li = document.createElement("li"); li.className = `live-script-item live-script-${entry.kind}`;
       const time = document.createElement("span"); time.className = "live-script-time";
@@ -345,6 +355,8 @@
     LIVE_SCRIPT_FIELDS.forEach(([key]) => { const field = $(`live-script-${key}`); if (field) script[key] = field.value.slice(0, 1600); });
     const startField = $("live-script-start-time");
     if (startField && /^([01]\d|2[0-3]):[0-5]\d$/.test(startField.value)) script.startTime = startField.value;
+    [["live-opening-film-enabled", "openingFilmEnabled"], ["live-ending-film-enabled", "endingFilmEnabled"]].forEach(([id, key]) => { const field = $(id); if (field) script[key] = field.checked; });
+    [["live-opening-film-duration", "openingFilmMinutes"], ["live-ending-film-duration", "endingFilmMinutes"]].forEach(([id, key]) => { const field = $(id); if (field) script[key] = Number(field.value) || 3; });
     buildLiveTimeline(); updateFavoriteButton();
   }
   function copyLiveScript() {
@@ -381,6 +393,8 @@
     $("encore-set-count").textContent = `${String(setlist.encoreCount).padStart(2, "0")} TRACKS`;
     renderTrackList("setlist-main-list", setlist.mainSet, 1, "main");
     renderTrackList("setlist-encore-list", setlist.encore, setlist.mainCount + 1, "encore");
+    const encoreGroup = document.querySelector(".encore-group");
+    if (encoreGroup) encoreGroup.hidden = !setlist.encore.length;
     renderSetlistVersions();
     buildLiveTimeline();
     const genreNote = setlist.genre && setlist.genre !== "all" ? `ジャンル：${setlist.genreLabel}。` : "ジャンル指定なし。";
@@ -1331,6 +1345,9 @@
   $("live-script-copy-button").addEventListener("click", copyLiveScript);
   LIVE_SCRIPT_FIELDS.forEach(([key]) => { $(`live-script-${key}`).addEventListener("input", syncLiveScriptFields); });
   $("live-script-start-time").addEventListener("input", syncLiveScriptFields);
+  ["live-opening-film-enabled", "live-ending-film-enabled", "live-opening-film-duration", "live-ending-film-duration"].forEach((id) => {
+    $(id).addEventListener("change", syncLiveScriptFields);
+  });
   $("song-meta-search").addEventListener("input", renderSongMetadataEditor);
   $("song-meta-artist").addEventListener("change", renderSongMetadataEditor);
   $("song-meta-list").addEventListener("change", handleSongMetadataChange);
