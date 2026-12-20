@@ -104,7 +104,9 @@
 
     let scale = options.scale || "all";
     if (scale === "all") {
-      const possible = level >= 4 ? ["hall", "arena", "dome", "outdoor", "small"] : ["hall", "arena", "hall", "dome", "small"];
+      const possible = eventType === "festival"
+        ? ["outdoor", "outdoor", "arena"]
+        : level >= 4 ? ["hall", "arena", "dome", "outdoor", "small"] : ["hall", "arena", "hall", "dome", "small"];
       scale = pick(possible);
     }
 

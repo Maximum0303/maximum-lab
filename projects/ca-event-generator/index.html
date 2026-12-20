@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="CHAGE and ASKA、CHAGE、ASKA、MULTI MAXの世界から架空のライブ・イベント名を生み出すジェネレーター。">
+  <meta name="description" content="CHAGE and ASKA、CHAGE、ASKA、MULTI MAXの架空イベント名と開催プロフィールを生成するMaximum Labの実験ツール。">
   <title>C&A EVENT GENERATOR | Maximum Lab</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="data/catalog.js" defer></script>
   <script src="assets/js/generator.js" defer></script>
+  <script src="assets/js/profile.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </head>
 <body>
@@ -21,7 +22,7 @@
       <span><strong>MAXIMUM LAB</strong><small>IDEAS, EXPERIMENTS & LITTLE CREATIONS</small></span>
     </a>
     <div class="header-right">
-      <span class="version-pill">EXPERIMENT 001 <b>v0.1.0</b></span>
+      <span class="version-pill">EXPERIMENT 001 <b>v0.2.0</b></span>
       <a class="back-link" href="#about">ABOUT <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -195,6 +196,48 @@
               <span class="meta-chip" id="result-level-chip">IMAGINATION 3/5</span>
             </div>
             <div class="tagline-block"><span class="detail-label">CATCHPHRASE</span><p id="result-tagline"></p></div>
+
+            <section class="profile-section" id="profile-section" aria-labelledby="profile-heading">
+              <div class="profile-heading-row">
+                <div><p class="eyebrow">02 / EVENT PROFILE</p><h3 id="profile-heading">イベント開催概要</h3></div>
+                <button class="text-button" id="reroll-profile-button" type="button">DETAILS RE-GENERATE ↻</button>
+              </div>
+              <div class="profile-facts">
+                <article class="profile-fact"><span class="detail-label">DATE</span><strong id="profile-date"></strong><small id="profile-format"></small></article>
+                <article class="profile-fact"><span class="detail-label">VENUE</span><strong id="profile-venue"></strong><small id="profile-location"></small></article>
+                <article class="profile-fact"><span class="detail-label">DOORS / START</span><strong id="profile-time"></strong><small id="profile-duration"></small></article>
+              </div>
+              <div class="profile-card">
+                <span class="detail-label">EVENT CONCEPT</span>
+                <p id="profile-concept"></p>
+              </div>
+              <div class="profile-columns">
+                <article class="profile-card">
+                  <span class="detail-label">ARTISTS / PERFORMERS</span>
+                  <ul class="performer-list" id="profile-performers"></ul>
+                </article>
+                <article class="profile-card">
+                  <span class="detail-label">TICKET PLAN（FICTIONAL）</span>
+                  <div class="ticket-line"><span id="ticket-standard-label">一般・指定席</span><strong id="ticket-standard"></strong></div>
+                  <div class="ticket-line"><span id="ticket-premium-label">プレミアム席</span><strong id="ticket-premium"></strong></div>
+                  <small class="ticket-note" id="ticket-note"></small>
+                </article>
+              </div>
+              <article class="profile-card schedule-card">
+                <div class="schedule-heading"><div><span class="detail-label">SHOW SCHEDULE</span><h4>当日の進行イメージ</h4></div><span class="schedule-disclaimer">※予定・架空設定</span></div>
+                <div class="schedule-list" id="profile-program"></div>
+              </article>
+              <article class="profile-card tour-card" id="tour-card" hidden>
+                <span class="detail-label">TOUR SCHEDULE</span>
+                <h4>ツアー日程（架空）</h4>
+                <div class="tour-list" id="profile-tour-stops"></div>
+              </article>
+              <p class="profile-disclaimer" id="profile-disclaimer"></p>
+              <div class="profile-actions">
+                <button class="secondary-button" id="copy-profile-button" type="button">COPY FULL PROFILE <span>▣</span></button>
+              </div>
+            </section>
+
             <div class="result-actions">
               <button class="secondary-button" id="copy-button" type="button">COPY TITLE <span>▣</span></button>
               <button class="secondary-button" id="favorite-button" type="button">SAVE TO FAVORITES <span>♡</span></button>
@@ -202,27 +245,27 @@
             </div>
             <p class="saved-feedback" id="saved-feedback" role="status"></p>
           </div>
-          <div class="result-footer"><span>MAXIMUM LAB / C&amp;A EVENT GENERATOR</span><span>01 — NAME GENERATION</span></div>
+          <div class="result-footer"><span>MAXIMUM LAB / C&amp;A EVENT GENERATOR</span><span>02 — EVENT PROFILE</span></div>
         </section>
       </div>
     </section>
 
     <section class="how-section">
       <div class="section-heading compact-heading">
-        <div><p class="eyebrow">02 / HOW TO PLAY</p><h2>遊び方は、シンプル。</h2></div>
+        <div><p class="eyebrow">03 / HOW TO PLAY</p><h2>遊び方は、シンプル。</h2></div>
       </div>
       <div class="steps-grid">
         <article class="step-card"><span>01</span><div class="step-icon">☷</div><h3>SELECT</h3><p>アーティストやイベントの条件を選択。</p></article>
         <article class="step-card"><span>02</span><div class="step-icon">✳</div><h3>GENERATE</h3><p>ボタンひとつで架空イベント名を生成。</p></article>
-        <article class="step-card"><span>03</span><div class="step-icon">♡</div><h3>SAVE</h3><p>お気に入りのタイトルを保存して楽しもう。</p></article>
+        <article class="step-card"><span>03</span><div class="step-icon">▤</div><h3>PRODUCE</h3><p>開催概要・出演者・チケット・進行を自動生成。</p></article>
       </div>
     </section>
 
     <section class="roadmap-section">
-      <div class="section-heading compact-heading"><div><p class="eyebrow">03 / DEVELOPMENT ROADMAP</p><h2>これから広がる機能。</h2></div></div>
+      <div class="section-heading compact-heading"><div><p class="eyebrow">04 / DEVELOPMENT ROADMAP</p><h2>これから広がる機能。</h2></div></div>
       <div class="roadmap-list">
-        <div class="roadmap-item current"><span class="roadmap-version">v0.1.0</span><div><strong>イベント名ジェネレーター</strong><p>アーティスト・ジャンル・作品モチーフからイベント名を生成。</p></div><span class="roadmap-state">CURRENT</span></div>
-        <div class="roadmap-item"><span class="roadmap-version">v0.2.0</span><div><strong>イベントプロフィール</strong><p>開催日・会場・出演者・コンセプトなどを自動設定。</p></div><span class="roadmap-state">PLANNED</span></div>
+        <div class="roadmap-item complete"><span class="roadmap-version">v0.1.0</span><div><strong>イベント名ジェネレーター</strong><p>アーティスト・ジャンル・作品モチーフからイベント名を生成。</p></div><span class="roadmap-state">COMPLETE</span></div>
+        <div class="roadmap-item current"><span class="roadmap-version">v0.2.0</span><div><strong>イベントプロフィール</strong><p>開催日・会場・出演者・コンセプト・チケット・進行を自動設定。</p></div><span class="roadmap-state">CURRENT</span></div>
         <div class="roadmap-item"><span class="roadmap-version">v0.3.0</span><div><strong>セットリストメーカー</strong><p>アーティスト別の楽曲データから架空のセットリストを作成。</p></div><span class="roadmap-state">PLANNED</span></div>
         <div class="roadmap-item"><span class="roadmap-version">v0.4.0</span><div><strong>POSTER STUDIO</strong><p>イベントロゴ・ポスターのデザインと画像書き出し。</p></div><span class="roadmap-state">PLANNED</span></div>
         <div class="roadmap-item"><span class="roadmap-version">v0.5.0</span><div><strong>MY COLLECTION</strong><p>イベントの編集・お気に入り・データのバックアップ。</p></div><span class="roadmap-state">PLANNED</span></div>
@@ -236,6 +279,6 @@
     </section>
   </main>
 
-  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v0.1.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v0.2.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>

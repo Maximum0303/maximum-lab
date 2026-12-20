@@ -1,77 +1,78 @@
-# C&A EVENT GENERATOR — v0.1.0
+# C&A EVENT GENERATOR — v0.2.0
 
-Maximum Lab向けの、架空のC&A関連イベント名ジェネレーターです。
+Maximum Lab向けの、CHAGE and ASKA / CHAGE / ASKA / MULTI MAXをテーマにした架空イベント・プロデュースジェネレーターです。
 
-## v0.1.0の機能
+## v0.2.0の機能
 
+### イベント名生成（v0.1.0から継続）
 - 対象アーティスト：CHAGE and ASKA / CHAGE / ASKA / MULTI MAX / ALL STARS
 - イベント種別：SPECIAL LIVE / TOUR / FESTIVAL / ANNIVERSARY / SPECIAL PROJECT / FAN EVENT
 - ネーミング傾向：RANDOM MIX / OFFICIAL / DRAMATIC / PLAYFUL
 - 言語：日本語 / ENGLISH / 和洋折衷 / おまかせ
 - 会場規模：ライブハウス / ホール / アリーナ / ドーム / 野外
-- 作品・時代モチーフ：BIG TREE、PRIDE、RED HILL、GUYS、SAY YES、YAH YAH YAH、On Your Mark、MULTI MAX、WINDY ROAD、Many Happy Returns、ID、UNI-VERSE、ASKA楽曲モチーフ、80年代、90年代、周年、未来
-- 任意のカスタムキーワード
-- 妄想度 1〜5
+- 作品・時代モチーフ、任意キーワード、妄想度1〜5
 - イベント名・副題・キャッチコピー生成
-- タイトル情報のコピー
-- お気に入り保存（ブラウザのLocalStorage）
-- PC・スマートフォン対応
+
+### イベントプロフィール（v0.2.0）
+- 架空の開催日・開催地・会場を生成
+- 開場・開演・終演予定時刻と公演時間を生成
+- アーティスト・出演者構成を生成
+- イベントコンセプトを生成
+- チケット料金・座席プランを生成
+- 当日の進行イメージを生成
+- TOURを選択した場合は4公演の架空ツアー日程を生成
+- イベント名を変えずにプロフィールだけ再生成
+- イベントプロフィール一式をテキストコピー
+- お気に入りにイベント名とプロフィールをまとめて保存
 
 ## 起動方法
 
-### もっとも簡単な方法
-`index.html` をブラウザで開いてください。v0.1.0は外部API・サーバーを必要としません。
+`index.html` をブラウザで開くだけで動作します。外部API・サーバー・データベースは不要です。VS CodeのLive Serverでも確認できます。
 
-### VS Codeで開く場合
-このフォルダーをVS Codeで開き、`index.html` をブラウザで確認してください。Live Server拡張機能を使っても動作します。
+## maximum-labリポジトリへの配置
 
-## 既存の maximum-lab リポジトリに追加する方法
-
-このプロジェクトは、独立したGitHubリポジトリを新設するのではなく、既存の `maximum-lab` リポジトリ内にサブフォルダーとして置く想定です。
-
-1. ZIPを解凍します。
-2. ZIP内の `projects/ca-event-generator` フォルダーを、`maximum-lab` リポジトリのルートに追加します（既存の `projects/` がある場合は、その中に追加します）。
-3. `maximum-lab/projects/ca-event-generator/index.html` があることを確認します。
-4. `ca-event-generator` フォルダーを含む変更をGitHubへコミット・プッシュします。
-
-既存の `maximum-lab/index.html` や他の作品フォルダーは変更・上書きしません。
-
-### GitHub Pagesでの公開
-
-`maximum-lab` リポジトリでGitHub Pagesがすでに有効になっており、`main` ブランチのルート（`/`）を公開元にしている場合、追加のPages設定は通常不要です。
-
-公開URLは次の形式になります（GitHubユーザー名は実際のものに置き換えてください）。
-
-`https://<GitHubユーザー名>.github.io/maximum-lab/projects/ca-event-generator/`
-
-GitHub Pagesの公開元が別ブランチ・別フォルダーの場合は、その設定に合わせてください。
-
-## ファイル構成
+このプロジェクトは、新しいリポジトリを作らず、既存の `maximum-lab` リポジトリ内に配置します。
 
 ```text
 maximum-lab/
 └── projects/
     └── ca-event-generator/
-    ├── index.html
-    ├── README.md
-    ├── data/
-    │   └── catalog.js
-    └── assets/
-        ├── css/
-        │   └── style.css
-        └── js/
-            ├── app.js
-            └── generator.js
+        ├── index.html
+        ├── README.md
+        ├── data/
+        │   └── catalog.js
+        └── assets/
+            ├── css/
+            │   └── style.css
+            └── js/
+                ├── app.js
+                ├── generator.js
+                └── profile.js
 ```
 
-## データを増やすには
+ZIPを解凍すると `projects/ca-event-generator/` が含まれています。その `projects` フォルダーを既存の `maximum-lab` リポジトリのルートへアップロードしてください。既存の `projects` フォルダーがある場合は、中の `ca-event-generator` フォルダーだけを追加・置き換え、他のプロジェクトは残してください。
 
-`data/catalog.js` の `themes`、`words`、`taglines` に項目を追加すると、生成されるイベント名やコピーのバリエーションを増やせます。
+GitHub Pagesがリポジトリのルートを公開している場合、公開URLは次の形式です。
 
-## 保存データについて
+`https://maximum0303.github.io/maximum-lab/projects/ca-event-generator/`
 
-お気に入りは、利用中のブラウザのLocalStorageに保存されます。ブラウザのデータ消去や別端末への移行では消える可能性があります。お気に入りのエクスポート・インポートは後続バージョンで追加予定です。
+## ファイル構成
 
-## 注意事項
+- `index.html`：画面構成
+- `assets/css/style.css`：デザイン・レスポンシブ対応
+- `assets/js/app.js`：画面操作・保存・コピー
+- `assets/js/generator.js`：イベント名の生成
+- `assets/js/profile.js`：開催プロフィールの生成
+- `data/catalog.js`：アーティスト・作品モチーフ・語彙データ
 
-本アプリが生成するイベント名・開催内容等は架空の企画です。実在の公演、開催予定、出演予定を示すものではありません。公式企画・公認サービスではありません。
+## 生成データについて
+
+イベント名・日付・会場・出演者・料金・公演内容は、すべて遊びのための架空設定です。実在の公演、開催予定、出演予定、チケット販売情報を示すものではありません。会場名は企画イメージのために用いていますが、実際の利用可否や開催可能性を確認したものではありません。
+
+本アプリはCHAGE and ASKA、CHAGE、ASKA、MULTI MAXの公式企画・公認サービスではありません。各アーティスト名・作品名は識別・創作テーマの目的で使用しています。
+
+## 次の開発予定
+
+- v0.3.0：楽曲データを利用したセットリスト生成
+- v0.4.0：ポスター・ロゴ作成と画像書き出し
+- v0.5.0：お気に入り一覧・編集・バックアップ／復元

@@ -205,3 +205,58 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
   .site-footer { padding: 20px 18px 25px; flex-wrap: wrap; font-size: 7px; }
   .desktop-only { display: none; }
 }
+
+/* v0.2.0 — Event Profile */
+.profile-section { margin-top: 28px; padding-top: 25px; border-top: 1px solid var(--line); }
+.profile-heading-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 15px; margin-bottom: 16px; }
+.profile-heading-row .eyebrow { margin-bottom: 6px; }
+.profile-heading-row h3 { margin: 0; font-size: 19px; letter-spacing: .02em; }
+.text-button { padding: 7px 0; border: 0; background: transparent; color: var(--blue-bright); font: 8px var(--mono); letter-spacing: .08em; cursor: pointer; }
+.text-button:hover { color: var(--gold-bright); }
+.profile-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.profile-fact { min-width: 0; padding: 14px 13px; border: 1px solid var(--line); background: rgba(6, 16, 28, .42); }
+.profile-fact .detail-label { display: block; margin-bottom: 7px; }
+.profile-fact strong { display: block; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.profile-fact small { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; line-height: 1.55; }
+.profile-card { min-width: 0; margin-top: 10px; padding: 15px; border: 1px solid var(--line); background: rgba(6, 16, 28, .34); }
+.profile-card > .detail-label { display: block; margin-bottom: 8px; }
+.profile-card > p { margin: 0; color: #d5dfeb; font-size: 11px; line-height: 1.9; }
+.profile-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.performer-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.performer-list li { position: relative; padding-left: 14px; color: #d5dfeb; font-size: 11px; }
+.performer-list li::before { content: '◆'; position: absolute; left: 0; top: 2px; color: var(--gold); font-size: 7px; }
+.ticket-line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(179, 198, 222, .09); }
+.ticket-line span { color: var(--muted); font-size: 9px; }
+.ticket-line strong { color: var(--gold-bright); font: 10px var(--mono); text-align: right; }
+.ticket-note { display: block; margin-top: 8px; color: var(--muted-2); font-size: 9px; line-height: 1.6; }
+.schedule-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 8px; }
+.schedule-heading .detail-label { display: block; }
+.schedule-heading h4, .tour-card h4 { margin: 5px 0 0; font-size: 13px; }
+.schedule-disclaimer { color: var(--muted-2); font-size: 8px; }
+.schedule-list { display: grid; }
+.schedule-row { display: grid; grid-template-columns: 65px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(179, 198, 222, .09); }
+.schedule-time { color: var(--gold-bright); font: 10px var(--mono); }
+.schedule-copy strong, .schedule-copy span { display: block; }
+.schedule-copy strong { color: #dce6f1; font: 9px var(--mono); letter-spacing: .08em; }
+.schedule-copy span { margin-top: 3px; color: var(--muted); font-size: 9px; }
+.tour-card h4 { margin-bottom: 10px; }
+.tour-list { display: grid; }
+.tour-row { display: grid; grid-template-columns: 33px 1fr; gap: 9px; padding: 10px 0; border-top: 1px solid rgba(179, 198, 222, .09); }
+.tour-number { color: var(--gold); font: 10px var(--mono); }
+.tour-copy strong, .tour-copy span { display: block; }
+.tour-copy strong { color: #dce6f1; font-size: 10px; }
+.tour-copy span { margin-top: 3px; color: var(--muted); font-size: 9px; line-height: 1.6; }
+.profile-disclaimer { margin: 12px 0 0; color: var(--muted-2); font-size: 9px; line-height: 1.7; }
+.profile-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+.roadmap-item.complete .roadmap-state { color: #91c8aa; }
+.roadmap-item.complete .roadmap-version { color: #91c8aa; }
+
+@media (max-width: 620px) {
+  .profile-heading-row { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .profile-facts { grid-template-columns: 1fr; }
+  .profile-columns { grid-template-columns: 1fr; gap: 0; }
+  .profile-fact { padding: 12px; }
+  .schedule-row { grid-template-columns: 52px 1fr; gap: 8px; }
+  .profile-actions { justify-content: stretch; }
+  .profile-actions .secondary-button { width: 100%; }
+}

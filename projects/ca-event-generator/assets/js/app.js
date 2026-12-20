@@ -30,8 +30,9 @@
 
   function generate() {
     const options = getOptions();
-    const previous = history.slice(-12).map((event) => event.title);
+    const previous = history.slice(-15).map((event) => event.title);
     currentEvent = window.CAEventGenerator.create(options, previous);
+    currentEvent.profile = window.CAEventProfile.create(currentEvent);
     history.push(currentEvent);
     render(currentEvent);
   }
@@ -39,7 +40,7 @@
   function render(event) {
     $("result-empty").hidden = true;
     $("result-content").hidden = false;
-    setStatus("EVENT GENERATED ✓");
+    setStatus("EVENT + PROFILE GENERATED ✓");
     $("result-artist-label").textContent = event.artistLabel;
     $("result-type-label").textContent = event.eventTypeLabel;
     $("result-title").textContent = event.title;
@@ -49,26 +50,93 @@
     $("result-theme-chip").textContent = event.themeLabel;
     $("result-level-chip").textContent = `IMAGINATION ${event.imagination}/5`;
     $("result-tagline").textContent = event.tagline;
-    $("saved-feedback").textContent = "";
 
     const artwork = $("result-artwork");
     artwork.dataset.artist = event.artistKey;
     artwork.dataset.style = event.style;
+
+    renderProfile(event);
     const favoriteButton = $("favorite-button");
     favoriteButton.classList.remove("is-saved");
     favoriteButton.innerHTML = 'SAVE TO FAVORITES <span>♡</span>';
+    $("saved-feedback").textContent = "";
   }
 
-  function copyTitle() {
-    if (!currentEvent) return;
-    const text = `${currentEvent.title}\n${currentEvent.subtitle}\n${currentEvent.artistLabel} / ${currentEvent.eventTypeLabel}\n※架空のイベント企画です。`;
+  function addTextElement(parent, tagName, className, text) {
+    const element = document.createElement(tagName);
+    if (className) element.className = className;
+    element.textContent = text;
+    parent.appendChild(element);
+    return element;
+  }
+
+  function renderProfile(event) {
+    const profile = event.profile || window.CAEventProfile.create(event);
+    event.profile = profile;
+
+    $("profile-date").textContent = profile.date;
+    $("profile-format").textContent = profile.eventFormat;
+    $("profile-venue").textContent = profile.venue.name;
+    $("profile-location").textContent = `${profile.venue.prefecture} ${profile.venue.city}`;
+    $("profile-time").textContent = `${profile.timePlan.doors} 開場 / ${profile.timePlan.start} 開演`;
+    $("profile-duration").textContent = `終演 ${profile.timePlan.end}頃・${profile.duration}`;
+    $("profile-concept").textContent = profile.concept;
+
+    const performers = $("profile-performers");
+    performers.replaceChildren();
+    profile.performers.forEach((performer) => addTextElement(performers, "li", "", performer));
+
+    $("ticket-standard-label").textContent = profile.ticket.festival ? "1日券（想定）" : profile.ticket.note.includes("オールスタンディング") ? "一般・スタンディング" : "一般・指定席";
+    $("ticket-standard").textContent = window.CAEventProfile.formatYen(profile.ticket.standard);
+    $("ticket-premium-label").textContent = profile.ticket.festival ? "前方エリア券（想定）" : "プレミアム席（想定）";
+    $("ticket-premium").textContent = window.CAEventProfile.formatYen(profile.ticket.premium);
+    $("ticket-note").textContent = `${profile.ticket.note}。金額は企画上の仮設定です。`;
+
+    const program = $("profile-program");
+    program.replaceChildren();
+    profile.program.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "schedule-row";
+      addTextElement(row, "time", "schedule-time", item.time);
+      const copy = document.createElement("div");
+      copy.className = "schedule-copy";
+      addTextElement(copy, "strong", "", item.label);
+      addTextElement(copy, "span", "", item.description);
+      row.appendChild(copy);
+      program.appendChild(row);
+    });
+
+    const tourCard = $("tour-card");
+    const tourStops = $("profile-tour-stops");
+    tourStops.replaceChildren();
+    if (profile.tourStops.length) {
+      tourCard.hidden = false;
+      profile.tourStops.forEach((stop, index) => {
+        const row = document.createElement("div");
+        row.className = "tour-row";
+        addTextElement(row, "span", "tour-number", String(index + 1).padStart(2, "0"));
+        const copy = document.createElement("div");
+        copy.className = "tour-copy";
+        addTextElement(copy, "strong", "", stop.date);
+        addTextElement(copy, "span", "", `${stop.prefecture} ${stop.city} / ${stop.name}`);
+        row.appendChild(copy);
+        tourStops.appendChild(row);
+      });
+    } else {
+      tourCard.hidden = true;
+    }
+
+    $("profile-disclaimer").textContent = profile.planningNote;
+  }
+
+  function copyText(text, successMessage) {
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(() => showFeedback("イベント名と副題をコピーしました。"))
-        .catch(() => fallbackCopy(text));
-    } else fallbackCopy(text);
+      navigator.clipboard.writeText(text).then(() => showFeedback(successMessage))
+        .catch(() => fallbackCopy(text, successMessage));
+    } else fallbackCopy(text, successMessage);
   }
 
-  function fallbackCopy(text) {
+  function fallbackCopy(text, successMessage) {
     const area = document.createElement("textarea");
     area.value = text;
     area.setAttribute("readonly", "");
@@ -78,11 +146,57 @@
     area.select();
     try {
       document.execCommand("copy");
-      showFeedback("イベント名と副題をコピーしました。");
+      showFeedback(successMessage);
     } catch (error) {
-      showFeedback("コピーできませんでした。タイトルを選択してコピーしてください。");
+      showFeedback("コピーできませんでした。内容を選択してコピーしてください。");
     }
     area.remove();
+  }
+
+  function copyTitle() {
+    if (!currentEvent) return;
+    const text = `${currentEvent.title}\n${currentEvent.subtitle}\n${currentEvent.artistLabel} / ${currentEvent.eventTypeLabel}\n※架空のイベント企画です。`;
+    copyText(text, "イベント名と副題をコピーしました。");
+  }
+
+  function buildProfileText(event) {
+    const profile = event.profile;
+    const lines = [
+      event.title,
+      event.subtitle,
+      `${event.artistLabel} / ${event.eventTypeLabel}`,
+      "",
+      "【EVENT INFORMATION】",
+      `開催日：${profile.date}`,
+      `会場：${profile.venue.name}`,
+      `所在地：${profile.venue.prefecture} ${profile.venue.city}`,
+      `開場：${profile.timePlan.doors} / 開演：${profile.timePlan.start} / 終演予定：${profile.timePlan.end}`,
+      `公演形式：${profile.eventFormat}`,
+      "",
+      "【CONCEPT】",
+      profile.concept,
+      "",
+      "【ARTISTS / PERFORMERS】",
+      ...profile.performers.map((name) => `・${name}`),
+      "",
+      "【TICKET PLAN】",
+      `一般：${window.CAEventProfile.formatYen(profile.ticket.standard)}`,
+      `プレミアム：${window.CAEventProfile.formatYen(profile.ticket.premium)}`,
+      `備考：${profile.ticket.note}`,
+      "",
+      "【SHOW SCHEDULE】",
+      ...profile.program.map((item) => `${item.time} ${item.label} — ${item.description}`)
+    ];
+    if (profile.tourStops.length) {
+      lines.push("", "【TOUR SCHEDULE】", ...profile.tourStops.map((stop, index) => `${index + 1}. ${stop.date} ${stop.prefecture} ${stop.city} / ${stop.name}`));
+    }
+    lines.push("", "※開催日・会場・出演者・料金・進行はすべて架空の設定です。実際の開催・出演・販売情報ではありません。", "MAXIMUM LAB / C&A EVENT GENERATOR");
+    return lines.join("\n");
+  }
+
+  function copyProfile() {
+    if (!currentEvent || !currentEvent.profile) return;
+    copyText(buildProfileText(currentEvent), "イベントプロフィール一式をコピーしました。");
   }
 
   function getFavorites() {
@@ -93,20 +207,30 @@
   function saveFavorite() {
     if (!currentEvent) return;
     const favorites = getFavorites();
-    const exists = favorites.some((item) => item.title === currentEvent.title && item.artistLabel === currentEvent.artistLabel);
-    if (exists) {
-      showFeedback("このイベントはすでにお気に入りに保存されています。");
-      return;
-    }
+    const existingIndex = favorites.findIndex((item) => item.id === currentEvent.id);
     try {
-      favorites.unshift(currentEvent);
+      if (existingIndex >= 0) {
+        favorites[existingIndex] = currentEvent;
+      } else {
+        favorites.unshift(currentEvent);
+      }
       localStorage.setItem("ca-event-generator-favorites", JSON.stringify(favorites.slice(0, 100)));
       $("favorite-button").classList.add("is-saved");
       $("favorite-button").innerHTML = 'SAVED TO FAVORITES <span>♥</span>';
-      showFeedback("お気に入りに保存しました。このブラウザに保存されています。");
+      showFeedback(existingIndex >= 0 ? "保存済みイベントのプロフィールを更新しました。" : "イベント名と開催プロフィールをお気に入りに保存しました。このブラウザに保存されています。");
     } catch (error) {
       showFeedback("保存できませんでした。ブラウザのストレージ設定をご確認ください。");
     }
+  }
+
+  function regenerateProfile() {
+    if (!currentEvent) return;
+    currentEvent.profile = window.CAEventProfile.create(currentEvent);
+    renderProfile(currentEvent);
+    $("favorite-button").classList.remove("is-saved");
+    $("favorite-button").innerHTML = 'SAVE TO FAVORITES <span>♡</span>';
+    showFeedback("イベント名はそのままに、開催プロフィールを再生成しました。");
+    setStatus("PROFILE RE-GENERATED ✓");
   }
 
   function showFeedback(message) {
@@ -140,6 +264,8 @@
   $("imagination").addEventListener("input", updateLevel);
   $("reroll-button").addEventListener("click", generate);
   $("copy-button").addEventListener("click", copyTitle);
+  $("copy-profile-button").addEventListener("click", copyProfile);
+  $("reroll-profile-button").addEventListener("click", regenerateProfile);
   $("favorite-button").addEventListener("click", saveFavorite);
   updateLevel();
 })();
