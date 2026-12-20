@@ -287,7 +287,8 @@
   function handleSetlistEdit(event) {
     const button = event.target.closest("button[data-setlist-action]");
     if (!button || !currentEvent?.setlist) return;
-    const { action, songId, section } = button.dataset;
+    const action = button.dataset.setlistAction;
+    const { songId, section } = button.dataset;
     const setlist = currentEvent.setlist;
     const source = section === "main" ? setlist.mainSet : setlist.encore;
     const index = source.findIndex((song) => song.id === songId);
