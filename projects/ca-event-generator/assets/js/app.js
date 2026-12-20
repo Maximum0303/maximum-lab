@@ -236,6 +236,70 @@
     });
   }
 
+  const LIVE_SCRIPT_FIELDS = [
+    ["opening", "OPENING / オープニング"], ["mc1", "MC 1 / 前半MC"],
+    ["mc2", "MC 2 / 中盤MC"], ["mc3", "MC 3 / 終盤MC"],
+    ["encore", "ENCORE / アンコール"], ["closing", "CLOSING / 終演後"]
+  ];
+  const LIVE_SCRIPT_DEFAULTS = {
+    opening: "開演前アナウンスの後、オープニング映像からステージへ。照明が落ち、バンドの演奏とともにメンバーが登場。",
+    mc1: "「こんばんは！」会場への挨拶。今日この場所に集まった観客への感謝を伝え、ここからのステージへの期待を高める。",
+    mc2: "ここまでのステージを振り返り、楽曲にまつわるエピソードや今夜のテーマに触れる。次のブロックへ自然につなぐ。",
+    mc3: "メンバー紹介やバンドへの感謝を交えながら、本編ラストへ。会場全体で楽しめるよう呼びかける。",
+    encore: "本編終了後、客席からのアンコールを受けて再登場。観客への感謝を伝え、最後のブロックへ。",
+    closing: "「今日は本当にありがとう！」再会を約束する言葉とともに最後の挨拶。退場アナウンス・エンディングSEへ。"
+  };
+  function ensureLiveScript() {
+    if (!currentEvent) return null;
+    if (!currentEvent.livePerformance || typeof currentEvent.livePerformance !== "object") currentEvent.livePerformance = { ...LIVE_SCRIPT_DEFAULTS };
+    LIVE_SCRIPT_FIELDS.forEach(([key]) => { if (typeof currentEvent.livePerformance[key] !== "string") currentEvent.livePerformance[key] = LIVE_SCRIPT_DEFAULTS[key]; });
+    return currentEvent.livePerformance;
+  }
+  function elapsedLabel(minutes) { return `+${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`; }
+  function buildLiveTimeline() {
+    const timeline = $("live-script-timeline"), summary = $("live-script-summary");
+    if (!timeline || !summary) return;
+    timeline.replaceChildren();
+    if (!currentEvent?.setlist) { summary.textContent = "セットリストを生成すると、ここに進行表が表示されます。"; return; }
+    const script = ensureLiveScript();
+    LIVE_SCRIPT_FIELDS.forEach(([key]) => { const field = $(`live-script-${key}`); if (field && document.activeElement !== field) field.value = script[key]; });
+    const entries = []; let cursor = 0;
+    const add = (kind, title, description, duration) => { const length = Math.max(0, Number(duration) || 0); entries.push({ kind, title, description, start: cursor, end: cursor + length }); cursor += length; };
+    const main = currentEvent.setlist.mainSet || [], encore = currentEvent.setlist.encore || [];
+    add("stage", "OPENING", script.opening, 2);
+    const addSong = (song, index, section) => add("song", `${String(index + 1).padStart(2, "0")}  ${song.title}`, `${section} · ${song.artistLabel || song.artist || ""}`, Number(song.estimatedMinutes) || 4);
+    main.forEach((song, index) => {
+      addSong(song, index, "MAIN SET");
+      if (index === Math.max(1, Math.floor(main.length * 0.28)) - 1) add("mc", "MC 1", script.mc1, 4);
+      if (index === Math.max(2, Math.floor(main.length * 0.62)) - 1) add("mc", "MC 2", script.mc2, 4);
+      if (index === main.length - 2 && main.length > 4) add("mc", "MC 3", script.mc3, 3);
+    });
+    add("stage", "ENCORE CALL / 転換", "本編終了・アンコール待ち・再登場", 4);
+    encore.forEach((song, index) => { if (index === 0) add("mc", "ENCORE MC", script.encore, 2); addSong(song, index, "ENCORE"); });
+    add("stage", "CLOSING", script.closing, 2);
+    entries.forEach((entry) => {
+      const li = document.createElement("li"); li.className = `live-script-item live-script-${entry.kind}`;
+      const time = document.createElement("span"); time.className = "live-script-time"; time.textContent = `${elapsedLabel(entry.start)} – ${elapsedLabel(entry.end)}`;
+      const body = document.createElement("div"); body.className = "live-script-item-copy";
+      const heading = document.createElement("strong"); heading.textContent = entry.title;
+      const detail = document.createElement("p"); detail.textContent = entry.description;
+      body.append(heading, detail); li.append(time, body); timeline.appendChild(li);
+    });
+    summary.textContent = `進行予定：約${Math.floor(cursor / 60)}時間${cursor % 60}分 ／ 楽曲 ${currentEvent.setlist.trackCount}曲・MC／演出を含む概算`;
+  }
+  function syncLiveScriptFields() {
+    if (!currentEvent?.setlist) return;
+    const script = ensureLiveScript();
+    LIVE_SCRIPT_FIELDS.forEach(([key]) => { const field = $(`live-script-${key}`); if (field) script[key] = field.value.slice(0, 1600); });
+    buildLiveTimeline(); updateFavoriteButton();
+  }
+  function copyLiveScript() {
+    if (!currentEvent?.setlist) { showFeedback("先にセットリストを生成してください。"); return; }
+    syncLiveScriptFields(); const script = ensureLiveScript();
+    const lines = [`【${currentEvent.title || "LIVE"} — SHOW SCRIPT】`, `進行予定：${$("live-script-summary").textContent}`, "", ...LIVE_SCRIPT_FIELDS.flatMap(([key, label]) => [`【${label}】`, script[key], ""]), "【MAIN SET】", ...(currentEvent.setlist.mainSet || []).map((song, i) => `${String(i + 1).padStart(2, "0")}. ${song.title}`), "【ENCORE】", ...(currentEvent.setlist.encore || []).map((song, i) => `EN${i + 1}. ${song.title}`), "", "※架空の演出・進行案です。実際の公演内容や本人の発言を示すものではありません。"];
+    navigator.clipboard.writeText(lines.join("\n")).then(() => showFeedback("SHOW SCRIPTをコピーしました。")).catch(() => showFeedback("コピーできませんでした。ブラウザの権限をご確認ください。"));
+  }
+
   function renderSetlist(event) {
     const library = window.CA_EVENT_SONGS;
     const setlist = event.setlist;
@@ -248,6 +312,7 @@
       $("setlist-main-list").replaceChildren();
       $("setlist-encore-list").replaceChildren();
       $("setlist-disclaimer").textContent = event.setlistError || "セットリストを生成してください。";
+      buildLiveTimeline();
       return;
     }
     const playableCount = typeof library.getPlayableCount === "function" ? library.getPlayableCount() : library.songs.length;
@@ -263,6 +328,7 @@
     renderTrackList("setlist-main-list", setlist.mainSet, 1, "main");
     renderTrackList("setlist-encore-list", setlist.encore, setlist.mainCount + 1, "encore");
     renderSetlistVersions();
+    buildLiveTimeline();
     const genreNote = setlist.genre && setlist.genre !== "all" ? `ジャンル：${setlist.genreLabel}。` : "ジャンル指定なし。";
     const arrangementNote = setlist.arrangement && setlist.arrangement !== "all" ? `編成：${setlist.arrangementLabel}。` : "";
     const instrumentalNote = setlist.includeInstrumentals ? "インスト曲を候補に含めています。" : "インスト曲は通常選曲から除外しています。";
@@ -1204,6 +1270,12 @@
   $("setlist-version-duplicate-button").addEventListener("click", duplicateSetlistVersion);
   $("setlist-version-compare-button").addEventListener("click", compareSetlistVersions);
   $("copy-setlist-button").addEventListener("click", copySetlist);
+  $("live-script-rebuild-button").addEventListener("click", () => {
+    if (!currentEvent?.setlist) { showFeedback("先にセットリストを生成してください。"); return; }
+    syncLiveScriptFields(); showFeedback("進行表を最新のセットリストに合わせて更新しました。");
+  });
+  $("live-script-copy-button").addEventListener("click", copyLiveScript);
+  LIVE_SCRIPT_FIELDS.forEach(([key]) => { $(`live-script-${key}`).addEventListener("input", syncLiveScriptFields); });
   $("song-meta-search").addEventListener("input", renderSongMetadataEditor);
   $("song-meta-artist").addEventListener("change", renderSongMetadataEditor);
   $("song-meta-list").addEventListener("change", handleSongMetadataChange);
