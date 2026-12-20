@@ -536,3 +536,27 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
 .setlist-edit-button:hover { border-color:rgba(214,183,123,.5); color:var(--gold); }
 .setlist-edit-button[data-setlist-action="remove"] { color:#d99b9b; }
 @media (max-width:620px) { .setlist-track { grid-template-columns:24px minmax(0,1fr); } .setlist-track .song-tags { grid-column:2; } .setlist-edit-controls { grid-column:2; justify-self:start; } }
+
+
+/* v0.9.0 — Setlist Editor Plus */
+.setlist-add-actions { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px; }
+.setlist-add-actions .secondary-button { min-height:34px; padding:8px 12px; font-size:9px; }
+.setlist-song-picker { margin:12px 0 18px; padding:14px; border:1px solid rgba(214,183,123,.28); border-radius:5px; background:rgba(8,16,29,.72); }
+.setlist-song-picker[hidden] { display:none; }
+.setlist-song-picker-heading,.setlist-picker-results-heading,.setlist-picker-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.setlist-song-picker-heading strong { color:var(--gold); font-size:12px; letter-spacing:.05em; }
+.setlist-picker-close { width:28px; height:28px; border:1px solid rgba(179,198,222,.2); background:transparent; color:var(--muted); cursor:pointer; }
+.setlist-picker-search-label,.setlist-picker-results-heading { display:block; margin:12px 0 6px; color:var(--muted); font-size:9px; }
+.setlist-song-picker input,.setlist-song-picker select { width:100%; box-sizing:border-box; border:1px solid rgba(179,198,222,.22); border-radius:3px; padding:10px; background:#101b2c; color:var(--text); font:12px var(--sans); }
+.setlist-song-picker select { margin-top:6px; min-height:150px; }
+.setlist-song-picker option { padding:7px; }
+.setlist-picker-results-heading { display:flex; }
+.setlist-picker-empty { color:var(--muted); font-size:10px; }
+.setlist-picker-footer { justify-content:flex-start; margin-top:12px; }
+.setlist-picker-footer button { min-height:34px; }
+.setlist-edit-button[data-setlist-action="replace"] { color:var(--gold); }
+@media (max-width:620px) {
+  .setlist-add-actions { flex-direction:column; }
+  .setlist-add-actions button { width:100%; }
+  .setlist-edit-controls { flex-wrap:wrap; }
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <meta name="application-version" content="0.8.0">
+  <meta name="application-version" content="0.9.0">
   <meta name="description" content="CHAGE and ASKA、CHAGE、ASKA、MULTI MAXの架空イベントを企画し、セットリスト・ポスターを作成してコレクションに保存できるMaximum Labの実験ツール。">
   <title>C&A EVENT GENERATOR | Maximum Lab</title>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -28,7 +28,7 @@
       <span><strong>MAXIMUM LAB</strong><small>IDEAS, EXPERIMENTS & LITTLE CREATIONS</small></span>
     </a>
     <div class="header-right">
-      <span class="version-pill">EXPERIMENT 001 <b>v0.8.0</b></span>
+      <span class="version-pill">EXPERIMENT 001 <b>v0.9.0</b></span>
       <a class="back-link" href="#collection">MY COLLECTION <span aria-hidden="true">♡</span></a>
       <a class="back-link" href="#about">ABOUT <span aria-hidden="true">↗</span></a>
     </div>
@@ -336,7 +336,23 @@
                 <div><span class="detail-label">ESTIMATED SHOW TIME</span><strong id="setlist-duration">約105分</strong><small id="setlist-duration-note">MC・転換時間を含む概算</small></div>
               </div>
               <p class="setlist-flow-note">LIVE FLOW：オープニングの爆発力 → 前半の盛り上がり → バラードコーナー → 再加速 → クライマックス → 本編ラスト。アンコールは本編と分けて独立して構成します。</p>
-              <div class="setlist-editor-note"><strong>SETLIST EDITOR</strong><span>↑↓で曲順変更・「EN／本」で本編とアンコールを移動・「×」で削除できます。変更後はイベントをお気に入りに保存してください。</span></div>
+              <div class="setlist-editor-note"><strong>SETLIST EDITOR PLUS</strong><span>↑↓で曲順変更・「差替」で楽曲入れ替え・本編／アンコールへの移動・追加・削除ができます。変更後はイベントをお気に入りに保存してください。</span></div>
+              <div class="setlist-add-actions">
+                <button class="secondary-button" type="button" data-picker-section="main">＋ 本編に曲を追加</button>
+                <button class="secondary-button" type="button" data-picker-section="encore">＋ アンコールに曲を追加</button>
+              </div>
+              <div class="setlist-song-picker" id="setlist-song-picker" hidden>
+                <div class="setlist-song-picker-heading"><strong id="setlist-song-picker-title">楽曲を選択</strong><button type="button" class="setlist-song-picker-close setlist-picker-close" aria-label="閉じる">×</button></div>
+                <label class="setlist-picker-search-label" for="setlist-song-search">楽曲検索</label>
+                <input id="setlist-song-search" type="search" placeholder="曲名・アーティスト・収録作品で検索">
+                <div class="setlist-picker-results-heading"><span>検索結果</span><span id="setlist-song-picker-count">0曲</span></div>
+                <select id="setlist-song-results" size="7" aria-label="追加・入れ替えする楽曲"></select>
+                <p id="setlist-song-picker-empty" class="setlist-picker-empty" hidden>該当する楽曲がありません。検索語を変えてください。</p>
+                <div class="setlist-picker-footer" id="setlist-song-picker-actions">
+                  <button type="button" class="secondary-button" id="setlist-song-apply-button">セットリストに追加</button>
+                  <button type="button" class="text-button" class="setlist-song-picker-close">キャンセル</button>
+                </div>
+              </div>
               <div class="setlist-group">
                 <div class="setlist-group-heading"><div><span class="setlist-group-number">01</span><h4>MAIN SET</h4></div><span id="main-set-count">15 TRACKS</span></div>
                 <div class="setlist-track-list" id="setlist-main-list"></div>
@@ -519,7 +535,8 @@
         <div class="roadmap-item complete"><span class="roadmap-version">v0.6.1</span><div><strong>FULL SONG CLASSIFICATION</strong><p>ジャンル・曲調・編成の初期分類、分類根拠・確度表示、リセット復旧機能。</p></div><span class="roadmap-state">COMPLETE</span></div>
         <div class="roadmap-item complete"><span class="roadmap-version">v0.6.2</span><div><strong>CLEAN SONG CATALOGUE</strong><p>通常CD Album／Singleを基準に再整理。SAMPLER・販促盤を除外し、同一曲の収録履歴を統合。</p></div><span class="roadmap-state">COMPLETE</span></div>
         <div class="roadmap-item complete"><span class="roadmap-version">v0.7.0</span><div><strong>LIVE FLOW SETLIST</strong><p>オープニングから本編ラストまでライブの展開を意識して曲順を構成。バラードコーナーを設け、アンコールは独立して構成。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v0.8.0</span><div><strong>SETLIST EDITOR</strong><p>曲順変更・本編／アンコール間の移動・曲の削除に対応。</p></div><span class="roadmap-state">CURRENT</span></div>
+        <div class="roadmap-item complete"><span class="roadmap-version">v0.8.0</span><div><strong>SETLIST EDITOR</strong><p>曲順変更・本編／アンコール間の移動・曲の削除に対応。</p></div><span class="roadmap-state">COMPLETE</span></div>
+        <div class="roadmap-item complete"><span class="roadmap-version">v0.9.0</span><div><strong>SETLIST EDITOR PLUS</strong><p>楽曲カタログ検索からの追加・既存曲の入れ替えに対応。</p></div><span class="roadmap-state">CURRENT</span></div>
       </div>
     </section>
 
@@ -530,6 +547,6 @@
     </section>
   </main>
 
-  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v0.8.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v0.9.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>

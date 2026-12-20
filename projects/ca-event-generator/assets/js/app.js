@@ -224,7 +224,7 @@
       row.appendChild(tags);
       const controls = document.createElement("div");
       controls.className = "setlist-edit-controls";
-      const actions = [["↑", "上へ", "up"], ["↓", "下へ", "down"], [section === "main" ? "EN" : "本", section === "main" ? "アンコールへ" : "本編へ", "move"], ["×", "曲を削除", "remove"]];
+      const actions = [["↑", "上へ", "up"], ["↓", "下へ", "down"], ["差替", "別の曲に入れ替え", "replace"], [section === "main" ? "EN" : "本", section === "main" ? "アンコールへ" : "本編へ", "move"], ["×", "曲を削除", "remove"]];
       actions.forEach(([label, title, action]) => {
         const button = document.createElement("button");
         button.type = "button"; button.className = "setlist-edit-button"; button.textContent = label;
@@ -268,6 +268,108 @@
     $("setlist-disclaimer").textContent = `${setlist.artistScope} / ${setlist.styleLabel}。${genreNote}${arrangementNote}${setlist.durationNote} ${instrumentalNote}楽曲データは通常のCD Album／Singleを基準に整理し、SAMPLER・店頭演奏用・放送／販促盤・カラオケ等は通常選曲から除外しています。ジャンル・曲調・編成は既存タグと作品情報等に基づく仮分類を含むため、下のSONG TAG EDITORで確認・修正できます。公式ディスコグラフィーの完全収録を保証しません。${setlist.disclaimer}`;
   }
 
+  let setlistPickerTarget = null;
+
+  function getSetlistPickerSongs() {
+    const library = window.CA_EVENT_SONGS;
+    const rawSongs = typeof library?.getSongs === "function" ? library.getSongs() : (library?.songs || []);
+    const songs = window.CASongMetadata ? window.CASongMetadata.getAll(rawSongs) : rawSongs;
+    const setlist = currentEvent?.setlist;
+    if (!setlist) return [];
+    const used = new Set([...setlist.mainSet, ...setlist.encore].map((song) => song.compositionKey || song.id));
+    const query = ($("setlist-song-search").value || "").trim().toLocaleLowerCase();
+    const artistKey = currentEvent.artistKey;
+    return songs.filter((song) => {
+      if (song.isKaraoke || song.isExcludedFromSetlist) return false;
+      if (artistKey !== "allstars" && song.artist !== artistKey) return false;
+      if (artistKey === "allstars" && !["ca", "chage", "aska", "multimax"].includes(song.artist)) return false;
+      if (song.isInstrumental && !setlist.includeInstrumentals) return false;
+      const key = song.compositionKey || song.id;
+      if (used.has(key)) return false;
+      if (!query) return true;
+      return `${song.title} ${song.artistLabel} ${song.release || ""} ${song.year || ""}`.toLocaleLowerCase().includes(query);
+    }).sort((a, b) => `${a.artistLabel}${a.title}`.localeCompare(`${b.artistLabel}${b.title}`, "ja"));
+  }
+
+  function renderSetlistSongPicker() {
+    const select = $("setlist-song-results");
+    if (!select) return;
+    const songs = getSetlistPickerSongs();
+    select.replaceChildren();
+    songs.forEach((song) => {
+      const option = document.createElement("option");
+      option.value = song.id;
+      option.textContent = `${song.title} — ${song.artistLabel} · ${song.year || "年不詳"}`;
+      select.appendChild(option);
+    });
+    $("setlist-song-picker-empty").hidden = songs.length > 0;
+    $("setlist-song-picker-count").textContent = `${songs.length}曲`;
+    $("setlist-song-apply-button").disabled = songs.length === 0;
+  }
+
+  function openSetlistSongPicker(target) {
+    if (!currentEvent?.setlist) {
+      showFeedback("先にセットリストを生成してください。");
+      return;
+    }
+    setlistPickerTarget = target;
+    $("setlist-song-search").value = "";
+    $("setlist-song-picker-title").textContent = target.songId
+      ? "入れ替える楽曲を選択"
+      : `${target.section === "main" ? "本編" : "アンコール"}に追加する楽曲を選択`;
+    $("setlist-song-apply-button").textContent = target.songId ? "この曲に入れ替える" : "セットリストに追加";
+    $("setlist-song-picker").hidden = false;
+    renderSetlistSongPicker();
+    $("setlist-song-search").focus();
+  }
+
+  function applySetlistSongPicker() {
+    if (!currentEvent?.setlist || !setlistPickerTarget) return;
+    const selectedId = $("setlist-song-results").value;
+    if (!selectedId) return;
+    const library = window.CA_EVENT_SONGS;
+    const raw = library.getSong(selectedId);
+    const song = window.CASongMetadata ? window.CASongMetadata.get(raw) : raw;
+    if (!song) {
+      showFeedback("選択した楽曲を読み込めませんでした。");
+      return;
+    }
+    const setlist = currentEvent.setlist;
+    const key = song.compositionKey || song.id;
+    const duplicate = [...setlist.mainSet, ...setlist.encore].some((item) => (item.compositionKey || item.id) === key);
+    if (duplicate) {
+      showFeedback("同じ楽曲はセットリストに重複して追加できません。");
+      return;
+    }
+    if (setlistPickerTarget.songId) {
+      const source = setlistPickerTarget.section === "main" ? setlist.mainSet : setlist.encore;
+      const index = source.findIndex((item) => item.id === setlistPickerTarget.songId);
+      if (index < 0) return;
+      source[index] = song;
+    } else {
+      if (setlist.mainSet.length + setlist.encore.length >= 30) {
+        showFeedback("セットリストは最大30曲までです。");
+        return;
+      }
+      (setlistPickerTarget.section === "main" ? setlist.mainSet : setlist.encore).push(song);
+    }
+    $("setlist-song-picker").hidden = true;
+    setlistPickerTarget = null;
+    refreshEditedSetlist("楽曲を追加／入れ替えました。お気に入りに保存すると変更が残ります。");
+  }
+
+  function handleSetlistPickerActions(event) {
+    const button = event.target.closest("button[data-picker-section]");
+    if (button) {
+      openSetlistSongPicker({ section: button.dataset.pickerSection });
+      return;
+    }
+    if (event.target.closest(".setlist-song-picker-close")) {
+      $("setlist-song-picker").hidden = true;
+      setlistPickerTarget = null;
+    }
+  }
+
   function refreshEditedSetlist(message = "セットリストを編集しました。") {
     const setlist = currentEvent?.setlist;
     if (!setlist) return;
@@ -300,6 +402,11 @@
     } else if (action === "move") {
       const [song] = source.splice(index, 1);
       (section === "main" ? setlist.encore : setlist.mainSet).push(song);
+    } else if (action === "replace") {
+      const currentSong = source[index];
+      setlistPickerTarget = { section, songId, compositionKey: currentSong.compositionKey || currentSong.id };
+      openSetlistSongPicker(setlistPickerTarget);
+      return;
     } else if (action === "remove") {
       if (setlist.trackCount <= 8) { showFeedback("最低8曲は残してください。"); return; }
       source.splice(index, 1);
@@ -927,6 +1034,12 @@
   $("reroll-setlist-button").addEventListener("click", regenerateSetlist);
   $("setlist-main-list").addEventListener("click", handleSetlistEdit);
   $("setlist-encore-list").addEventListener("click", handleSetlistEdit);
+  $("setlist-song-picker-actions").addEventListener("click", handleSetlistPickerActions);
+  document.querySelectorAll("[data-picker-section]").forEach((button) => {
+    button.addEventListener("click", () => openSetlistSongPicker({ section: button.dataset.pickerSection }));
+  });
+  $("setlist-song-search").addEventListener("input", renderSetlistSongPicker);
+  $("setlist-song-apply-button").addEventListener("click", applySetlistSongPicker);
   $("copy-setlist-button").addEventListener("click", copySetlist);
   $("song-meta-search").addEventListener("input", renderSongMetadataEditor);
   $("song-meta-artist").addEventListener("change", renderSongMetadataEditor);
