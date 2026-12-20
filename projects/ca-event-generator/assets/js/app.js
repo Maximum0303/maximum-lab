@@ -261,6 +261,14 @@
     if (typeof currentEvent.livePerformance.endingFilmEnabled !== "boolean") currentEvent.livePerformance.endingFilmEnabled = true;
     if (!Number.isFinite(Number(currentEvent.livePerformance.openingFilmMinutes))) currentEvent.livePerformance.openingFilmMinutes = 3;
     if (!Number.isFinite(Number(currentEvent.livePerformance.endingFilmMinutes))) currentEvent.livePerformance.endingFilmMinutes = 3;
+    if (!currentEvent.livePerformance.stageManager || typeof currentEvent.livePerformance.stageManager !== "object") currentEvent.livePerformance.stageManager = {};
+    const stageDefaults = {
+      left: "", center: "", right: "", rearLeft: "", rearCenter: "", rearRight: "",
+      staffAssignments: "", stageChanges: ""
+    };
+    Object.entries(stageDefaults).forEach(([key, value]) => {
+      if (typeof currentEvent.livePerformance.stageManager[key] !== "string") currentEvent.livePerformance.stageManager[key] = value;
+    });
     return currentEvent.livePerformance;
   }
   function elapsedLabel(totalSeconds) {
@@ -293,6 +301,8 @@
     if (doorLabel) doorLabel.textContent = `開場 ${currentEvent.timePlan?.doors || "—"}`;
     [["live-opening-film-enabled", "openingFilmEnabled"], ["live-ending-film-enabled", "endingFilmEnabled"]].forEach(([id, key]) => { const field = $(id); if (field && document.activeElement !== field) field.checked = script[key]; });
     [["live-opening-film-duration", "openingFilmMinutes"], ["live-ending-film-duration", "endingFilmMinutes"]].forEach(([id, key]) => { const field = $(id); if (field && document.activeElement !== field) field.value = String(script[key]); });
+    const stage = script.stageManager;
+    [["stage-pos-left", "left"], ["stage-pos-center", "center"], ["stage-pos-right", "right"], ["stage-pos-rear-left", "rearLeft"], ["stage-pos-rear-center", "rearCenter"], ["stage-pos-rear-right", "rearRight"], ["stage-staff-assignments", "staffAssignments"], ["stage-change-notes", "stageChanges"]].forEach(([id, key]) => { const field = $(id); if (field && document.activeElement !== field) field.value = stage[key]; });
     const entries = []; let cursorSeconds = 0;
     const add = (kind, title, description, durationMinutes, cueKey) => {
       const lengthSeconds = Math.max(0, Math.round((Number(durationMinutes) || 0) * 60));
@@ -357,12 +367,13 @@
     if (startField && /^([01]\d|2[0-3]):[0-5]\d$/.test(startField.value)) script.startTime = startField.value;
     [["live-opening-film-enabled", "openingFilmEnabled"], ["live-ending-film-enabled", "endingFilmEnabled"]].forEach(([id, key]) => { const field = $(id); if (field) script[key] = field.checked; });
     [["live-opening-film-duration", "openingFilmMinutes"], ["live-ending-film-duration", "endingFilmMinutes"]].forEach(([id, key]) => { const field = $(id); if (field) script[key] = Number(field.value) || 3; });
+    [["stage-pos-left", "left"], ["stage-pos-center", "center"], ["stage-pos-right", "right"], ["stage-pos-rear-left", "rearLeft"], ["stage-pos-rear-center", "rearCenter"], ["stage-pos-rear-right", "rearRight"], ["stage-staff-assignments", "staffAssignments"], ["stage-change-notes", "stageChanges"]].forEach(([id, key]) => { const field = $(id); if (field) script.stageManager[key] = field.value.slice(0, 1800); });
     buildLiveTimeline(); updateFavoriteButton();
   }
   function copyLiveScript() {
     if (!currentEvent?.setlist) { showFeedback("先にセットリストを生成してください。"); return; }
     syncLiveScriptFields(); const script = ensureLiveScript();
-    const lines = [`【${currentEvent.title || "LIVE"} — SHOW SCRIPT】`, `進行予定：${$("live-script-summary").textContent}`, "", ...LIVE_SCRIPT_FIELDS.flatMap(([key, label]) => [`【${label}】`, script[key], ""]), "【MAIN SET】", ...(currentEvent.setlist.mainSet || []).map((song, i) => `${String(i + 1).padStart(2, "0")}. ${song.title}`), "【ENCORE】", ...(currentEvent.setlist.encore || []).map((song, i) => `EN${i + 1}. ${song.title}`), "", "【TIMETABLE】", ...Array.from($("live-script-timeline").querySelectorAll(".live-script-item")).map((item) => item.innerText.replace(/\\n/g, " / ")), "", "【PRODUCTION CUES】", ...Object.entries(script.productionCues || {}).flatMap(([key, cue]) => [`■ ${key}`, `照明: ${cue.lighting || "—"}`, `映像: ${cue.video || "—"}`, `ステージ: ${cue.stage || "—"}`, `合図・備考: ${cue.cue || "—"}`, ""]), "※架空の演出・進行案です。実際の公演内容や本人の発言を示すものではありません。"];
+    const lines = [`【${currentEvent.title || "LIVE"} — SHOW SCRIPT】`, `進行予定：${$("live-script-summary").textContent}`, "", ...LIVE_SCRIPT_FIELDS.flatMap(([key, label]) => [`【${label}】`, script[key], ""]), "【MAIN SET】", ...(currentEvent.setlist.mainSet || []).map((song, i) => `${String(i + 1).padStart(2, "0")}. ${song.title}`), "【ENCORE】", ...(currentEvent.setlist.encore || []).map((song, i) => `EN${i + 1}. ${song.title}`), "", "【TIMETABLE】", ...Array.from($("live-script-timeline").querySelectorAll(".live-script-item")).map((item) => item.innerText.replace(/\\n/g, " / ")), "", "【PRODUCTION CUES】", ...Object.entries(script.productionCues || {}).flatMap(([key, cue]) => [`■ ${key}`, `照明: ${cue.lighting || "—"}`, `映像: ${cue.video || "—"}`, `ステージ: ${cue.stage || "—"}`, `合図・備考: ${cue.cue || "—"}`, ""]), "【STAGE MAP】", `上手・左: ${script.stageManager.left || "—"}`, `中央: ${script.stageManager.center || "—"}`, `下手・右: ${script.stageManager.right || "—"}`, `後方左: ${script.stageManager.rearLeft || "—"}`, `後方中央: ${script.stageManager.rearCenter || "—"}`, `後方右: ${script.stageManager.rearRight || "—"}`, "", "【STAFF ASSIGNMENTS】", script.stageManager.staffAssignments || "未設定", "", "【STAGE CHANGE】", script.stageManager.stageChanges || "未設定", "", "※架空の演出・進行案です。実際の公演内容や本人の発言を示すものではありません。"];
     navigator.clipboard.writeText(lines.join("\n")).then(() => showFeedback("SHOW SCRIPTをコピーしました。")).catch(() => showFeedback("コピーできませんでした。ブラウザの権限をご確認ください。"));
   }
 
@@ -1347,6 +1358,9 @@
   $("live-script-start-time").addEventListener("input", syncLiveScriptFields);
   ["live-opening-film-enabled", "live-ending-film-enabled", "live-opening-film-duration", "live-ending-film-duration"].forEach((id) => {
     $(id).addEventListener("change", syncLiveScriptFields);
+  });
+  ["stage-pos-left", "stage-pos-center", "stage-pos-right", "stage-pos-rear-left", "stage-pos-rear-center", "stage-pos-rear-right", "stage-staff-assignments", "stage-change-notes"].forEach((id) => {
+    $(id).addEventListener("input", syncLiveScriptFields);
   });
   $("song-meta-search").addEventListener("input", renderSongMetadataEditor);
   $("song-meta-artist").addEventListener("change", renderSongMetadataEditor);

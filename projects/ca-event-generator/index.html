@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <meta name="application-version" content="1.4.0">
+  <meta name="application-version" content="1.5.0">
   <meta name="description" content="CHAGE and ASKA、CHAGE、ASKA、MULTI MAXの架空イベントを企画し、セットリスト・ポスターを作成してコレクションに保存できるMaximum Labの実験ツール。">
   <title>C&A EVENT GENERATOR | Maximum Lab</title>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -28,7 +28,7 @@
       <span><strong>MAXIMUM LAB</strong><small>IDEAS, EXPERIMENTS & LITTLE CREATIONS</small></span>
     </a>
     <div class="header-right">
-      <span class="version-pill">EXPERIMENT 001 <b>v1.4.0</b></span>
+      <span class="version-pill">EXPERIMENT 001 <b>v1.5.0</b></span>
       <a class="back-link" href="#collection">MY COLLECTION <span aria-hidden="true">♡</span></a>
       <a class="back-link" href="#about">ABOUT <span aria-hidden="true">↗</span></a>
     </div>
@@ -388,6 +388,26 @@
                   <label class="live-film-option"><input type="checkbox" id="live-ending-film-enabled" checked> ENDING FILM / エンディングフィルム</label>
                   <label>上映時間 <select id="live-ending-film-duration"><option value="2">2分</option><option value="3" selected>3分</option><option value="4">4分</option><option value="5">5分</option><option value="6">6分</option><option value="8">8分</option><option value="10">10分</option></select></label>
                 </div>
+                <section class="stage-manager-panel" aria-labelledby="stage-manager-title">
+                  <div class="stage-manager-heading"><strong id="stage-manager-title">STAFF & STAGE MANAGER</strong><span>舞台配置・スタッフ管理</span></div>
+                  <p class="stage-manager-description">出演者の立ち位置、担当楽器、スタッフの役割、曲間の転換指示を記録します。</p>
+                  <div class="stage-map-editor">
+                    <div class="stage-map-screen">STAGE FRONT / スクリーン・客席側</div>
+                    <div class="stage-map-grid">
+                      <label><span>LEFT / 上手・左</span><input id="stage-pos-left" maxlength="100" placeholder="例：ギター"></label>
+                      <label><span>CENTER / 中央</span><input id="stage-pos-center" maxlength="100" placeholder="例：ボーカル"></label>
+                      <label><span>RIGHT / 下手・右</span><input id="stage-pos-right" maxlength="100" placeholder="例：キーボード"></label>
+                      <label><span>REAR LEFT / 後方左</span><input id="stage-pos-rear-left" maxlength="100" placeholder="例：ベース"></label>
+                      <label><span>REAR CENTER / 後方中央</span><input id="stage-pos-rear-center" maxlength="100" placeholder="例：ドラム"></label>
+                      <label><span>REAR RIGHT / 後方右</span><input id="stage-pos-rear-right" maxlength="100" placeholder="例：パーカッション"></label>
+                    </div>
+                    <div class="stage-map-audience">AUDIENCE / 客席</div>
+                  </div>
+                  <div class="stage-manager-grid">
+                    <label>STAFF ASSIGNMENTS / スタッフ担当<textarea id="stage-staff-assignments" rows="4" maxlength="1800" placeholder="舞台監督：\n音響：\n照明：\n映像：\n楽器・ステージ："></textarea></label>
+                    <label>STAGE CHANGE / 転換・移動指示<textarea id="stage-change-notes" rows="4" maxlength="1800" placeholder="例：MC中にアコースティック編成へ転換。ギター交換、マイク位置変更。"></textarea></label>
+                  </div>
+                </section>
                 <div class="live-script-notes">
                   <label>OPENING / 開演前・オープニング<textarea id="live-script-opening" rows="2" maxlength="1200" placeholder="開演前アナウンス、映像、登場演出など"></textarea></label>
                   <label>MC 1 / 前半MC<textarea id="live-script-mc1" rows="3" maxlength="1600" placeholder="最初のMC・会場への呼びかけなど"></textarea></label>
@@ -585,7 +605,7 @@
         <div class="roadmap-item complete"><span class="roadmap-version">v0.8.0</span><div><strong>SETLIST EDITOR</strong><p>曲順変更・本編／アンコール間の移動・曲の削除に対応。</p></div><span class="roadmap-state">COMPLETE</span></div>
         <div class="roadmap-item complete"><span class="roadmap-version">v0.9.0</span><div><strong>SETLIST EDITOR PLUS</strong><p>楽曲カタログ検索からの追加・既存曲の入れ替えに対応。</p></div><span class="roadmap-state">COMPLETE</span></div>
         <div class="roadmap-item complete"><span class="roadmap-version">v1.0.0</span><div><strong>SETLIST ARCHIVE</strong><p>複数のセットリスト案の保存・読み込み・複製・比較に対応。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v1.4.0</span><div><strong>LIVE PERFORMANCE / SHOW SCRIPT</strong><p>開演から終演までの進行表、MC・アンコール・終演コメントの台本作成と編集、テキストコピーに対応。</p></div><span class="roadmap-state">CURRENT</span></div>
+        <div class="roadmap-item complete"><span class="roadmap-version">v1.5.0</span><div><strong>LIVE PERFORMANCE / SHOW SCRIPT</strong><p>開演から終演までの進行表、MC・アンコール・終演コメントの台本作成と編集、テキストコピーに対応。</p></div><span class="roadmap-state">CURRENT</span></div>
       </div>
     </section>
 
@@ -596,6 +616,6 @@
     </section>
   </main>
 
-  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v1.4.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v1.5.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>
