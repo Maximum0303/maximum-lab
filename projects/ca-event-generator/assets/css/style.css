@@ -706,3 +706,55 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
 .director-note { margin:10px 0 0; line-height:1.6; }
 .live-script-item.director-active { outline:1px solid var(--gold); background:rgba(229,184,75,.12); box-shadow:inset 3px 0 var(--gold); }
 @media(max-width:560px) { .director-controls button { flex:1 1 calc(50% - 7px); }.director-time { flex-direction:column; gap:4px; } }
+
+
+/* v1.8.0 — Workspace navigation, readable setlist, release history */
+@media (min-width: 1001px) {
+  main.app-layout { max-width: 1480px; display: grid; grid-template-columns: 190px minmax(0, 1fr); column-gap: 30px; padding-left: 28px; padding-right: 28px; }
+  main.app-layout > .side-rail { grid-column: 1; grid-row: 1 / span 20; align-self: stretch; min-width: 0; }
+  main.app-layout > section { grid-column: 2; min-width: 0; }
+  .side-rail { position: sticky; top: 18px; height: calc(100vh - 36px); max-height: 820px; padding: 22px 0 16px; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+}
+.side-rail-heading { padding: 0 14px 17px; border-bottom: 1px solid var(--line); }
+.side-rail-heading span { display: block; color: var(--gold); font: 8px var(--mono); letter-spacing: .16em; }
+.side-rail-heading b { display: block; margin-top: 5px; font-size: 14px; }
+.side-rail-nav { display: grid; gap: 4px; padding: 15px 10px; }
+.side-rail-nav a { display: flex; align-items: center; gap: 10px; min-height: 39px; padding: 7px 8px; color: var(--muted); border: 1px solid transparent; font-size: 10px; transition: .18s ease; }
+.side-rail-nav a:hover { color: var(--blue-bright); border-color: rgba(107,180,232,.2); background: rgba(107,180,232,.06); }
+.side-rail-nav i { color: var(--gold); font: 9px var(--mono); font-style: normal; }
+.side-rail-note { margin: auto 14px 0; padding-top: 13px; border-top: 1px solid var(--line); color: var(--muted-2); font: 8px/1.8 var(--mono); letter-spacing: .08em; }
+.side-rail-note small { font-size: 7px; }
+.side-rail-dot { display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #91c8aa; box-shadow: 0 0 9px #91c8aa; }
+.setlist-song-title { font-size: 14px; line-height: 1.55; letter-spacing: .005em; }
+.setlist-song-meta { font-size: 9px; }
+.release-list { border-top: 1px solid var(--line); }
+.release-entry { border-bottom: 1px solid var(--line); background: rgba(255,255,255,.012); }
+.release-entry summary { display: grid; grid-template-columns: 76px minmax(0,1fr) 74px; align-items: center; gap: 13px; padding: 14px 13px; cursor: pointer; list-style: none; }
+.release-entry summary::-webkit-details-marker { display: none; }
+.release-entry summary::after { content: '+'; grid-column: 3; grid-row: 1; justify-self: end; color: var(--muted-2); font: 15px var(--mono); }
+.release-entry[open] summary::after { content: '−'; }
+.release-version { color: var(--gold); font: 10px var(--mono); }
+.release-title { min-width: 0; }
+.release-title strong { display: block; color: var(--text); font-size: 11px; letter-spacing: .025em; }
+.release-title small { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; line-height: 1.6; }
+.release-state { grid-column: 3; grid-row: 1; justify-self: start; color: var(--muted-2); font: 7px var(--mono); letter-spacing: .08em; }
+.release-detail { margin: 0 13px 14px 102px; padding: 10px 13px; border-left: 2px solid rgba(107,180,232,.35); background: rgba(107,180,232,.045); color: var(--muted); font-size: 10px; line-height: 1.8; }
+.release-entry.current { background: rgba(107,180,232,.045); }
+.release-entry.current .release-version, .release-entry.current .release-title strong { color: var(--blue-bright); }
+.release-entry.current .release-state { color: #91c8aa; }
+@media (max-width: 1000px) {
+  main.app-layout { display: block; }
+  .side-rail { position: relative; margin: 15px 0 0; padding: 12px 0 8px; border: 1px solid var(--line); background: rgba(16,27,43,.72); }
+  .side-rail-heading { display: flex; align-items: baseline; gap: 9px; padding: 0 12px 8px; }
+  .side-rail-heading b { margin: 0; font-size: 11px; }
+  .side-rail-nav { display: flex; overflow-x: auto; gap: 5px; padding: 8px 9px 4px; }
+  .side-rail-nav a { flex: 0 0 auto; min-height: 32px; padding: 5px 8px; border-color: var(--line); font-size: 9px; }
+  .side-rail-note { display: none; }
+}
+@media (max-width: 620px) {
+  .setlist-song-title { font-size: 13px; }
+  .release-entry summary { grid-template-columns: 57px minmax(0,1fr); gap: 8px; padding: 12px 8px; }
+  .release-state { grid-column: 2; grid-row: 2; margin-top: 4px; }
+  .release-entry summary::after { grid-column: 2; }
+  .release-detail { margin: 0 8px 12px 65px; }
+}

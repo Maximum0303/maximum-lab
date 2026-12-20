@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <meta name="application-version" content="1.6.0">
+  <meta name="application-version" content="1.8.0">
   <meta name="description" content="CHAGE and ASKA、CHAGE、ASKA、MULTI MAXの架空イベントを企画し、セットリスト・ポスターを作成してコレクションに保存できるMaximum Labの実験ツール。">
   <title>C&A EVENT GENERATOR | Maximum Lab</title>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -28,13 +28,27 @@
       <span><strong>MAXIMUM LAB</strong><small>IDEAS, EXPERIMENTS & LITTLE CREATIONS</small></span>
     </a>
     <div class="header-right">
-      <span class="version-pill">EXPERIMENT 001 <b>v1.7.0</b></span>
+      <span class="version-pill">EXPERIMENT 001 <b>v1.8.0</b></span>
       <a class="back-link" href="#collection">MY COLLECTION <span aria-hidden="true">♡</span></a>
       <a class="back-link" href="#about">ABOUT <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" class="app-layout">
+    <aside class="side-rail" aria-label="ページ内ナビゲーション">
+      <div class="side-rail-heading"><span>QUICK ACCESS</span><b>目次</b></div>
+      <nav class="side-rail-nav">
+        <a href="#generator"><i>01</i><span>イベント生成</span></a>
+        <a href="#profile-section"><i>02</i><span>イベント概要</span></a>
+        <a href="#setlist-section"><i>03</i><span>セットリスト</span></a>
+        <a href="#live-performance"><i>04</i><span>ライブ演出・進行</span></a>
+        <a href="#poster-studio"><i>05</i><span>ポスター制作</span></a>
+        <a href="#collection"><i>06</i><span>マイコレクション</span></a>
+        <a href="#roadmap-section"><i>07</i><span>更新履歴</span></a>
+        <a href="#about"><i>08</i><span>このプロジェクトについて</span></a>
+      </nav>
+      <div class="side-rail-note"><span class="side-rail-dot"></span> MAXIMUM LAB<br><small>EXPERIMENT 001 / v1.8.0</small></div>
+    </aside>
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> MAXIMUM LAB / SPECIAL PROJECT</p>
@@ -634,23 +648,97 @@
       </div>
     </section>
 
-    <section class="roadmap-section">
-      <div class="section-heading compact-heading"><div><p class="eyebrow">07 / DEVELOPMENT ROADMAP</p><h2>これまでの開発。</h2></div></div>
-      <div class="roadmap-list">
-        <div class="roadmap-item complete"><span class="roadmap-version">v0.1.0</span><div><strong>イベント名ジェネレーター</strong><p>アーティスト・ジャンル・作品モチーフからイベント名を生成。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v0.2.0</span><div><strong>イベントプロフィール</strong><p>開催日・会場・出演者・コンセプト・チケット・進行を自動設定。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v0.3.0</span><div><strong>セットリストメーカー</strong><p>アーティスト別の楽曲データから架空のセットリストを作成。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v0.4.0</span><div><strong>POSTER STUDIO</strong><p>イベントロゴ・ポスターのデザインとSVG・PNG画像書き出し。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v0.5.0</span><div><strong>MY COLLECTION</strong><p>お気に入り一覧・イベント編集・JSONバックアップ／復元。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v0.5.1</span><div><strong>SONG TAGS</strong><p>ジャンル・曲調・編成の分離と、楽曲分類の手動修正。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v0.6.0</span><div><strong>EXPANDED SONG LIBRARY</strong><p>個人カタログから楽曲・別収録情報を拡張。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v0.6.1</span><div><strong>FULL SONG CLASSIFICATION</strong><p>ジャンル・曲調・編成の初期分類、分類根拠・確度表示、リセット復旧機能。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v0.6.2</span><div><strong>CLEAN SONG CATALOGUE</strong><p>通常CD Album／Singleを基準に再整理。SAMPLER・販促盤を除外し、同一曲の収録履歴を統合。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v0.7.0</span><div><strong>LIVE FLOW SETLIST</strong><p>オープニングから本編ラストまでライブの展開を意識して曲順を構成。バラードコーナーを設け、アンコールは独立して構成。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v0.8.0</span><div><strong>SETLIST EDITOR</strong><p>曲順変更・本編／アンコール間の移動・曲の削除に対応。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v0.9.0</span><div><strong>SETLIST EDITOR PLUS</strong><p>楽曲カタログ検索からの追加・既存曲の入れ替えに対応。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v1.0.0</span><div><strong>SETLIST ARCHIVE</strong><p>複数のセットリスト案の保存・読み込み・複製・比較に対応。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v1.7.0</span><div><strong>CONCERT DIRECTOR / SHOW MODE</strong><p>進行キューを順番に再生し、照明・映像・ステージ演出を切り替えながら公演全体をシミュレーション。</p></div><span class="roadmap-state">CURRENT</span></div>
+    <section class="roadmap-section" id="roadmap-section">
+      <div class="section-heading compact-heading"><div><p class="eyebrow">08 / RELEASE NOTES</p><h2>更新履歴</h2><p class="section-subtitle">各バージョンで追加・改善した機能を、新しい順にまとめています。項目を開くと概要を確認できます。</p></div></div>
+      <div class="release-list">
+        <details class="release-entry current" open>
+          <summary><span class="release-version">v1.8.0</span><span class="release-title"><strong>LAYOUT & RELEASE HISTORY</strong><small>左側クイックナビゲーションを追加。更新履歴をバージョンごとの詳細表示に整理。セットリストの曲タイトルを読みやすく拡大。</small></span><span class="release-state">CURRENT</span></summary>
+          <div class="release-detail">左側クイックナビゲーションを追加。更新履歴をバージョンごとの詳細表示に整理。セットリストの曲タイトルを読みやすく拡大。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v1.7.0</span><span class="release-title"><strong>CONCERT DIRECTOR / SHOW MODE</strong><small>開演から終演までの進行キューを順番に再生。前後移動、一時停止・再開、照明・スクリーン表示の切り替えに対応。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">開演から終演までの進行キューを順番に再生。前後移動、一時停止・再開、照明・スクリーン表示の切り替えに対応。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v1.6.0</span><span class="release-title"><strong>LIVE VISUALIZER</strong><small>ステージ配置、照明カラー、スクリーン表示をブラウザ上でプレビュー。各進行キューから演出内容を反映。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">ステージ配置、照明カラー、スクリーン表示をブラウザ上でプレビュー。各進行キューから演出内容を反映。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v1.5.0</span><span class="release-title"><strong>STAFF & STAGE MANAGER</strong><small>6ポジションのステージマップ、スタッフ担当、ステージ転換メモを追加。SHOW SCRIPTにも反映。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">6ポジションのステージマップ、スタッフ担当、ステージ転換メモを追加。SHOW SCRIPTにも反映。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v1.4.0</span><span class="release-title"><strong>ENCORE & FILM OPTIONS</strong><small>アンコールなしの構成に対応。オープニング／エンディング映像の有無と上映時間を設定可能に。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">アンコールなしの構成に対応。オープニング／エンディング映像の有無と上映時間を設定可能に。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v1.3.0</span><span class="release-title"><strong>PRODUCTION SHEET</strong><small>曲・MC・映像など各キューに照明、映像、ステージ、合図・備考を記録。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">曲・MC・映像など各キューに照明、映像、ステージ、合図・備考を記録。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v1.2.0</span><span class="release-title"><strong>CONCERT SCHEDULE</strong><small>開演時刻を設定し、各曲・MC・転換の開始／終了時刻と終演予定を算出。日付またぎにも対応。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">開演時刻を設定し、各曲・MC・転換の開始／終了時刻と終演予定を算出。日付またぎにも対応。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v1.1.1</span><span class="release-title"><strong>TIMELINE DISPLAY FIX</strong><small>経過時間の小数表示や浮動小数点誤差を修正。時刻表示と所要時間の精度・視認性を改善。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">経過時間の小数表示や浮動小数点誤差を修正。時刻表示と所要時間の精度・視認性を改善。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v1.1.0</span><span class="release-title"><strong>LIVE PERFORMANCE / SHOW SCRIPT</strong><small>セットリストをもとに公演進行表とMC台本のたたき台を作成。演奏時間・MC・転換を含むタイムラインとテキストコピーを追加。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">セットリストをもとに公演進行表とMC台本のたたき台を作成。演奏時間・MC・転換を含むタイムラインとテキストコピーを追加。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v1.0.0</span><span class="release-title"><strong>SETLIST ARCHIVE</strong><small>セットリスト案を名前付きで最大20件保存。読み込み、複製、2案比較に対応。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">セットリスト案を名前付きで最大20件保存。読み込み、複製、2案比較に対応。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v0.9.0</span><span class="release-title"><strong>SETLIST EDITOR PLUS</strong><small>楽曲カタログ検索から曲を追加。既存曲の差し替え、重複防止、曲数上限の管理に対応。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">楽曲カタログ検索から曲を追加。既存曲の差し替え、重複防止、曲数上限の管理に対応。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v0.8.0</span><span class="release-title"><strong>SETLIST EDITOR</strong><small>曲順変更、本編／アンコール間の移動、曲の削除に対応。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">曲順変更、本編／アンコール間の移動、曲の削除に対応。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v0.7.0</span><span class="release-title"><strong>LIVE FLOW SETLIST</strong><small>オープニングから本編ラストまでライブの流れを意識した曲順構成に改善。アンコールを独立して選曲。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">オープニングから本編ラストまでライブの流れを意識した曲順構成に改善。アンコールを独立して選曲。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v0.6.2</span><span class="release-title"><strong>CLEAN SONG CATALOGUE</strong><small>通常CD Album／Singleを基準に楽曲カタログを整理。同一曲の収録履歴を統合し、販促盤等を選曲対象から除外。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">通常CD Album／Singleを基準に楽曲カタログを整理。同一曲の収録履歴を統合し、販促盤等を選曲対象から除外。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v0.6.1</span><span class="release-title"><strong>FULL SONG CLASSIFICATION</strong><small>ジャンル・曲調・編成の分類、根拠・確度表示、分類データのバックアップと復旧を追加。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">ジャンル・曲調・編成の分類、根拠・確度表示、分類データのバックアップと復旧を追加。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v0.6.0</span><span class="release-title"><strong>EXPANDED SONG LIBRARY</strong><small>個人カタログをもとに楽曲・別収録情報を拡張。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">個人カタログをもとに楽曲・別収録情報を拡張。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v0.5.1</span><span class="release-title"><strong>SONG TAGS</strong><small>ジャンル・曲調・編成を分けて管理し、楽曲分類を手動編集可能に。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">ジャンル・曲調・編成を分けて管理し、楽曲分類を手動編集可能に。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v0.5.0</span><span class="release-title"><strong>MY COLLECTION</strong><small>お気に入りイベントの保存・編集、JSONバックアップ／復元に対応。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">お気に入りイベントの保存・編集、JSONバックアップ／復元に対応。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v0.4.0</span><span class="release-title"><strong>POSTER STUDIO</strong><small>イベントポスターをデザインし、SVG／PNG形式で書き出し可能に。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">イベントポスターをデザインし、SVG／PNG形式で書き出し可能に。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v0.3.0</span><span class="release-title"><strong>SETLIST GENERATOR</strong><small>アーティスト別の楽曲データから架空のセットリストを生成。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">アーティスト別の楽曲データから架空のセットリストを生成。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v0.2.0</span><span class="release-title"><strong>EVENT PROFILE</strong><small>開催日・会場・出演者・コンセプト・チケットなどのイベント概要を生成。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">開催日・会場・出演者・コンセプト・チケットなどのイベント概要を生成。</div>
+        </details>
+        <details class="release-entry" >
+          <summary><span class="release-version">v0.1.0</span><span class="release-title"><strong>EVENT NAME GENERATOR</strong><small>アーティスト・ジャンル・作品モチーフからイベント名・副題・コピーを生成。</small></span><span class="release-state">COMPLETE</span></summary>
+          <div class="release-detail">アーティスト・ジャンル・作品モチーフからイベント名・副題・コピーを生成。</div>
+        </details>
       </div>
     </section>
 
@@ -661,6 +749,6 @@
     </section>
   </main>
 
-  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v1.7.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v1.8.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>
