@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <meta name="application-version" content="1.5.0">
+  <meta name="application-version" content="1.6.0">
   <meta name="description" content="CHAGE and ASKA、CHAGE、ASKA、MULTI MAXの架空イベントを企画し、セットリスト・ポスターを作成してコレクションに保存できるMaximum Labの実験ツール。">
   <title>C&A EVENT GENERATOR | Maximum Lab</title>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -28,7 +28,7 @@
       <span><strong>MAXIMUM LAB</strong><small>IDEAS, EXPERIMENTS & LITTLE CREATIONS</small></span>
     </a>
     <div class="header-right">
-      <span class="version-pill">EXPERIMENT 001 <b>v1.5.0</b></span>
+      <span class="version-pill">EXPERIMENT 001 <b>v1.6.0</b></span>
       <a class="back-link" href="#collection">MY COLLECTION <span aria-hidden="true">♡</span></a>
       <a class="back-link" href="#about">ABOUT <span aria-hidden="true">↗</span></a>
     </div>
@@ -388,6 +388,33 @@
                   <label class="live-film-option"><input type="checkbox" id="live-ending-film-enabled" checked> ENDING FILM / エンディングフィルム</label>
                   <label>上映時間 <select id="live-ending-film-duration"><option value="2">2分</option><option value="3" selected>3分</option><option value="4">4分</option><option value="5">5分</option><option value="6">6分</option><option value="8">8分</option><option value="10">10分</option></select></label>
                 </div>
+                <section class="live-visualizer-panel" aria-labelledby="live-visualizer-title">
+                  <div class="live-visualizer-heading"><strong id="live-visualizer-title">LIVE VISUALIZER</strong><span>ステージ・照明・スクリーン演出プレビュー</span></div>
+                  <div class="live-visualizer-controls">
+                    <label>LIGHTING COLOR / 照明カラー
+                      <select id="visualizer-light-color">
+                        <option value="#4b8fe8">BLUE / ブルー</option><option value="#b34bdb">PURPLE / パープル</option><option value="#e34e54">RED / レッド</option><option value="#e5b84b">GOLD / ゴールド</option><option value="#4ac7a1">GREEN / グリーン</option><option value="#e8edf5">WHITE / ホワイト</option>
+                      </select>
+                    </label>
+                    <label>SCREEN SCENE / スクリーン表示
+                      <input id="visualizer-screen-text" maxlength="100" placeholder="例：TOUR FINAL / BIG TREE">
+                    </label>
+                  </div>
+                  <div class="visualizer-stage" id="visualizer-stage" style="--visualizer-light:#4b8fe8">
+                    <div class="visualizer-screen"><span id="visualizer-screen-label">LIVE VISUAL</span></div>
+                    <div class="visualizer-beams"><i></i><i></i><i></i></div>
+                    <div class="visualizer-platform">
+                      <div class="visualizer-position" data-position="rearLeft"><span>REAR LEFT</span><b id="visualizer-rearLeft">—</b></div>
+                      <div class="visualizer-position" data-position="rearCenter"><span>REAR CENTER</span><b id="visualizer-rearCenter">—</b></div>
+                      <div class="visualizer-position" data-position="rearRight"><span>REAR RIGHT</span><b id="visualizer-rearRight">—</b></div>
+                      <div class="visualizer-position" data-position="left"><span>LEFT</span><b id="visualizer-left">—</b></div>
+                      <div class="visualizer-position" data-position="center"><span>CENTER</span><b id="visualizer-center">—</b></div>
+                      <div class="visualizer-position" data-position="right"><span>RIGHT</span><b id="visualizer-right">—</b></div>
+                    </div>
+                    <div class="visualizer-audience">AUDIENCE</div>
+                  </div>
+                  <p class="visualizer-caption" id="visualizer-caption">舞台配置と照明カラーを設定すると、ここに演出イメージが表示されます。</p>
+                </section>
                 <section class="stage-manager-panel" aria-labelledby="stage-manager-title">
                   <div class="stage-manager-heading"><strong id="stage-manager-title">STAFF & STAGE MANAGER</strong><span>舞台配置・スタッフ管理</span></div>
                   <p class="stage-manager-description">出演者の立ち位置、担当楽器、スタッフの役割、曲間の転換指示を記録します。</p>
@@ -605,7 +632,7 @@
         <div class="roadmap-item complete"><span class="roadmap-version">v0.8.0</span><div><strong>SETLIST EDITOR</strong><p>曲順変更・本編／アンコール間の移動・曲の削除に対応。</p></div><span class="roadmap-state">COMPLETE</span></div>
         <div class="roadmap-item complete"><span class="roadmap-version">v0.9.0</span><div><strong>SETLIST EDITOR PLUS</strong><p>楽曲カタログ検索からの追加・既存曲の入れ替えに対応。</p></div><span class="roadmap-state">COMPLETE</span></div>
         <div class="roadmap-item complete"><span class="roadmap-version">v1.0.0</span><div><strong>SETLIST ARCHIVE</strong><p>複数のセットリスト案の保存・読み込み・複製・比較に対応。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v1.5.0</span><div><strong>LIVE PERFORMANCE / SHOW SCRIPT</strong><p>開演から終演までの進行表、MC・アンコール・終演コメントの台本作成と編集、テキストコピーに対応。</p></div><span class="roadmap-state">CURRENT</span></div>
+        <div class="roadmap-item complete"><span class="roadmap-version">v1.6.0</span><div><strong>LIVE PERFORMANCE / SHOW SCRIPT</strong><p>開演から終演までの進行表、MC・アンコール・終演コメントの台本作成と編集、テキストコピーに対応。</p></div><span class="roadmap-state">CURRENT</span></div>
       </div>
     </section>
 
@@ -616,6 +643,6 @@
     </section>
   </main>
 
-  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v1.5.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v1.6.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>

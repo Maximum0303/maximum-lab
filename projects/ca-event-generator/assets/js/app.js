@@ -269,6 +269,9 @@
     Object.entries(stageDefaults).forEach(([key, value]) => {
       if (typeof currentEvent.livePerformance.stageManager[key] !== "string") currentEvent.livePerformance.stageManager[key] = value;
     });
+    if (!currentEvent.livePerformance.visualizer || typeof currentEvent.livePerformance.visualizer !== "object") currentEvent.livePerformance.visualizer = {};
+    if (!/^#[0-9a-f]{6}$/i.test(currentEvent.livePerformance.visualizer.lightColor || "")) currentEvent.livePerformance.visualizer.lightColor = "#4b8fe8";
+    if (typeof currentEvent.livePerformance.visualizer.screenText !== "string") currentEvent.livePerformance.visualizer.screenText = "";
     return currentEvent.livePerformance;
   }
   function elapsedLabel(totalSeconds) {
@@ -288,6 +291,26 @@
     const mm = String(Math.floor((daySeconds % 3600) / 60)).padStart(2, "0");
     return `${hh}:${mm}${dayOffset ? ` (+${dayOffset}日)` : ""}`;
   }
+  function updateLiveVisualizer(previewTitle) {
+    if (!currentEvent) return;
+    const script = ensureLiveScript();
+    const visual = script.visualizer;
+    const colorField = $("visualizer-light-color");
+    const screenField = $("visualizer-screen-text");
+    if (colorField && document.activeElement !== colorField) colorField.value = visual.lightColor;
+    if (screenField && document.activeElement !== screenField) screenField.value = visual.screenText;
+    const stage = $("visualizer-stage");
+    if (stage) stage.style.setProperty("--visualizer-light", visual.lightColor);
+    const screen = $("visualizer-screen-label");
+    if (screen) screen.textContent = visual.screenText.trim() || "LIVE VISUAL";
+    const positions = script.stageManager || {};
+    ["left", "center", "right", "rearLeft", "rearCenter", "rearRight"].forEach((key) => {
+      const target = $(`visualizer-${key}`);
+      if (target) target.textContent = positions[key] || "—";
+    });
+    const caption = $("visualizer-caption");
+    if (caption) caption.textContent = previewTitle ? `PREVIEW：${previewTitle} ／ 配置・照明・スクリーンの演出イメージ` : "舞台配置と照明カラーを設定すると、ここに演出イメージが表示されます。";
+  }
   function buildLiveTimeline() {
     const timeline = $("live-script-timeline"), summary = $("live-script-summary");
     if (!timeline || !summary) return;
@@ -303,6 +326,7 @@
     [["live-opening-film-duration", "openingFilmMinutes"], ["live-ending-film-duration", "endingFilmMinutes"]].forEach(([id, key]) => { const field = $(id); if (field && document.activeElement !== field) field.value = String(script[key]); });
     const stage = script.stageManager;
     [["stage-pos-left", "left"], ["stage-pos-center", "center"], ["stage-pos-right", "right"], ["stage-pos-rear-left", "rearLeft"], ["stage-pos-rear-center", "rearCenter"], ["stage-pos-rear-right", "rearRight"], ["stage-staff-assignments", "staffAssignments"], ["stage-change-notes", "stageChanges"]].forEach(([id, key]) => { const field = $(id); if (field && document.activeElement !== field) field.value = stage[key]; });
+    updateLiveVisualizer();
     const entries = []; let cursorSeconds = 0;
     const add = (kind, title, description, durationMinutes, cueKey) => {
       const lengthSeconds = Math.max(0, Math.round((Number(durationMinutes) || 0) * 60));
@@ -336,6 +360,19 @@
       const heading = document.createElement("strong"); heading.textContent = entry.title;
       const detail = document.createElement("p"); detail.textContent = entry.description;
       body.append(heading, detail);
+      const previewButton = document.createElement("button");
+      previewButton.type = "button"; previewButton.className = "visualizer-preview-button"; previewButton.textContent = "PREVIEW THIS CUE";
+      previewButton.addEventListener("click", () => {
+        const currentCue = script.productionCues[entry.cueKey] || {};
+        const lighting = String(currentCue.lighting || "").toLowerCase();
+        const colorMap = [["blue", "#4b8fe8"], ["青", "#4b8fe8"], ["purple", "#b34bdb"], ["紫", "#b34bdb"], ["red", "#e34e54"], ["赤", "#e34e54"], ["gold", "#e5b84b"], ["金", "#e5b84b"], ["green", "#4ac7a1"], ["緑", "#4ac7a1"], ["white", "#e8edf5"], ["白", "#e8edf5"]];
+        const match = colorMap.find(([word]) => lighting.includes(word));
+        if (match) script.visualizer.lightColor = match[1];
+        const videoText = String(currentCue.video || "").trim();
+        if (videoText) script.visualizer.screenText = videoText.slice(0, 100);
+        updateLiveVisualizer(entry.title);
+      });
+      body.appendChild(previewButton);
       const cue = script.productionCues[entry.cueKey] || {};
       const panel = document.createElement("details"); panel.className = "production-cue-panel";
       const panelTitle = document.createElement("summary"); panelTitle.textContent = "PRODUCTION CUES / 演出指示を編集";
@@ -368,12 +405,15 @@
     [["live-opening-film-enabled", "openingFilmEnabled"], ["live-ending-film-enabled", "endingFilmEnabled"]].forEach(([id, key]) => { const field = $(id); if (field) script[key] = field.checked; });
     [["live-opening-film-duration", "openingFilmMinutes"], ["live-ending-film-duration", "endingFilmMinutes"]].forEach(([id, key]) => { const field = $(id); if (field) script[key] = Number(field.value) || 3; });
     [["stage-pos-left", "left"], ["stage-pos-center", "center"], ["stage-pos-right", "right"], ["stage-pos-rear-left", "rearLeft"], ["stage-pos-rear-center", "rearCenter"], ["stage-pos-rear-right", "rearRight"], ["stage-staff-assignments", "staffAssignments"], ["stage-change-notes", "stageChanges"]].forEach(([id, key]) => { const field = $(id); if (field) script.stageManager[key] = field.value.slice(0, 1800); });
-    buildLiveTimeline(); updateFavoriteButton();
+    const light = $("visualizer-light-color"), screenText = $("visualizer-screen-text");
+    if (light) script.visualizer.lightColor = light.value;
+    if (screenText) script.visualizer.screenText = screenText.value.slice(0, 100);
+    updateLiveVisualizer(); buildLiveTimeline(); updateFavoriteButton();
   }
   function copyLiveScript() {
     if (!currentEvent?.setlist) { showFeedback("先にセットリストを生成してください。"); return; }
     syncLiveScriptFields(); const script = ensureLiveScript();
-    const lines = [`【${currentEvent.title || "LIVE"} — SHOW SCRIPT】`, `進行予定：${$("live-script-summary").textContent}`, "", ...LIVE_SCRIPT_FIELDS.flatMap(([key, label]) => [`【${label}】`, script[key], ""]), "【MAIN SET】", ...(currentEvent.setlist.mainSet || []).map((song, i) => `${String(i + 1).padStart(2, "0")}. ${song.title}`), "【ENCORE】", ...(currentEvent.setlist.encore || []).map((song, i) => `EN${i + 1}. ${song.title}`), "", "【TIMETABLE】", ...Array.from($("live-script-timeline").querySelectorAll(".live-script-item")).map((item) => item.innerText.replace(/\\n/g, " / ")), "", "【PRODUCTION CUES】", ...Object.entries(script.productionCues || {}).flatMap(([key, cue]) => [`■ ${key}`, `照明: ${cue.lighting || "—"}`, `映像: ${cue.video || "—"}`, `ステージ: ${cue.stage || "—"}`, `合図・備考: ${cue.cue || "—"}`, ""]), "【STAGE MAP】", `上手・左: ${script.stageManager.left || "—"}`, `中央: ${script.stageManager.center || "—"}`, `下手・右: ${script.stageManager.right || "—"}`, `後方左: ${script.stageManager.rearLeft || "—"}`, `後方中央: ${script.stageManager.rearCenter || "—"}`, `後方右: ${script.stageManager.rearRight || "—"}`, "", "【STAFF ASSIGNMENTS】", script.stageManager.staffAssignments || "未設定", "", "【STAGE CHANGE】", script.stageManager.stageChanges || "未設定", "", "※架空の演出・進行案です。実際の公演内容や本人の発言を示すものではありません。"];
+    const lines = [`【${currentEvent.title || "LIVE"} — SHOW SCRIPT】`, `進行予定：${$("live-script-summary").textContent}`, "", ...LIVE_SCRIPT_FIELDS.flatMap(([key, label]) => [`【${label}】`, script[key], ""]), "【MAIN SET】", ...(currentEvent.setlist.mainSet || []).map((song, i) => `${String(i + 1).padStart(2, "0")}. ${song.title}`), "【ENCORE】", ...(currentEvent.setlist.encore || []).map((song, i) => `EN${i + 1}. ${song.title}`), "", "【TIMETABLE】", ...Array.from($("live-script-timeline").querySelectorAll(".live-script-item")).map((item) => item.innerText.replace(/\\n/g, " / ")), "", "【PRODUCTION CUES】", ...Object.entries(script.productionCues || {}).flatMap(([key, cue]) => [`■ ${key}`, `照明: ${cue.lighting || "—"}`, `映像: ${cue.video || "—"}`, `ステージ: ${cue.stage || "—"}`, `合図・備考: ${cue.cue || "—"}`, ""]), "【LIVE VISUALIZER】", `照明カラー: ${script.visualizer.lightColor}`, `スクリーン表示: ${script.visualizer.screenText || "LIVE VISUAL"}`, "", "【STAGE MAP】", `上手・左: ${script.stageManager.left || "—"}`, `中央: ${script.stageManager.center || "—"}`, `下手・右: ${script.stageManager.right || "—"}`, `後方左: ${script.stageManager.rearLeft || "—"}`, `後方中央: ${script.stageManager.rearCenter || "—"}`, `後方右: ${script.stageManager.rearRight || "—"}`, "", "【STAFF ASSIGNMENTS】", script.stageManager.staffAssignments || "未設定", "", "【STAGE CHANGE】", script.stageManager.stageChanges || "未設定", "", "※架空の演出・進行案です。実際の公演内容や本人の発言を示すものではありません。"];
     navigator.clipboard.writeText(lines.join("\n")).then(() => showFeedback("SHOW SCRIPTをコピーしました。")).catch(() => showFeedback("コピーできませんでした。ブラウザの権限をご確認ください。"));
   }
 
@@ -1362,6 +1402,8 @@
   ["stage-pos-left", "stage-pos-center", "stage-pos-right", "stage-pos-rear-left", "stage-pos-rear-center", "stage-pos-rear-right", "stage-staff-assignments", "stage-change-notes"].forEach((id) => {
     $(id).addEventListener("input", syncLiveScriptFields);
   });
+  $("visualizer-light-color").addEventListener("change", syncLiveScriptFields);
+  $("visualizer-screen-text").addEventListener("input", syncLiveScriptFields);
   $("song-meta-search").addEventListener("input", renderSongMetadataEditor);
   $("song-meta-artist").addEventListener("change", renderSongMetadataEditor);
   $("song-meta-list").addEventListener("change", handleSongMetadataChange);
