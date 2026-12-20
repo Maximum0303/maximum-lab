@@ -525,3 +525,14 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
   font-size: 12px;
   line-height: 1.8;
 }
+
+
+/* v0.8.0 — Setlist Editor */
+.setlist-editor-note { display:flex; flex-wrap:wrap; gap:7px 12px; align-items:baseline; margin:12px 0 4px; padding:10px 12px; border:1px solid rgba(214,183,123,.2); background:rgba(214,183,123,.045); }
+.setlist-editor-note strong { color:var(--gold); font:8px var(--mono); letter-spacing:.12em; white-space:nowrap; }
+.setlist-editor-note span { color:var(--muted); font-size:9px; line-height:1.7; }
+.setlist-edit-controls { display:flex; align-items:center; gap:4px; }
+.setlist-edit-button { min-width:25px; height:25px; padding:0 6px; border:1px solid rgba(179,198,222,.18); border-radius:3px; background:rgba(255,255,255,.025); color:var(--muted); font:9px var(--mono); cursor:pointer; }
+.setlist-edit-button:hover { border-color:rgba(214,183,123,.5); color:var(--gold); }
+.setlist-edit-button[data-setlist-action="remove"] { color:#d99b9b; }
+@media (max-width:620px) { .setlist-track { grid-template-columns:24px minmax(0,1fr); } .setlist-track .song-tags { grid-column:2; } .setlist-edit-controls { grid-column:2; justify-self:start; } }
