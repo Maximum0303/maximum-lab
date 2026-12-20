@@ -1,4 +1,4 @@
-/* C&A EVENT GENERATOR — setlist engine v0.6.2 */
+/* C&A EVENT GENERATOR — setlist engine v0.7.0 */
 (function () {
   "use strict";
 

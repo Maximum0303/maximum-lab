@@ -1,4 +1,4 @@
-# C&A EVENT GENERATOR — v0.6.2
+# C&A EVENT GENERATOR — v0.7.0
 
 Maximum Lab向けの、CHAGE and ASKA / CHAGE / ASKA / MULTI MAXをテーマにした架空イベント・プロデュースジェネレーターです。GitHub Pagesで動作する静的Webアプリで、サーバーやAPIキーは不要です。
 
@@ -7,6 +7,13 @@ Maximum Lab向けの、CHAGE and ASKA / CHAGE / ASKA / MULTI MAXをテーマに�
 この配布ZIPには`projects/ca-event-generator/`のフォルダ階層を含めています。ZIPを`maximum-lab`リポジトリのルートで展開し、同じパスのファイルを更新してコミットしてください。新しいリポジトリを作る必要はありません。
 
 公開URL：`https://maximum0303.github.io/maximum-lab/projects/ca-event-generator/`
+
+## v0.7.0 — LIVE FLOW SETLIST
+
+- 本編セットリストをライブの流れに沿って構成。
+- オープニングのインパクトから前半の盛り上がり、バラードコーナー、再加速、クライマックス、本編ラストへ展開。
+- 可能な場合はバラードを連続したコーナーとして配置。
+- アンコールは本編とは分けて独立して構成。
 
 ## v0.6.2 — CLEAN SONG CATALOGUE
 
