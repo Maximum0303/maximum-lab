@@ -93,6 +93,27 @@
     $("edit-event-performers").value = (event.profile?.performers || []).join("\n");
   }
 
+  function renderQuickDashboard(event) {
+    const profile = event.profile || {};
+    const venue = profile.venue || {};
+    const setlist = event.setlist || {};
+    $("quick-event-name").textContent = event.title || "UNTITLED EVENT";
+    $("quick-event-artist").textContent = event.artistLabel || "ARTIST";
+    $("quick-event-date").textContent = profile.date || "未設定";
+    $("quick-event-venue").textContent = [venue.name, venue.city, venue.prefecture].filter(Boolean).join(" / ") || "未設定";
+    $("quick-song-count").textContent = Number.isFinite(setlist.trackCount) ? `${setlist.trackCount}` : "—";
+    $("quick-show-time").textContent = setlist.estimatedShowLabel ? String(setlist.estimatedShowLabel).replace(/\s/g, "") : "—";
+    const preview = $("quick-setlist-preview");
+    preview.replaceChildren();
+    const songs = [...(setlist.mainSet || []), ...(setlist.encore || [])].slice(0, 6);
+    if (!songs.length) {
+      addTextElement(preview, "li", "", event.setlistError || "セットリスト未生成");
+    } else {
+      songs.forEach((song) => addTextElement(preview, "li", "", song.title || "Untitled"));
+      if ((setlist.trackCount || 0) > songs.length) addTextElement(preview, "li", "quick-more", `ほか ${setlist.trackCount - songs.length} 曲`);
+    }
+  }
+
   function render(event) {
     syncControlsFromEvent(event);
     $("result-empty").hidden = true;
@@ -114,6 +135,7 @@
 
     renderProfile(event);
     renderSetlist(event);
+    renderQuickDashboard(event);
     renderPoster(event);
     renderEditFields(event);
     updateFavoriteButton();
@@ -1397,6 +1419,7 @@
     currentEvent.profile = window.CAEventProfile.create(currentEvent);
     renderProfile(currentEvent);
     renderPoster(currentEvent);
+    renderQuickDashboard(currentEvent);
     updateFavoriteButton();
     renderEditFields(currentEvent);
     showFeedback("イベント名はそのままに、開催プロフィールを再生成しました。");
@@ -1515,6 +1538,8 @@
   $("download-event-logo").addEventListener("click", downloadEventLogo);
   $("copy-poster-prompt").addEventListener("click", copyPosterPrompt);
   $("apply-event-edits-button").addEventListener("click", applyEventEdits);
+  $("quick-save-button").addEventListener("click", () => $("favorite-button").click());
+  $("quick-reroll-button").addEventListener("click", () => $("reroll-button").click());
   $("collection-list").addEventListener("click", handleCollectionAction);
   $("export-collection-button").addEventListener("click", exportCollection);
   $("choose-import-file-button").addEventListener("click", () => $("import-collection-file").click());

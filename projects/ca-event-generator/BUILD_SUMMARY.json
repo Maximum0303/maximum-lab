@@ -1,5 +1,5 @@
 {
-  "version": "1.8.0",
+  "version": "1.9.0",
   "catalogue": "clean-cd-album-single",
   "selection_items": 784,
   "recording_references": 1914,
@@ -22,7 +22,7 @@
     "SAMPLER／店頭演奏・放送・販促盤": 293
   },
   "note": "One selectable song per distinct composition within artist; album/single recording appearances are attached as recordings. No sampler/store/on-air/promo/karaoke/demo rows are included.",
-  "release": "LAYOUT & RELEASE HISTORY",
+  "release": "GENERATED EVENT DASHBOARD",
   "features": [
     "Setlist archive: save, load, duplicate, compare up to 20 versions",
     "Live performance timeline with editable opening, MC, encore and closing script",
@@ -37,6 +37,7 @@
     "Concert Director show mode: sequential cue playback, current cue/time/progress display, auto-advance, previous/next, pause/resume/stop, and cue-driven visualizer updates. Simulation only; no external lighting/video hardware control.",
     "Desktop left-side quick navigation with compact responsive navigation on smaller screens",
     "Larger setlist song titles for improved readability",
-    "Expanded, collapsible release history covering all versions"
+    "Expanded, collapsible release history covering all versions",
+    "Generated-event left dashboard: event identity, date/venue, setlist count, estimated show time, six-song preview, section quick links, save and regenerate actions; sticky on desktop and responsive on smaller screens."
   ]
 }

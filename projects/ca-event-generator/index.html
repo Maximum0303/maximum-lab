@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <meta name="application-version" content="1.8.0">
+  <meta name="application-version" content="1.9.0">
   <meta name="description" content="CHAGE and ASKA、CHAGE、ASKA、MULTI MAXの架空イベントを企画し、セットリスト・ポスターを作成してコレクションに保存できるMaximum Labの実験ツール。">
   <title>C&A EVENT GENERATOR | Maximum Lab</title>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -28,7 +28,7 @@
       <span><strong>MAXIMUM LAB</strong><small>IDEAS, EXPERIMENTS & LITTLE CREATIONS</small></span>
     </a>
     <div class="header-right">
-      <span class="version-pill">EXPERIMENT 001 <b>v1.8.0</b></span>
+      <span class="version-pill">EXPERIMENT 001 <b>v1.9.0</b></span>
       <a class="back-link" href="#collection">MY COLLECTION <span aria-hidden="true">♡</span></a>
       <a class="back-link" href="#about">ABOUT <span aria-hidden="true">↗</span></a>
     </div>
@@ -47,7 +47,7 @@
         <a href="#roadmap-section"><i>07</i><span>更新履歴</span></a>
         <a href="#about"><i>08</i><span>このプロジェクトについて</span></a>
       </nav>
-      <div class="side-rail-note"><span class="side-rail-dot"></span> MAXIMUM LAB<br><small>EXPERIMENT 001 / v1.8.0</small></div>
+      <div class="side-rail-note"><span class="side-rail-dot"></span> MAXIMUM LAB<br><small>EXPERIMENT 001 / v1.9.0</small></div>
     </aside>
     <section class="hero">
       <div class="hero-copy">
@@ -201,6 +201,30 @@
             <p>左の条件を選んで、<br>GENERATE EVENT を押してください。</p>
           </div>
           <div class="result-content" id="result-content" hidden>
+            <aside class="result-quick-panel" aria-label="生成イベントのクイック情報">
+              <div class="quick-panel-heading"><span class="detail-label">EVENT DASHBOARD</span><span class="quick-live-dot">● GENERATED</span></div>
+              <div class="quick-event-name" id="quick-event-name">—</div>
+              <div class="quick-event-artist" id="quick-event-artist">—</div>
+              <div class="quick-info-block"><span>DATE</span><strong id="quick-event-date">—</strong></div>
+              <div class="quick-info-block"><span>VENUE</span><strong id="quick-event-venue">—</strong></div>
+              <div class="quick-stats-grid">
+                <div><strong id="quick-song-count">—</strong><span>TRACKS</span></div>
+                <div><strong id="quick-show-time">—</strong><span>SHOW TIME</span></div>
+              </div>
+              <div class="quick-setlist-preview"><span class="detail-label">SETLIST PREVIEW</span><ol id="quick-setlist-preview"><li>生成待ち</li></ol></div>
+              <nav class="quick-links" aria-label="生成結果内の移動">
+                <a href="#profile-section">イベント概要 <span>↗</span></a>
+                <a href="#setlist-section">セットリスト <span>↗</span></a>
+                <a href="#live-performance-title">ライブ進行・演出 <span>↗</span></a>
+                <a href="#poster-studio">ポスター制作 <span>↗</span></a>
+              </nav>
+              <div class="quick-actions">
+                <button type="button" id="quick-save-button">♡ コレクションに保存</button>
+                <button type="button" id="quick-reroll-button">↻ イベントを再生成</button>
+              </div>
+              <p class="quick-panel-note">このパネルは生成後のイベント情報に連動します。</p>
+            </aside>
+            <div class="result-main-column">
             <div class="result-artwork" id="result-artwork">
               <div class="result-art-glow"></div>
               <div class="result-art-top"><span id="result-artist-label">CHAGE and ASKA</span><span>FICTIONAL EVENT</span></div>
@@ -588,6 +612,7 @@
               <button class="reroll-button" id="reroll-button" type="button">RE-GENERATE ↻</button>
             </div>
             <p class="saved-feedback" id="saved-feedback" role="status"></p>
+            </div>
           </div>
           <div class="result-footer"><span>MAXIMUM LAB / C&amp;A EVENT GENERATOR</span><span>04 — POSTER STUDIO</span></div>
         </section>
@@ -651,7 +676,11 @@
     <section class="roadmap-section" id="roadmap-section">
       <div class="section-heading compact-heading"><div><p class="eyebrow">08 / RELEASE NOTES</p><h2>更新履歴</h2><p class="section-subtitle">各バージョンで追加・改善した機能を、新しい順にまとめています。項目を開くと概要を確認できます。</p></div></div>
       <div class="release-list">
-        <details class="release-entry current" open>
+        <details class="release-item" open>
+          <summary><span class="release-version">v1.9.0</span><span class="release-title"><strong>GENERATED EVENT DASHBOARD</strong><small>イベント生成後の左側余白を活用し、イベント概要・セットリスト集計・曲目プレビュー・主要セクションへの移動・保存／再生成操作をまとめた固定クイックパネルを追加。</small></span><span class="release-state">CURRENT</span></summary>
+          <div class="release-detail"><p>生成結果を左右2カラムに再構成。左側パネルはスクロール中も追従し、右側の長い編集画面を見ながらイベントの基本情報と操作を確認できます。狭い画面では上部の横幅いっぱいに切り替わります。</p></div>
+        </details>
+        <details class="release-item">
           <summary><span class="release-version">v1.8.0</span><span class="release-title"><strong>LAYOUT & RELEASE HISTORY</strong><small>左側クイックナビゲーションを追加。更新履歴をバージョンごとの詳細表示に整理。セットリストの曲タイトルを読みやすく拡大。</small></span><span class="release-state">CURRENT</span></summary>
           <div class="release-detail">左側クイックナビゲーションを追加。更新履歴をバージョンごとの詳細表示に整理。セットリストの曲タイトルを読みやすく拡大。</div>
         </details>
@@ -749,6 +778,6 @@
     </section>
   </main>
 
-  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v1.8.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v1.9.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>
