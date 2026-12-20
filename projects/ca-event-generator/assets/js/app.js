@@ -33,6 +33,7 @@
     const previous = history.slice(-15).map((event) => event.title);
     currentEvent = window.CAEventGenerator.create(options, previous);
     currentEvent.profile = window.CAEventProfile.create(currentEvent);
+    currentEvent.setlist = window.CASetlistGenerator.create(currentEvent, getSetlistOptions());
     history.push(currentEvent);
     render(currentEvent);
   }
@@ -56,6 +57,7 @@
     artwork.dataset.style = event.style;
 
     renderProfile(event);
+    renderSetlist(event);
     const favoriteButton = $("favorite-button");
     favoriteButton.classList.remove("is-saved");
     favoriteButton.innerHTML = 'SAVE TO FAVORITES <span>♡</span>';
@@ -129,6 +131,89 @@
     $("profile-disclaimer").textContent = profile.planningNote;
   }
 
+  function getSetlistOptions() {
+    return {
+      trackCount: Number($("setlist-count").value),
+      style: $("setlist-style").value,
+      encoreCount: Number($("encore-count").value)
+    };
+  }
+
+  function renderTrackList(containerId, songs, startNumber) {
+    const container = $(containerId);
+    container.replaceChildren();
+    songs.forEach((song, index) => {
+      const row = document.createElement("div");
+      row.className = "setlist-track";
+
+      addTextElement(row, "span", "setlist-track-number", String(startNumber + index).padStart(2, "0"));
+      const copy = document.createElement("div");
+      copy.className = "setlist-track-copy";
+      addTextElement(copy, "strong", "setlist-song-title", song.title);
+      addTextElement(copy, "span", "setlist-song-meta", `${song.artistLabel} · ${song.year} · ${song.release}`);
+      row.appendChild(copy);
+      addTextElement(row, "span", `energy-pill energy-${song.energy}`, ({ high: "UPTEMPO", mid: "MID", ballad: "BALLAD" })[song.energy] || "MUSIC");
+      container.appendChild(row);
+    });
+  }
+
+  function renderSetlist(event) {
+    const setlist = event.setlist || window.CASetlistGenerator.create(event, getSetlistOptions());
+    event.setlist = setlist;
+
+    const library = window.CA_EVENT_SONGS;
+    const counts = library.getCountByArtist();
+    $("song-library-count").textContent = `${library.songs.length} TRACKS / ${Object.keys(counts).length} CATALOGUES`;
+    $("setlist-summary").textContent = `全${setlist.trackCount}曲 / 本編${setlist.mainCount}曲 + アンコール${setlist.encoreCount}曲`;
+    $("setlist-duration").textContent = `約${setlist.estimatedShowLabel}`;
+    $("setlist-duration-note").textContent = `楽曲分 約${setlist.estimatedSongMinutes}分 + MC・転換 約${setlist.mcAndTransitionMinutes}分`;
+    $("main-set-count").textContent = `${String(setlist.mainCount).padStart(2, "0")} TRACKS`;
+    $("encore-set-count").textContent = `${String(setlist.encoreCount).padStart(2, "0")} TRACKS`;
+    renderTrackList("setlist-main-list", setlist.mainSet, 1);
+    renderTrackList("setlist-encore-list", setlist.encore, setlist.mainCount + 1);
+    $("setlist-disclaimer").textContent = `${setlist.artistScope} / ${setlist.styleLabel}。${setlist.durationNote} 楽曲ライブラリは初期収録の抜粋で、全曲網羅ではありません。${setlist.disclaimer}`;
+  }
+
+  function regenerateSetlist() {
+    if (!currentEvent) return;
+    try {
+      currentEvent.setlist = window.CASetlistGenerator.create(currentEvent, getSetlistOptions());
+      renderSetlist(currentEvent);
+      $("favorite-button").classList.remove("is-saved");
+      $("favorite-button").innerHTML = 'SAVE TO FAVORITES <span>♡</span>';
+      showFeedback("セットリストを再生成しました。イベント名と開催概要はそのままです。");
+      setStatus("SETLIST RE-GENERATED ✓");
+    } catch (error) {
+      showFeedback(error.message || "セットリストを生成できませんでした。");
+    }
+  }
+
+  function buildSetlistText(event) {
+    if (!event || !event.setlist) return "";
+    const setlist = event.setlist;
+    const lines = [
+      `${event.title} — SETLIST`,
+      `${event.artistLabel} / ${setlist.styleLabel}`,
+      "",
+      "【MAIN SET】",
+      ...setlist.mainSet.map((song, index) => `${String(index + 1).padStart(2, "0")}. ${song.title} — ${song.artistLabel}（${song.year} / ${song.release}）`),
+      "",
+      "【ENCORE】",
+      ...setlist.encore.map((song, index) => `${String(setlist.mainCount + index + 1).padStart(2, "0")}. ${song.title} — ${song.artistLabel}（${song.year} / ${song.release}）`),
+      "",
+      `全${setlist.trackCount}曲 / 推定公演時間 約${setlist.estimatedShowLabel}`,
+      setlist.durationNote,
+      setlist.disclaimer,
+      "MAXIMUM LAB / C&A EVENT GENERATOR"
+    ];
+    return lines.join("\n");
+  }
+
+  function copySetlist() {
+    if (!currentEvent || !currentEvent.setlist) return;
+    copyText(buildSetlistText(currentEvent), "セットリストをコピーしました。");
+  }
+
   function copyText(text, successMessage) {
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(() => showFeedback(successMessage))
@@ -190,7 +275,12 @@
     if (profile.tourStops.length) {
       lines.push("", "【TOUR SCHEDULE】", ...profile.tourStops.map((stop, index) => `${index + 1}. ${stop.date} ${stop.prefecture} ${stop.city} / ${stop.name}`));
     }
-    lines.push("", "※開催日・会場・出演者・料金・進行はすべて架空の設定です。実際の開催・出演・販売情報ではありません。", "MAXIMUM LAB / C&A EVENT GENERATOR");
+    if (event.setlist) {
+      lines.push("", "【MAIN SET】", ...event.setlist.mainSet.map((song, index) => `${String(index + 1).padStart(2, "0")}. ${song.title} — ${song.artistLabel}`));
+      lines.push("", "【ENCORE】", ...event.setlist.encore.map((song, index) => `${String(event.setlist.mainCount + index + 1).padStart(2, "0")}. ${song.title} — ${song.artistLabel}`));
+      lines.push(`推定公演時間：約${event.setlist.estimatedShowLabel}（概算）`);
+    }
+    lines.push("", "※開催日・会場・出演者・料金・進行・セットリストはすべて架空の設定です。実際の開催・出演・販売情報ではありません。", "MAXIMUM LAB / C&A EVENT GENERATOR");
     return lines.join("\n");
   }
 
@@ -267,5 +357,7 @@
   $("copy-profile-button").addEventListener("click", copyProfile);
   $("reroll-profile-button").addEventListener("click", regenerateProfile);
   $("favorite-button").addEventListener("click", saveFavorite);
+  $("reroll-setlist-button").addEventListener("click", regenerateSetlist);
+  $("copy-setlist-button").addEventListener("click", copySetlist);
   updateLevel();
 })();

@@ -8,6 +8,8 @@
   <title>C&A EVENT GENERATOR | Maximum Lab</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="data/catalog.js" defer></script>
+  <script src="data/songs.js" defer></script>
+  <script src="assets/js/setlist.js" defer></script>
   <script src="assets/js/generator.js" defer></script>
   <script src="assets/js/profile.js" defer></script>
   <script src="assets/js/app.js" defer></script>
@@ -22,7 +24,7 @@
       <span><strong>MAXIMUM LAB</strong><small>IDEAS, EXPERIMENTS & LITTLE CREATIONS</small></span>
     </a>
     <div class="header-right">
-      <span class="version-pill">EXPERIMENT 001 <b>v0.2.0</b></span>
+      <span class="version-pill">EXPERIMENT 001 <b>v0.3.0</b></span>
       <a class="back-link" href="#about">ABOUT <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -238,6 +240,62 @@
               </div>
             </section>
 
+            <section class="setlist-section" id="setlist-section" aria-labelledby="setlist-heading">
+              <div class="setlist-heading-row">
+                <div><p class="eyebrow">03 / SETLIST GENERATOR</p><h3 id="setlist-heading">公演のセットリスト</h3><p class="setlist-intro">実在する楽曲タイトルから、このイベントのための架空セットリストを構成します。</p></div>
+                <span class="song-library-count" id="song-library-count">SONG LIBRARY</span>
+              </div>
+              <div class="setlist-controls">
+                <div class="setlist-control">
+                  <label for="setlist-count">TRACKS <span>曲数</span></label>
+                  <select id="setlist-count">
+                    <option value="12">12曲</option>
+                    <option value="15">15曲</option>
+                    <option value="18" selected>18曲</option>
+                    <option value="20">20曲</option>
+                    <option value="24">24曲</option>
+                  </select>
+                </div>
+                <div class="setlist-control">
+                  <label for="setlist-style">SETLIST STYLE <span>選曲傾向</span></label>
+                  <select id="setlist-style">
+                    <option value="balanced">バランス重視</option>
+                    <option value="hits">ヒット曲中心</option>
+                    <option value="fan">ファン人気曲中心</option>
+                    <option value="deep">アルバム曲・隠れた名曲中心</option>
+                    <option value="ballads">バラード中心</option>
+                    <option value="upbeat">アップテンポ中心</option>
+                    <option value="acoustic">アコースティック寄り</option>
+                  </select>
+                </div>
+                <div class="setlist-control">
+                  <label for="encore-count">ENCORE <span>アンコール曲数</span></label>
+                  <select id="encore-count">
+                    <option value="2">2曲</option>
+                    <option value="3" selected>3曲</option>
+                    <option value="4">4曲</option>
+                  </select>
+                </div>
+                <button class="setlist-generate-button" id="reroll-setlist-button" type="button">RE-GENERATE SETLIST ↻</button>
+              </div>
+              <div class="setlist-overview">
+                <div><span class="detail-label">SETLIST SUMMARY</span><strong id="setlist-summary">18 SONGS / MAIN 15 + ENCORE 3</strong></div>
+                <div><span class="detail-label">ESTIMATED SHOW TIME</span><strong id="setlist-duration">約105分</strong><small id="setlist-duration-note">MC・転換時間を含む概算</small></div>
+              </div>
+              <div class="setlist-group">
+                <div class="setlist-group-heading"><div><span class="setlist-group-number">01</span><h4>MAIN SET</h4></div><span id="main-set-count">15 TRACKS</span></div>
+                <div class="setlist-track-list" id="setlist-main-list"></div>
+              </div>
+              <div class="setlist-group encore-group">
+                <div class="setlist-group-heading"><div><span class="setlist-group-number">EN</span><h4>ENCORE</h4></div><span id="encore-set-count">03 TRACKS</span></div>
+                <div class="setlist-track-list" id="setlist-encore-list"></div>
+              </div>
+              <p class="setlist-disclaimer" id="setlist-disclaimer"></p>
+              <div class="setlist-actions">
+                <button class="secondary-button" id="copy-setlist-button" type="button">COPY SETLIST <span>▣</span></button>
+              </div>
+            </section>
+
             <div class="result-actions">
               <button class="secondary-button" id="copy-button" type="button">COPY TITLE <span>▣</span></button>
               <button class="secondary-button" id="favorite-button" type="button">SAVE TO FAVORITES <span>♡</span></button>
@@ -245,7 +303,7 @@
             </div>
             <p class="saved-feedback" id="saved-feedback" role="status"></p>
           </div>
-          <div class="result-footer"><span>MAXIMUM LAB / C&amp;A EVENT GENERATOR</span><span>02 — EVENT PROFILE</span></div>
+          <div class="result-footer"><span>MAXIMUM LAB / C&amp;A EVENT GENERATOR</span><span>03 — SETLIST GENERATOR</span></div>
         </section>
       </div>
     </section>
@@ -257,7 +315,7 @@
       <div class="steps-grid">
         <article class="step-card"><span>01</span><div class="step-icon">☷</div><h3>SELECT</h3><p>アーティストやイベントの条件を選択。</p></article>
         <article class="step-card"><span>02</span><div class="step-icon">✳</div><h3>GENERATE</h3><p>ボタンひとつで架空イベント名を生成。</p></article>
-        <article class="step-card"><span>03</span><div class="step-icon">▤</div><h3>PRODUCE</h3><p>開催概要・出演者・チケット・進行を自動生成。</p></article>
+        <article class="step-card"><span>03</span><div class="step-icon">▤</div><h3>PRODUCE</h3><p>開催概要・出演者・チケット・セットリストまで自動生成。</p></article>
       </div>
     </section>
 
@@ -265,8 +323,8 @@
       <div class="section-heading compact-heading"><div><p class="eyebrow">04 / DEVELOPMENT ROADMAP</p><h2>これから広がる機能。</h2></div></div>
       <div class="roadmap-list">
         <div class="roadmap-item complete"><span class="roadmap-version">v0.1.0</span><div><strong>イベント名ジェネレーター</strong><p>アーティスト・ジャンル・作品モチーフからイベント名を生成。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item current"><span class="roadmap-version">v0.2.0</span><div><strong>イベントプロフィール</strong><p>開催日・会場・出演者・コンセプト・チケット・進行を自動設定。</p></div><span class="roadmap-state">CURRENT</span></div>
-        <div class="roadmap-item"><span class="roadmap-version">v0.3.0</span><div><strong>セットリストメーカー</strong><p>アーティスト別の楽曲データから架空のセットリストを作成。</p></div><span class="roadmap-state">PLANNED</span></div>
+        <div class="roadmap-item complete"><span class="roadmap-version">v0.2.0</span><div><strong>イベントプロフィール</strong><p>開催日・会場・出演者・コンセプト・チケット・進行を自動設定。</p></div><span class="roadmap-state">COMPLETE</span></div>
+        <div class="roadmap-item current"><span class="roadmap-version">v0.3.0</span><div><strong>セットリストメーカー</strong><p>アーティスト別の楽曲データから架空のセットリストを作成。</p></div><span class="roadmap-state">CURRENT</span></div>
         <div class="roadmap-item"><span class="roadmap-version">v0.4.0</span><div><strong>POSTER STUDIO</strong><p>イベントロゴ・ポスターのデザインと画像書き出し。</p></div><span class="roadmap-state">PLANNED</span></div>
         <div class="roadmap-item"><span class="roadmap-version">v0.5.0</span><div><strong>MY COLLECTION</strong><p>イベントの編集・お気に入り・データのバックアップ。</p></div><span class="roadmap-state">PLANNED</span></div>
       </div>
@@ -275,10 +333,10 @@
     <section class="about-section" id="about">
       <p class="eyebrow">ABOUT THIS PROJECT</p>
       <h2>これは、ファンの想像力を<br>楽しむための実験です。</h2>
-      <p>本アプリが生成するイベント名・公演内容・開催情報は、すべて架空のものです。CHAGE and ASKA、CHAGE、ASKA、MULTI MAXおよび各作品名等は、アーティスト・作品を識別するために使用しています。本アプリは公式企画・公認サービスではありません。</p>
+      <p>本アプリが生成するイベント名・公演内容・開催情報・セットリストは、すべて架空のものです。楽曲タイトルの初期収録データは公式ディスコグラフィー等を参考にした抜粋であり、全曲網羅ではありません。CHAGE and ASKA、CHAGE、ASKA、MULTI MAXおよび各作品名等は、アーティスト・作品を識別するために使用しています。本アプリは公式企画・公認サービスではありません。</p>
     </section>
   </main>
 
-  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v0.2.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v0.3.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>
