@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "catalogue": "clean-cd-album-single",
   "selection_items": 784,
   "recording_references": 1914,
@@ -40,10 +40,10 @@
     "Expanded, collapsible release history covering all versions",
     "Generated-event left dashboard: event identity, date/venue, setlist count, estimated show time, six-song preview, section quick links, save and regenerate actions; sticky on desktop and responsive on smaller screens."
   ],
-  "release_name": "GENERATED WORKSPACE WIDTH FIX",
+  "release_name": "CUE PREVIEW FEEDBACK",
   "changes": [
-    "After generation, the workspace switches to a single full-width column so the result panel is no longer constrained by the generator form's two-column layout.",
-    "The generated event dashboard and event editor use a wider two-column layout.",
-    "On narrower screens, the dashboard stacks above the event editor."
+    "PREVIEW THIS CUE now gives visible confirmation even when every production cue field is blank.",
+    "When cue fields are blank, the preview uses the current base stage positions, lighting color, and screen text without overwriting them.",
+    "When cue fields are populated, lighting and video are applied and the preview reports which cue categories were specified; unspecified settings remain unchanged."
   ]
 }

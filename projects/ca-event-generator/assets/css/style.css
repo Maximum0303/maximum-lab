@@ -830,3 +830,18 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
     top: auto;
   }
 }
+
+
+/* v2.1.0 — explicit cue preview feedback */
+.visualizer-preview-status {
+  display:block;
+  min-height:1.3em;
+  margin:3px 0 0;
+  color:var(--muted);
+  font-size:9px;
+  line-height:1.45;
+}
+.visualizer-preview-button:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+}

@@ -447,17 +447,42 @@
       body.append(heading, detail);
       const previewButton = document.createElement("button");
       previewButton.type = "button"; previewButton.className = "visualizer-preview-button"; previewButton.textContent = "PREVIEW THIS CUE";
+      const previewStatus = document.createElement("span");
+      previewStatus.className = "visualizer-preview-status";
+      previewStatus.setAttribute("aria-live", "polite");
       previewButton.addEventListener("click", () => {
         const currentCue = script.productionCues[entry.cueKey] || {};
-        const lighting = String(currentCue.lighting || "").toLowerCase();
+        const lightingText = String(currentCue.lighting || "").trim();
+        const lighting = lightingText.toLowerCase();
         const colorMap = [["blue", "#4b8fe8"], ["青", "#4b8fe8"], ["purple", "#b34bdb"], ["紫", "#b34bdb"], ["red", "#e34e54"], ["赤", "#e34e54"], ["gold", "#e5b84b"], ["金", "#e5b84b"], ["green", "#4ac7a1"], ["緑", "#4ac7a1"], ["white", "#e8edf5"], ["白", "#e8edf5"]];
         const match = colorMap.find(([word]) => lighting.includes(word));
-        if (match) script.visualizer.lightColor = match[1];
         const videoText = String(currentCue.video || "").trim();
+        const stageText = String(currentCue.stage || "").trim();
+        const cueText = String(currentCue.cue || "").trim();
+
+        // Empty cue fields still preview the current base visualizer and stage-manager setup.
+        if (match) script.visualizer.lightColor = match[1];
         if (videoText) script.visualizer.screenText = videoText.slice(0, 100);
         updateLiveVisualizer(entry.title);
+
+        const applied = [];
+        if (match) applied.push("照明");
+        if (videoText) applied.push("映像");
+        if (stageText) applied.push("ステージ指示");
+        if (cueText) applied.push("合図・備考");
+        const caption = $("visualizer-caption");
+        if (caption) {
+          caption.textContent = applied.length
+            ? `PREVIEW：${entry.title} ／ 反映：${applied.join("・")}。未指定項目は現在の基本設定を維持しています。`
+            : `PREVIEW：${entry.title} ／ 演出指示なし。現在の基本ステージ配置・照明・スクリーン設定でプレビュー中です。`;
+        }
+        previewStatus.textContent = applied.length
+          ? `✓ プレビューに反映しました（${applied.join("・")}）`
+          : "✓ 基本設定でプレビューしました（演出指示は未設定）";
+        previewButton.textContent = "PREVIEWED";
+        previewButton.setAttribute("aria-label", `${entry.title} のプレビューを表示しました`);
       });
-      body.appendChild(previewButton);
+      body.append(previewButton, previewStatus);
       const cue = script.productionCues[entry.cueKey] || {};
       const panel = document.createElement("details"); panel.className = "production-cue-panel";
       const panelTitle = document.createElement("summary"); panelTitle.textContent = "PRODUCTION CUES / 演出指示を編集";
