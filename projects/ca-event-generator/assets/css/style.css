@@ -315,3 +315,50 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
   .setlist-track { grid-template-columns: 24px minmax(0, 1fr); gap: 8px; }
   .energy-pill { grid-column: 2; justify-self: start; }
 }
+
+/* v0.4.0 — Poster Studio */
+.poster-section { margin-top: 30px; padding-top: 27px; border-top: 1px solid var(--line); }
+.poster-heading-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 17px; }
+.poster-heading-row .eyebrow { margin-bottom: 6px; }
+.poster-heading-row h3 { margin: 0; font-size: 19px; letter-spacing: .02em; }
+.poster-intro { margin: 6px 0 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.poster-engine-pill { flex: 0 0 auto; padding: 6px 9px; border: 1px solid rgba(214, 183, 123, .28); color: var(--gold); font: 8px var(--mono); letter-spacing: .08em; }
+.poster-workspace { display: grid; grid-template-columns: minmax(220px, .78fr) minmax(0, 1.22fr); gap: 16px; align-items: start; }
+.poster-controls { padding: 15px; border: 1px solid var(--line); background: rgba(6, 16, 28, .38); }
+.poster-control-grid { display: grid; gap: 13px; }
+.poster-control label { display: flex; flex-direction: column; gap: 3px; margin-bottom: 6px; color: var(--gold); font: 8px var(--mono); letter-spacing: .1em; }
+.poster-control label span { color: var(--muted-2); font: 9px var(--sans); letter-spacing: 0; }
+.poster-control select { width: 100%; min-height: 38px; padding: 8px 10px; font-size: 10px; }
+.poster-checks { display: grid; gap: 10px; margin: 17px 0; padding: 13px 0; border-top: 1px solid rgba(179, 198, 222, .1); border-bottom: 1px solid rgba(179, 198, 222, .1); }
+.poster-checks label { display: flex; align-items: center; gap: 8px; color: #c5d2e1; font-size: 10px; cursor: pointer; }
+.poster-checks input { width: 14px; height: 14px; accent-color: var(--blue); }
+.poster-random-button { width: 100%; min-height: 40px; border: 1px solid rgba(107, 180, 232, .42); background: rgba(107, 180, 232, .08); color: var(--blue-bright); font: 9px var(--mono); letter-spacing: .09em; cursor: pointer; transition: .2s; }
+.poster-random-button:hover { background: rgba(107, 180, 232, .16); border-color: var(--blue-bright); }
+.poster-control-note { margin: 10px 0 0; color: var(--muted-2); font-size: 8px; line-height: 1.7; }
+.poster-preview-column { min-width: 0; padding: 12px; border: 1px solid var(--line); background: rgba(6, 16, 28, .3); }
+.poster-preview-topline { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: var(--muted-2); font: 8px var(--mono); letter-spacing: .1em; }
+.poster-preview-topline span:last-child { color: var(--gold); }
+.poster-preview-frame { width: 100%; max-width: 480px; margin: 0 auto; padding: 10px; background: linear-gradient(145deg, rgba(35, 54, 76, .72), rgba(10, 17, 28, .92)); border: 1px solid rgba(179, 198, 222, .12); }
+.poster-preview-frame[data-ratio="portrait"] { aspect-ratio: 3 / 4; }
+.poster-preview-frame[data-ratio="square"] { aspect-ratio: 1 / 1; }
+.poster-preview-frame[data-ratio="landscape"] { aspect-ratio: 16 / 9; max-width: 100%; }
+#poster-preview { width: 100%; height: 100%; overflow: hidden; background: #0b111c; }
+#poster-preview svg { display: block; width: 100%; height: 100%; }
+.poster-preview-caption { margin-top: 9px; color: var(--muted-2); text-align: center; font: 8px var(--mono); letter-spacing: .1em; }
+.poster-export-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.poster-export-actions .secondary-button { width: 100%; min-width: 0; min-height: 39px; padding: 8px 9px; font-size: 8px; }
+.poster-export-actions .secondary-button span { margin-left: 4px; }
+.poster-disclaimer { margin: 11px 0 0; color: var(--muted-2); font-size: 8px; line-height: 1.8; }
+
+@media (max-width: 900px) {
+  .poster-workspace { grid-template-columns: 1fr; }
+  .poster-control-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+  .poster-preview-frame { max-width: 440px; }
+}
+@media (max-width: 620px) {
+  .poster-heading-row { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .poster-control-grid { grid-template-columns: 1fr; }
+  .poster-export-actions { grid-template-columns: 1fr 1fr; }
+  .poster-preview-column { padding: 8px; }
+  .poster-preview-frame { padding: 6px; }
+}

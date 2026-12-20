@@ -58,6 +58,7 @@
 
     renderProfile(event);
     renderSetlist(event);
+    renderPoster(event);
     const favoriteButton = $("favorite-button");
     favoriteButton.classList.remove("is-saved");
     favoriteButton.innerHTML = 'SAVE TO FAVORITES <span>♡</span>';
@@ -179,6 +180,7 @@
     try {
       currentEvent.setlist = window.CASetlistGenerator.create(currentEvent, getSetlistOptions());
       renderSetlist(currentEvent);
+      renderPoster(currentEvent);
       $("favorite-button").classList.remove("is-saved");
       $("favorite-button").innerHTML = 'SAVE TO FAVORITES <span>♡</span>';
       showFeedback("セットリストを再生成しました。イベント名と開催概要はそのままです。");
@@ -186,6 +188,102 @@
     } catch (error) {
       showFeedback(error.message || "セットリストを生成できませんでした。");
     }
+  }
+
+  function getPosterOptions() {
+    return {
+      style: $("poster-style").value,
+      palette: $("poster-palette").value,
+      ratio: $("poster-ratio").value,
+      includeTagline: $("poster-include-tagline").checked,
+      includeSetlist: $("poster-include-setlist").checked
+    };
+  }
+
+  function renderPoster(event) {
+    if (!event || !window.CAPosterStudio) return;
+    const options = getPosterOptions();
+    event.posterOptions = options;
+    const svg = window.CAPosterStudio.render(event, options);
+    $("poster-preview").innerHTML = svg;
+    const dimensions = window.CAPosterStudio.getDimensions(options.ratio);
+    $("poster-dimensions").textContent = dimensions.label;
+    $("poster-preview-frame").dataset.ratio = options.ratio;
+    const resolvedStyle = window.CAPosterStudio.getResolvedStyle(event, options.style);
+    const actualStyle = options.style === "auto" ? `AUTO → ${resolvedStyle.toUpperCase()}` : window.CAPosterStudio.styleLabels[options.style];
+    $("poster-style-caption").textContent = `${actualStyle} / FICTIONAL EVENT`;
+  }
+
+  function updatePosterPreview() {
+    if (!currentEvent) return;
+    try {
+      renderPoster(currentEvent);
+      $("favorite-button").classList.remove("is-saved");
+      $("favorite-button").innerHTML = 'SAVE TO FAVORITES <span>♡</span>';
+      showFeedback("ポスターデザインを更新しました。");
+    } catch (error) {
+      showFeedback(error.message || "ポスターを更新できませんでした。");
+    }
+  }
+
+  function randomizePoster() {
+    if (!currentEvent) return;
+    const styles = ["premium", "rock", "symphonic", "retro", "minimal"];
+    const palettes = ["auto", "blue", "gold", "red", "violet", "teal"];
+    $("poster-style").value = styles[Math.floor(Math.random() * styles.length)];
+    $("poster-palette").value = palettes[Math.floor(Math.random() * palettes.length)];
+    updatePosterPreview();
+  }
+
+  function getPosterSvg() {
+    if (!currentEvent) throw new Error("先にイベントを生成してください。");
+    const options = getPosterOptions();
+    currentEvent.posterOptions = options;
+    return window.CAPosterStudio.render(currentEvent, options);
+  }
+
+  function downloadPosterSvg() {
+    try {
+      const svg = getPosterSvg();
+      window.CAPosterStudio.downloadSvg(svg, `CA-Poster-${safeFilename(currentEvent.title)}.svg`);
+      showFeedback("ポスターをSVG形式で保存しました。");
+    } catch (error) {
+      showFeedback(error.message || "SVGを保存できませんでした。");
+    }
+  }
+
+  async function downloadPosterPng() {
+    try {
+      const svg = getPosterSvg();
+      const dimensions = window.CAPosterStudio.getDimensions(getPosterOptions().ratio);
+      await window.CAPosterStudio.downloadPng(svg, `CA-Poster-${safeFilename(currentEvent.title)}.png`, dimensions.width, dimensions.height);
+      showFeedback("ポスターをPNG形式で保存しました。");
+    } catch (error) {
+      showFeedback(error.message || "PNGを書き出せませんでした。SVG形式もお試しください。");
+    }
+  }
+
+  function downloadEventLogo() {
+    try {
+      if (!currentEvent) throw new Error("先にイベントを生成してください。");
+      const svg = window.CAPosterStudio.renderLogo(currentEvent, getPosterOptions());
+      window.CAPosterStudio.downloadSvg(svg, `CA-Event-Logo-${safeFilename(currentEvent.title)}.svg`);
+      showFeedback("イベントロゴをSVG形式で保存しました。");
+    } catch (error) {
+      showFeedback(error.message || "ロゴを保存できませんでした。");
+    }
+  }
+
+  function copyPosterPrompt() {
+    if (!currentEvent) {
+      showFeedback("先にイベントを生成してください。");
+      return;
+    }
+    copyText(window.CAPosterStudio.buildPrompt(currentEvent, getPosterOptions()), "画像生成AI向けのポスタープロンプトをコピーしました。");
+  }
+
+  function safeFilename(value) {
+    return String(value || "event").normalize("NFKC").replace(/[^\p{L}\p{N}-]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "event";
   }
 
   function buildSetlistText(event) {
@@ -317,6 +415,7 @@
     if (!currentEvent) return;
     currentEvent.profile = window.CAEventProfile.create(currentEvent);
     renderProfile(currentEvent);
+    renderPoster(currentEvent);
     $("favorite-button").classList.remove("is-saved");
     $("favorite-button").innerHTML = 'SAVE TO FAVORITES <span>♡</span>';
     showFeedback("イベント名はそのままに、開催プロフィールを再生成しました。");
@@ -359,5 +458,13 @@
   $("favorite-button").addEventListener("click", saveFavorite);
   $("reroll-setlist-button").addEventListener("click", regenerateSetlist);
   $("copy-setlist-button").addEventListener("click", copySetlist);
+  ["poster-style", "poster-palette", "poster-ratio", "poster-include-tagline", "poster-include-setlist"].forEach((id) => {
+    $(id).addEventListener("change", updatePosterPreview);
+  });
+  $("poster-randomize-button").addEventListener("click", randomizePoster);
+  $("download-poster-svg").addEventListener("click", downloadPosterSvg);
+  $("download-poster-png").addEventListener("click", downloadPosterPng);
+  $("download-event-logo").addEventListener("click", downloadEventLogo);
+  $("copy-poster-prompt").addEventListener("click", copyPosterPrompt);
   updateLevel();
 })();

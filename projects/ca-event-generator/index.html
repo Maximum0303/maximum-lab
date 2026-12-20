@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="CHAGE and ASKA、CHAGE、ASKA、MULTI MAXの架空イベント名と開催プロフィールを生成するMaximum Labの実験ツール。">
+  <meta name="description" content="CHAGE and ASKA、CHAGE、ASKA、MULTI MAXの架空イベントを企画し、セットリストとオリジナルポスターを作成できるMaximum Labの実験ツール。">
   <title>C&A EVENT GENERATOR | Maximum Lab</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="data/catalog.js" defer></script>
@@ -12,6 +12,7 @@
   <script src="assets/js/setlist.js" defer></script>
   <script src="assets/js/generator.js" defer></script>
   <script src="assets/js/profile.js" defer></script>
+  <script src="assets/js/poster.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </head>
 <body>
@@ -24,7 +25,7 @@
       <span><strong>MAXIMUM LAB</strong><small>IDEAS, EXPERIMENTS & LITTLE CREATIONS</small></span>
     </a>
     <div class="header-right">
-      <span class="version-pill">EXPERIMENT 001 <b>v0.3.0</b></span>
+      <span class="version-pill">EXPERIMENT 001 <b>v0.4.0</b></span>
       <a class="back-link" href="#about">ABOUT <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -296,6 +297,69 @@
               </div>
             </section>
 
+            <section class="poster-section" id="poster-studio" aria-labelledby="poster-heading">
+              <div class="poster-heading-row">
+                <div><p class="eyebrow">04 / POSTER STUDIO</p><h3 id="poster-heading">イベントポスターをデザインする</h3><p class="poster-intro">イベント情報からオリジナルのベクターポスターを自動作成。SVG・PNGで保存できます。</p></div>
+                <span class="poster-engine-pill">VECTOR DESIGN ENGINE</span>
+              </div>
+              <div class="poster-workspace">
+                <div class="poster-controls">
+                  <div class="poster-control-grid">
+                    <div class="poster-control">
+                      <label for="poster-style">DESIGN STYLE <span>デザイン</span></label>
+                      <select id="poster-style">
+                        <option value="auto">AUTO — おまかせ</option>
+                        <option value="premium">PREMIUM — 上質・高級感</option>
+                        <option value="rock">ROCK — 力強さ・躍動感</option>
+                        <option value="symphonic">SYMPHONIC — 壮大・幻想的</option>
+                        <option value="retro">RETRO — 80〜90年代風</option>
+                        <option value="minimal">MINIMAL — 静謐・シンプル</option>
+                      </select>
+                    </div>
+                    <div class="poster-control">
+                      <label for="poster-palette">COLOR PALETTE <span>配色</span></label>
+                      <select id="poster-palette">
+                        <option value="auto">AUTO — デザインに合わせる</option>
+                        <option value="blue">MIDNIGHT BLUE</option>
+                        <option value="gold">ANTIQUE GOLD</option>
+                        <option value="red">CRIMSON RED</option>
+                        <option value="violet">COSMIC VIOLET</option>
+                        <option value="teal">RETRO TEAL</option>
+                      </select>
+                    </div>
+                    <div class="poster-control">
+                      <label for="poster-ratio">CANVAS SIZE <span>画像比率</span></label>
+                      <select id="poster-ratio">
+                        <option value="portrait">3:4 — 縦長ポスター</option>
+                        <option value="square">1:1 — 正方形・SNS</option>
+                        <option value="landscape">16:9 — 横長・X投稿</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="poster-checks">
+                    <label><input type="checkbox" id="poster-include-tagline" checked> キャッチコピーを掲載</label>
+                    <label><input type="checkbox" id="poster-include-setlist" checked> セットリスト抜粋を掲載</label>
+                  </div>
+                  <button class="poster-random-button" id="poster-randomize-button" type="button">✳ RANDOMIZE DESIGN</button>
+                  <p class="poster-control-note">表示内容は生成済みのイベント情報に連動します。デザイン変更はプレビューに即時反映されます。</p>
+                </div>
+                <div class="poster-preview-column">
+                  <div class="poster-preview-topline"><span>LIVE PREVIEW</span><span id="poster-dimensions">1200 × 1600</span></div>
+                  <div class="poster-preview-frame" id="poster-preview-frame">
+                    <div id="poster-preview" role="img" aria-label="生成された架空イベントポスターのプレビュー"></div>
+                  </div>
+                  <div class="poster-preview-caption" id="poster-style-caption">AUTO DESIGN / FICTIONAL EVENT</div>
+                </div>
+              </div>
+              <div class="poster-export-actions">
+                <button class="secondary-button" id="download-poster-png" type="button">DOWNLOAD PNG <span>↓</span></button>
+                <button class="secondary-button" id="download-poster-svg" type="button">DOWNLOAD SVG <span>↓</span></button>
+                <button class="secondary-button" id="download-event-logo" type="button">LOGO SVG <span>↗</span></button>
+                <button class="secondary-button" id="copy-poster-prompt" type="button">COPY AI PROMPT <span>▣</span></button>
+              </div>
+              <p class="poster-disclaimer">ポスターはSVGによるオリジナルの抽象デザインです。公式ロゴ・アーティスト写真・公式ビジュアルは使用しません。イベント情報とポスターに表示される公演内容はすべて架空です。PNGはブラウザ内で生成されます。</p>
+            </section>
+
             <div class="result-actions">
               <button class="secondary-button" id="copy-button" type="button">COPY TITLE <span>▣</span></button>
               <button class="secondary-button" id="favorite-button" type="button">SAVE TO FAVORITES <span>♡</span></button>
@@ -303,14 +367,14 @@
             </div>
             <p class="saved-feedback" id="saved-feedback" role="status"></p>
           </div>
-          <div class="result-footer"><span>MAXIMUM LAB / C&amp;A EVENT GENERATOR</span><span>03 — SETLIST GENERATOR</span></div>
+          <div class="result-footer"><span>MAXIMUM LAB / C&amp;A EVENT GENERATOR</span><span>04 — POSTER STUDIO</span></div>
         </section>
       </div>
     </section>
 
     <section class="how-section">
       <div class="section-heading compact-heading">
-        <div><p class="eyebrow">03 / HOW TO PLAY</p><h2>遊び方は、シンプル。</h2></div>
+        <div><p class="eyebrow">05 / HOW TO PLAY</p><h2>遊び方は、シンプル。</h2></div>
       </div>
       <div class="steps-grid">
         <article class="step-card"><span>01</span><div class="step-icon">☷</div><h3>SELECT</h3><p>アーティストやイベントの条件を選択。</p></article>
@@ -320,23 +384,23 @@
     </section>
 
     <section class="roadmap-section">
-      <div class="section-heading compact-heading"><div><p class="eyebrow">04 / DEVELOPMENT ROADMAP</p><h2>これから広がる機能。</h2></div></div>
+      <div class="section-heading compact-heading"><div><p class="eyebrow">06 / DEVELOPMENT ROADMAP</p><h2>これから広がる機能。</h2></div></div>
       <div class="roadmap-list">
         <div class="roadmap-item complete"><span class="roadmap-version">v0.1.0</span><div><strong>イベント名ジェネレーター</strong><p>アーティスト・ジャンル・作品モチーフからイベント名を生成。</p></div><span class="roadmap-state">COMPLETE</span></div>
         <div class="roadmap-item complete"><span class="roadmap-version">v0.2.0</span><div><strong>イベントプロフィール</strong><p>開催日・会場・出演者・コンセプト・チケット・進行を自動設定。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item current"><span class="roadmap-version">v0.3.0</span><div><strong>セットリストメーカー</strong><p>アーティスト別の楽曲データから架空のセットリストを作成。</p></div><span class="roadmap-state">CURRENT</span></div>
-        <div class="roadmap-item"><span class="roadmap-version">v0.4.0</span><div><strong>POSTER STUDIO</strong><p>イベントロゴ・ポスターのデザインと画像書き出し。</p></div><span class="roadmap-state">PLANNED</span></div>
-        <div class="roadmap-item"><span class="roadmap-version">v0.5.0</span><div><strong>MY COLLECTION</strong><p>イベントの編集・お気に入り・データのバックアップ。</p></div><span class="roadmap-state">PLANNED</span></div>
+        <div class="roadmap-item complete"><span class="roadmap-version">v0.3.0</span><div><strong>セットリストメーカー</strong><p>アーティスト別の楽曲データから架空のセットリストを作成。</p></div><span class="roadmap-state">COMPLETE</span></div>
+        <div class="roadmap-item current"><span class="roadmap-version">v0.4.0</span><div><strong>POSTER STUDIO</strong><p>イベントロゴ・ポスターのデザインとSVG・PNG画像書き出し。</p></div><span class="roadmap-state">CURRENT</span></div>
+        <div class="roadmap-item"><span class="roadmap-version">v0.5.0</span><div><strong>MY COLLECTION</strong><p>お気に入り一覧・イベント編集・JSONバックアップ／復元。</p></div><span class="roadmap-state">PLANNED</span></div>
       </div>
     </section>
 
     <section class="about-section" id="about">
       <p class="eyebrow">ABOUT THIS PROJECT</p>
       <h2>これは、ファンの想像力を<br>楽しむための実験です。</h2>
-      <p>本アプリが生成するイベント名・公演内容・開催情報・セットリストは、すべて架空のものです。楽曲タイトルの初期収録データは公式ディスコグラフィー等を参考にした抜粋であり、全曲網羅ではありません。CHAGE and ASKA、CHAGE、ASKA、MULTI MAXおよび各作品名等は、アーティスト・作品を識別するために使用しています。本アプリは公式企画・公認サービスではありません。</p>
+      <p>本アプリが生成するイベント名・公演内容・開催情報・セットリストは、すべて架空のものです。楽曲タイトルの初期収録データは公式ディスコグラフィー等を参考にした抜粋であり、全曲網羅ではありません。ポスターはブラウザ内のSVG描画で作成するオリジナルデザインです。CHAGE and ASKA、CHAGE、ASKA、MULTI MAXおよび各作品名等は、アーティスト・作品を識別するために使用しています。本アプリは公式企画・公認サービスではありません。</p>
     </section>
   </main>
 
-  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v0.3.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v0.4.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>
