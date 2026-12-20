@@ -1,32 +1,92 @@
 # Maximum Lab
 
-**Maximum Lab** は、Webの試作、実験的なツール、制作途中のアイデアを形にして公開するための個人ラボです。ここにあるものは、動作検証や試験公開を目的としています。
+**Web Experiments & Prototypes**
+
+Maximum Lab は、Webの試作、実験的なツール、制作途中のアイデアを形にして公開するための個人ラボです。
+音楽・データ・Web技術など、思いついたものを小さく作り、動作を試しながら育てていきます。
+
+🌐 **Website:** https://maximum0303.github.io/maximum-lab/
+
+---
 
 ## Projects
 
-### CHAGE AND ASKA — 3D Logo Viewer
+### 01. CHAGE AND ASKA — 3D Logo Viewer
 
-立体化したロゴをブラウザ上で回転・拡大縮小できる実験プロジェクトです。
+立体化したロゴをブラウザ上で操作できる3D / WebGL実験です。
 
 - [3D Logo Viewer を開く](./projects/chage-aska-3d-logo/)
-- マウスドラッグ：回転
-- マウスホイール：拡大・縮小
-- 表面仕上げ：クローム／ゴールド／ブラック
-- 光の演出：ON／OFF
+- ドラッグで回転、マウスホイールで拡大・縮小
+- クローム／ゴールド／ブラックの表面仕上げを切り替え
+- 光の演出のON／OFF
 - 正面・斜め・側面・上面の視点切り替え
 
-ビューアは `index.html` 内に3D表示用データを含む自己完結型です。`projects/chage-aska-3d-logo/models/` のGLB・OBJはBlenderなどで利用するためのモデルデータで、ブラウザ表示には必須ではありません。
+### 02. C&A EVENT GENERATOR
 
-## GitHub Pages で試験公開する方法
+CHAGE and ASKA、Chage、ASKA、MULTI MAXをテーマにした、架空のライブ・イベントを企画して楽しむジェネレーターです。
 
-1. リポジトリの **Settings** を開きます。
-2. 左側の **Pages** を開きます。
-3. **Build and deployment** の **Source** で `Deploy from a branch` を選びます。
-4. Branch を `main`、Folder を `/(root)` にして **Save** を押します。
-5. 数分後、Pages の画面に表示されるURLから公開ページを確認できます。
+- [C&A EVENT GENERATOR を開く](./projects/ca-event-generator/)
+- イベント名・副題・キャッチコピーの生成
+- イベントの開催概要・プロフィールの作成
+- アーティスト別セットリストの生成
+- SVG／PNG形式のポスター制作
+- イベントコレクション、お気に入り、JSONバックアップ
+- 楽曲タグ（ジャンル・曲調・編成）の確認・編集
 
-## 注意事項
+**Current version:** v0.6.2 — CLEAN SONG CATALOGUE
 
-このリポジトリは試作・技術検証を目的とした非公式のファン制作物を含みます。CHAGE and ASKAおよび関連する名称・ロゴ等の権利は、それぞれの権利者に帰属します。本プロジェクトは公式団体・権利者によるものではなく、公式な承認や提携を示すものでもありません。権利者の許諾を得たことを意味せず、再配布・商用利用等を許可するものではありません。
+楽曲カタログは784曲の選曲項目と1,914件の収録履歴で構成されています。これは提供された個人カタログを整理したもので、公式ディスコグラフィーの完全収録を保証するものではありません。分類には選曲補助用の仮分類が含まれます。詳細は [C&A EVENT GENERATOR の README](./projects/ca-event-generator/README.md) と [参照元・収録方針](./projects/ca-event-generator/SOURCES.md) を確認してください。
 
-仕様・内容は予告なく変更または公開終了する場合があります。
+---
+
+## Repository structure
+
+新しいプロジェクトは、原則として `projects/プロジェクト名/` に配置します。
+
+```text
+maximum-lab/
+├── index.html
+├── README.md
+├── maximum-lab-ogp-simple.jpg
+└── projects/
+    ├── chage-aska-3d-logo/
+    │   ├── index.html
+    │   └── models/
+    └── ca-event-generator/
+        ├── index.html
+        ├── data/
+        ├── assets/
+        └── ...
+```
+
+各プロジェクトは、可能な限り独立したフォルダ内で管理します。プロジェクト固有の説明や更新履歴は、それぞれのフォルダ内のREADMEに記載します。
+
+---
+
+## GitHub Pages
+
+このリポジトリは GitHub Pages で公開しています。
+
+- **Repository:** https://github.com/maximum0303/maximum-lab
+- **Website:** https://maximum0303.github.io/maximum-lab/
+
+公開設定を確認・変更する場合：
+
+1. GitHubリポジトリの **Settings** を開く
+2. **Pages** を選択
+3. **Build and deployment** の **Source** を `Deploy from a branch` に設定
+4. Branch を `main`、Folder を `/(root)` にして保存
+
+変更を `main` ブランチへ反映すると、GitHub Pagesにも順次反映されます。
+
+---
+
+## Notes
+
+- Maximum Lab は個人による試作・実験・技術検証のためのプロジェクトです。
+- 掲載内容は開発途中のものを含み、予告なく変更・更新・公開終了する場合があります。
+- CHAGE and ASKA、Chage、ASKA、MULTI MAXに関する名称・ロゴ等の権利は、それぞれの権利者に帰属します。
+- 本リポジトリに含まれるファン制作物・非公式ツールは、公式団体・権利者によるものではなく、公式な承認・提携を示すものでもありません。
+- 本READMEや各プロジェクトの説明は、権利者による許諾、再配布や商用利用の許可を意味するものではありません。
+
+© Maximum Lab
