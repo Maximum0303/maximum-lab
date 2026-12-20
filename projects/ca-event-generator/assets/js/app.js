@@ -262,6 +262,7 @@
     $("encore-set-count").textContent = `${String(setlist.encoreCount).padStart(2, "0")} TRACKS`;
     renderTrackList("setlist-main-list", setlist.mainSet, 1, "main");
     renderTrackList("setlist-encore-list", setlist.encore, setlist.mainCount + 1, "encore");
+    renderSetlistVersions();
     const genreNote = setlist.genre && setlist.genre !== "all" ? `ジャンル：${setlist.genreLabel}。` : "ジャンル指定なし。";
     const arrangementNote = setlist.arrangement && setlist.arrangement !== "all" ? `編成：${setlist.arrangementLabel}。` : "";
     const instrumentalNote = setlist.includeInstrumentals ? "インスト曲を候補に含めています。" : "インスト曲は通常選曲から除外しています。";
@@ -368,6 +369,164 @@
       $("setlist-song-picker").hidden = true;
       setlistPickerTarget = null;
     }
+  }
+
+  function cloneSetlist(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  function getSetlistVersions() {
+    if (!currentEvent) return [];
+    if (!Array.isArray(currentEvent.setlistVersions)) currentEvent.setlistVersions = [];
+    return currentEvent.setlistVersions;
+  }
+
+  function renderSetlistVersions() {
+    const versions = getSetlistVersions();
+    const loadSelect = $("setlist-version-load");
+    const compareA = $("setlist-version-compare-a");
+    const compareB = $("setlist-version-compare-b");
+    if (!loadSelect || !compareA || !compareB) return;
+
+    [loadSelect, compareA, compareB].forEach((select) => {
+      const previous = select.value;
+      select.replaceChildren();
+      versions.forEach((version) => {
+        const option = document.createElement("option");
+        option.value = version.id;
+        const count = (version.setlist?.mainSet?.length || 0) + (version.setlist?.encore?.length || 0);
+        option.textContent = `${version.name}（${count}曲）`;
+        select.appendChild(option);
+      });
+      if (versions.some((version) => version.id === previous)) select.value = previous;
+    });
+
+    if (versions.length >= 2) {
+      if (!compareA.value) compareA.selectedIndex = 0;
+      if (!compareB.value || compareB.value === compareA.value) compareB.selectedIndex = 1;
+    }
+    $("setlist-version-count").textContent = `${versions.length} / 20 VERSIONS`;
+    $("setlist-version-load-button").disabled = versions.length === 0;
+    $("setlist-version-duplicate-button").disabled = versions.length === 0;
+    $("setlist-version-compare-button").disabled = versions.length < 2;
+    $("setlist-version-empty").hidden = versions.length > 0;
+  }
+
+  function saveSetlistVersion() {
+    if (!currentEvent?.setlist) {
+      showFeedback("先にセットリストを生成してください。");
+      return;
+    }
+    const versions = getSetlistVersions();
+    if (versions.length >= 20) {
+      showFeedback("保存できるセットリスト案は20件までです。不要な案を整理してください。");
+      return;
+    }
+    const suggested = `セットリスト案 ${versions.length + 1}`;
+    const name = window.prompt("保存するセットリスト案の名前を入力してください。", suggested);
+    if (name === null) return;
+    const cleanName = name.trim().slice(0, 60);
+    if (!cleanName) {
+      showFeedback("セットリスト案の名前を入力してください。");
+      return;
+    }
+    versions.push({
+      id: `setlist-${Date.now().toString(36)}-${versions.length}`,
+      name: cleanName,
+      savedAt: new Date().toISOString(),
+      setlist: cloneSetlist(currentEvent.setlist)
+    });
+    renderSetlistVersions();
+    updateFavoriteButton();
+    showFeedback(`「${cleanName}」を保存しました。イベントをMY COLLECTIONに保存すると、案も一緒に保存されます。`);
+  }
+
+  function loadSetlistVersion() {
+    const version = getSetlistVersions().find((item) => item.id === $("setlist-version-load").value);
+    if (!version?.setlist) return;
+    currentEvent.setlist = cloneSetlist(version.setlist);
+    refreshEditedSetlist(`「${version.name}」を現在のセットリストに読み込みました。イベントを保存すると反映されます。`);
+    renderSetlistVersions();
+  }
+
+  function duplicateSetlistVersion() {
+    const versions = getSetlistVersions();
+    const source = versions.find((item) => item.id === $("setlist-version-load").value);
+    if (!source?.setlist) return;
+    if (versions.length >= 20) {
+      showFeedback("保存できるセットリスト案は20件までです。");
+      return;
+    }
+    const name = window.prompt("複製するセットリスト案の名前を入力してください。", `${source.name} コピー`);
+    if (name === null) return;
+    const cleanName = name.trim().slice(0, 60);
+    if (!cleanName) {
+      showFeedback("セットリスト案の名前を入力してください。");
+      return;
+    }
+    versions.push({
+      id: `setlist-${Date.now().toString(36)}-${versions.length}`,
+      name: cleanName,
+      savedAt: new Date().toISOString(),
+      setlist: cloneSetlist(source.setlist)
+    });
+    renderSetlistVersions();
+    $("setlist-version-load").value = versions[versions.length - 1].id;
+    updateFavoriteButton();
+    showFeedback(`「${source.name}」を「${cleanName}」として複製しました。`);
+  }
+
+  function compareSetlistVersions() {
+    const versions = getSetlistVersions();
+    const a = versions.find((item) => item.id === $("setlist-version-compare-a").value);
+    const b = versions.find((item) => item.id === $("setlist-version-compare-b").value);
+    const output = $("setlist-version-comparison");
+    output.replaceChildren();
+    if (!a?.setlist || !b?.setlist || a.id === b.id) {
+      output.hidden = true;
+      showFeedback("比較する異なる2つのセットリスト案を選択してください。");
+      return;
+    }
+    const makeSummary = (version) => {
+      const main = version.setlist.mainSet || [];
+      const encore = version.setlist.encore || [];
+      const all = [...main, ...encore];
+      const minutes = version.setlist.estimatedShowMinutes || 0;
+      return { version, main, encore, all, minutes };
+    };
+    const left = makeSummary(a);
+    const right = makeSummary(b);
+    const table = document.createElement("div");
+    table.className = "setlist-compare-grid";
+    [left, right].forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "setlist-compare-card";
+      const heading = document.createElement("h4");
+      heading.textContent = item.version.name;
+      const stats = document.createElement("p");
+      stats.textContent = `全${item.all.length}曲 ／ 本編${item.main.length}曲 ／ アンコール${item.encore.length}曲 ／ 約${item.minutes}分`;
+      const mainHeading = document.createElement("strong");
+      mainHeading.textContent = "MAIN SET";
+      const mainList = document.createElement("ol");
+      item.main.forEach((song) => {
+        const li = document.createElement("li");
+        li.textContent = song.title;
+        mainList.appendChild(li);
+      });
+      const encoreHeading = document.createElement("strong");
+      encoreHeading.textContent = "ENCORE";
+      const encoreList = document.createElement("ol");
+      item.encore.forEach((song) => {
+        const li = document.createElement("li");
+        li.textContent = song.title;
+        encoreList.appendChild(li);
+      });
+      card.append(heading, stats, mainHeading, mainList, encoreHeading, encoreList);
+      table.appendChild(card);
+    });
+    output.appendChild(table);
+    output.hidden = false;
+    showFeedback(`「${a.name}」と「${b.name}」を比較しています。`);
   }
 
   function refreshEditedSetlist(message = "セットリストを編集しました。") {
@@ -1040,6 +1199,10 @@
   });
   $("setlist-song-search").addEventListener("input", renderSetlistSongPicker);
   $("setlist-song-apply-button").addEventListener("click", applySetlistSongPicker);
+  $("setlist-version-save-button").addEventListener("click", saveSetlistVersion);
+  $("setlist-version-load-button").addEventListener("click", loadSetlistVersion);
+  $("setlist-version-duplicate-button").addEventListener("click", duplicateSetlistVersion);
+  $("setlist-version-compare-button").addEventListener("click", compareSetlistVersions);
   $("copy-setlist-button").addEventListener("click", copySetlist);
   $("song-meta-search").addEventListener("input", renderSongMetadataEditor);
   $("song-meta-artist").addEventListener("change", renderSongMetadataEditor);

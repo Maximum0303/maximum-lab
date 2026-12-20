@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <meta name="application-version" content="0.9.0">
+  <meta name="application-version" content="1.0.0">
   <meta name="description" content="CHAGE and ASKA、CHAGE、ASKA、MULTI MAXの架空イベントを企画し、セットリスト・ポスターを作成してコレクションに保存できるMaximum Labの実験ツール。">
   <title>C&A EVENT GENERATOR | Maximum Lab</title>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -28,7 +28,7 @@
       <span><strong>MAXIMUM LAB</strong><small>IDEAS, EXPERIMENTS & LITTLE CREATIONS</small></span>
     </a>
     <div class="header-right">
-      <span class="version-pill">EXPERIMENT 001 <b>v0.9.0</b></span>
+      <span class="version-pill">EXPERIMENT 001 <b>v1.0.0</b></span>
       <a class="back-link" href="#collection">MY COLLECTION <span aria-hidden="true">♡</span></a>
       <a class="back-link" href="#about">ABOUT <span aria-hidden="true">↗</span></a>
     </div>
@@ -353,6 +353,26 @@
                   <button type="button" class="text-button" class="setlist-song-picker-close">キャンセル</button>
                 </div>
               </div>
+              <section class="setlist-archive" aria-labelledby="setlist-archive-title">
+                <div class="setlist-archive-heading"><div><strong id="setlist-archive-title">SETLIST ARCHIVE</strong><span id="setlist-version-count">0 / 20 VERSIONS</span></div><button type="button" class="secondary-button" id="setlist-version-save-button">SAVE CURRENT VERSION</button></div>
+                <p class="setlist-archive-description">現在の曲順を名前を付けて保存できます。別案の読み込み・複製・2案比較にも対応します。イベントをMY COLLECTIONに保存すると、保存した案も一緒に残ります。</p>
+                <p class="setlist-version-empty" id="setlist-version-empty">保存したセットリスト案はまだありません。</p>
+                <div class="setlist-version-tools">
+                  <label>保存済みの案
+                    <select id="setlist-version-load" aria-label="読み込むセットリスト案"></select>
+                  </label>
+                  <div class="setlist-version-buttons">
+                    <button type="button" class="secondary-button" id="setlist-version-load-button" disabled>LOAD</button>
+                    <button type="button" class="secondary-button" id="setlist-version-duplicate-button" disabled>DUPLICATE</button>
+                  </div>
+                </div>
+                <div class="setlist-version-compare-controls">
+                  <label>比較 A<select id="setlist-version-compare-a" aria-label="比較するセットリスト案A"></select></label>
+                  <label>比較 B<select id="setlist-version-compare-b" aria-label="比較するセットリスト案B"></select></label>
+                  <button type="button" class="secondary-button" id="setlist-version-compare-button" disabled>COMPARE 2 VERSIONS</button>
+                </div>
+                <div id="setlist-version-comparison" class="setlist-version-comparison" hidden aria-live="polite"></div>
+              </section>
               <div class="setlist-group">
                 <div class="setlist-group-heading"><div><span class="setlist-group-number">01</span><h4>MAIN SET</h4></div><span id="main-set-count">15 TRACKS</span></div>
                 <div class="setlist-track-list" id="setlist-main-list"></div>
@@ -536,7 +556,8 @@
         <div class="roadmap-item complete"><span class="roadmap-version">v0.6.2</span><div><strong>CLEAN SONG CATALOGUE</strong><p>通常CD Album／Singleを基準に再整理。SAMPLER・販促盤を除外し、同一曲の収録履歴を統合。</p></div><span class="roadmap-state">COMPLETE</span></div>
         <div class="roadmap-item complete"><span class="roadmap-version">v0.7.0</span><div><strong>LIVE FLOW SETLIST</strong><p>オープニングから本編ラストまでライブの展開を意識して曲順を構成。バラードコーナーを設け、アンコールは独立して構成。</p></div><span class="roadmap-state">COMPLETE</span></div>
         <div class="roadmap-item complete"><span class="roadmap-version">v0.8.0</span><div><strong>SETLIST EDITOR</strong><p>曲順変更・本編／アンコール間の移動・曲の削除に対応。</p></div><span class="roadmap-state">COMPLETE</span></div>
-        <div class="roadmap-item complete"><span class="roadmap-version">v0.9.0</span><div><strong>SETLIST EDITOR PLUS</strong><p>楽曲カタログ検索からの追加・既存曲の入れ替えに対応。</p></div><span class="roadmap-state">CURRENT</span></div>
+        <div class="roadmap-item complete"><span class="roadmap-version">v0.9.0</span><div><strong>SETLIST EDITOR PLUS</strong><p>楽曲カタログ検索からの追加・既存曲の入れ替えに対応。</p></div><span class="roadmap-state">COMPLETE</span></div>
+        <div class="roadmap-item complete"><span class="roadmap-version">v1.0.0</span><div><strong>SETLIST ARCHIVE</strong><p>複数のセットリスト案の保存・読み込み・複製・比較に対応。</p></div><span class="roadmap-state">CURRENT</span></div>
       </div>
     </section>
 
@@ -547,6 +568,6 @@
     </section>
   </main>
 
-  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v0.9.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v1.0.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>

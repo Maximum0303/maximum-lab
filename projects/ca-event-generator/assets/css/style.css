@@ -560,3 +560,34 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
   .setlist-add-actions button { width:100%; }
   .setlist-edit-controls { flex-wrap:wrap; }
 }
+
+
+/* v1.0.0 — Setlist Archive */
+.setlist-archive { margin:18px 0; padding:15px; border:1px solid rgba(214,183,123,.24); border-radius:5px; background:rgba(8,16,29,.56); }
+.setlist-archive-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+.setlist-archive-heading > div { display:flex; flex-direction:column; gap:4px; }
+.setlist-archive-heading strong { color:var(--gold); font:10px var(--mono); letter-spacing:.14em; }
+.setlist-archive-heading span,.setlist-archive-description,.setlist-version-empty { color:var(--muted); font-size:9px; line-height:1.7; }
+.setlist-archive-description { margin:9px 0; }
+.setlist-version-empty { padding:8px 0; }
+.setlist-version-tools,.setlist-version-compare-controls { display:flex; flex-wrap:wrap; align-items:end; gap:9px; margin-top:12px; }
+.setlist-version-tools label,.setlist-version-compare-controls label { display:flex; flex:1 1 180px; flex-direction:column; gap:5px; color:var(--muted); font-size:9px; }
+.setlist-version-tools select,.setlist-version-compare-controls select { width:100%; min-height:35px; padding:7px 9px; border:1px solid rgba(179,198,222,.2); border-radius:3px; background:#101b2c; color:var(--text); font:10px var(--sans); }
+.setlist-version-buttons { display:flex; flex-wrap:wrap; gap:7px; }
+.setlist-version-buttons button,.setlist-version-compare-controls > button,.setlist-archive-heading > button { min-height:35px; padding:7px 10px; font-size:9px; }
+.setlist-version-comparison { margin-top:15px; }
+.setlist-version-comparison[hidden] { display:none; }
+.setlist-compare-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.setlist-compare-card { min-width:0; padding:12px; border:1px solid rgba(179,198,222,.16); border-radius:4px; background:rgba(255,255,255,.025); }
+.setlist-compare-card h4 { margin:0 0 7px; color:var(--gold); font-size:11px; }
+.setlist-compare-card p { color:var(--muted); font-size:9px; line-height:1.6; }
+.setlist-compare-card strong { display:block; margin-top:10px; color:var(--text); font:9px var(--mono); letter-spacing:.08em; }
+.setlist-compare-card ol { padding-left:20px; color:var(--muted); font-size:9px; line-height:1.8; overflow-wrap:anywhere; }
+@media (max-width:620px) {
+  .setlist-archive-heading { align-items:stretch; }
+  .setlist-archive-heading > button { width:100%; }
+  .setlist-version-tools,.setlist-version-compare-controls { flex-direction:column; align-items:stretch; }
+  .setlist-version-buttons { width:100%; }
+  .setlist-version-buttons button { flex:1; }
+  .setlist-compare-grid { grid-template-columns:1fr; }
+}

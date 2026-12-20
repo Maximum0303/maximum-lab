@@ -1,4 +1,4 @@
-# C&A EVENT GENERATOR — v0.9.0
+# C&A EVENT GENERATOR — v1.0.0
 
 Maximum Lab向けの、CHAGE and ASKA / CHAGE / ASKA / MULTI MAXをテーマにした架空イベント・プロデュースジェネレーターです。GitHub Pagesで動作する静的Webアプリで、サーバーやAPIキーは不要です。
 
@@ -7,6 +7,14 @@ Maximum Lab向けの、CHAGE and ASKA / CHAGE / ASKA / MULTI MAXをテーマに�
 この配布ZIPには`projects/ca-event-generator/`のフォルダ階層を含めています。ZIPを`maximum-lab`リポジトリのルートで展開し、同じパスのファイルを更新してコミットしてください。新しいリポジトリを作る必要はありません。
 
 公開URL：`https://maximum0303.github.io/maximum-lab/projects/ca-event-generator/`
+
+## v1.0.0 — SETLIST ARCHIVE
+
+- 現在のセットリストを名前付きの案として最大20件保存。
+- 保存済みのセットリスト案を読み込み、現在の構成に反映。
+- 保存済み案の複製と名前の付け直し。
+- 2つの案を並べて曲数・本編／アンコール構成・演奏時間・曲順を比較。
+- セットリスト案はイベントデータに含め、MY COLLECTIONへの保存・JSONバックアップに対応。
 
 ## v0.9.0 — SETLIST EDITOR PLUS
 

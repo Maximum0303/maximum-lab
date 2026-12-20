@@ -31,9 +31,10 @@ CHAGE and ASKA、Chage、ASKA、MULTI MAXをテーマにした、架空のライ
 - ライブ展開を意識したセットリスト生成（オープニング → 前半の盛り上がり → バラード → 再加速 → クライマックス → 本編ラスト／アンコールは独立構成）
 - SVG／PNG形式のポスター制作
 - イベントコレクション、お気に入り、JSONバックアップ
+- セットリスト案の保存・複製・読み込み・2案比較
 - 楽曲タグ（ジャンル・曲調・編成）の確認・編集
 
-**Current version:** v0.9.0 — SETLIST EDITOR PLUS
+**Current version:** v1.0.0 — SETLIST ARCHIVE
 
 楽曲カタログは784曲の選曲項目と1,914件の収録履歴で構成されています。これは提供された個人カタログを整理したもので、公式ディスコグラフィーの完全収録を保証するものではありません。分類には選曲補助用の仮分類が含まれます。詳細は [C&A EVENT GENERATOR の README](./projects/ca-event-generator/README.md) と [参照元・収録方針](./projects/ca-event-generator/SOURCES.md) を確認してください。
 
