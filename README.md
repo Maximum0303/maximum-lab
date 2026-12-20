@@ -32,10 +32,10 @@ CHAGE and ASKA、Chage、ASKA、MULTI MAXをテーマにした、架空のライ
 - SVG／PNG形式のポスター制作
 - イベントコレクション、お気に入り、JSONバックアップ
 - セットリスト案の保存・複製・読み込み・2案比較
-- 開演から終演までの進行表・MC台本の作成／編集／コピー
+- 開演時刻から各曲の開始・終了、終演予定までの本格タイムテーブル作成／編集／コピー
 - 楽曲タグ（ジャンル・曲調・編成）の確認・編集
 
-**Current version:** v1.1.1 — LIVE TIMELINE DISPLAY FIX
+**Current version:** v1.2.0 — CONCERT SCHEDULE
 
 楽曲カタログは784曲の選曲項目と1,914件の収録履歴で構成されています。これは提供された個人カタログを整理したもので、公式ディスコグラフィーの完全収録を保証するものではありません。分類には選曲補助用の仮分類が含まれます。詳細は [C&A EVENT GENERATOR の README](./projects/ca-event-generator/README.md) と [参照元・収録方針](./projects/ca-event-generator/SOURCES.md) を確認してください。
 

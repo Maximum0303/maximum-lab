@@ -1,5 +1,5 @@
 {
-  "version": "1.1.1",
+  "version": "1.2.0",
   "catalogue": "clean-cd-album-single",
   "selection_items": 784,
   "recording_references": 1914,
@@ -22,11 +22,12 @@
     "SAMPLER／店頭演奏・放送・販促盤": 293
   },
   "note": "One selectable song per distinct composition within artist; album/single recording appearances are attached as recordings. No sampler/store/on-air/promo/karaoke/demo rows are included.",
-  "release": "LIVE TIMELINE DISPLAY FIX",
+  "release": "CONCERT SCHEDULE",
   "features": [
     "Setlist archive: save, load, duplicate, compare up to 20 versions",
     "Live performance timeline with editable opening, MC, encore and closing script",
     "Copyable show script text",
-    "Timeline time labels use rounded whole seconds in HH:MM:SS format; summary duration is rounded to whole minutes."
+    "Timeline time labels use rounded whole seconds in HH:MM:SS format; summary duration is rounded to whole minutes.",
+    "Absolute concert timetable from editable show start time, with per-item clock times, doors-open label, estimated finish, and next-day rollover."
   ]
 }

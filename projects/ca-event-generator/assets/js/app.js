@@ -253,6 +253,9 @@
     if (!currentEvent) return null;
     if (!currentEvent.livePerformance || typeof currentEvent.livePerformance !== "object") currentEvent.livePerformance = { ...LIVE_SCRIPT_DEFAULTS };
     LIVE_SCRIPT_FIELDS.forEach(([key]) => { if (typeof currentEvent.livePerformance[key] !== "string") currentEvent.livePerformance[key] = LIVE_SCRIPT_DEFAULTS[key]; });
+    if (!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(currentEvent.livePerformance.startTime || "")) {
+      currentEvent.livePerformance.startTime = currentEvent.timePlan?.start || "18:00";
+    }
     return currentEvent.livePerformance;
   }
   function elapsedLabel(totalSeconds) {
@@ -262,6 +265,16 @@
     const remainder = seconds % 60;
     return `+${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
   }
+  function clockLabel(startTime, offsetSeconds) {
+    const [hours, minutes] = String(startTime || "18:00").split(":").map(Number);
+    const base = (hours * 60 + minutes) * 60;
+    const total = base + Math.max(0, Math.round(Number(offsetSeconds) || 0));
+    const dayOffset = Math.floor(total / 86400);
+    const daySeconds = total % 86400;
+    const hh = String(Math.floor(daySeconds / 3600)).padStart(2, "0");
+    const mm = String(Math.floor((daySeconds % 3600) / 60)).padStart(2, "0");
+    return `${hh}:${mm}${dayOffset ? ` (+${dayOffset}日)` : ""}`;
+  }
   function buildLiveTimeline() {
     const timeline = $("live-script-timeline"), summary = $("live-script-summary");
     if (!timeline || !summary) return;
@@ -269,6 +282,10 @@
     if (!currentEvent?.setlist) { summary.textContent = "セットリストを生成すると、ここに進行表が表示されます。"; return; }
     const script = ensureLiveScript();
     LIVE_SCRIPT_FIELDS.forEach(([key]) => { const field = $(`live-script-${key}`); if (field && document.activeElement !== field) field.value = script[key]; });
+    const startField = $("live-script-start-time");
+    if (startField && document.activeElement !== startField) startField.value = script.startTime;
+    const doorLabel = $("live-script-door-time");
+    if (doorLabel) doorLabel.textContent = `開場 ${currentEvent.timePlan?.doors || "—"}`;
     const entries = []; let cursorSeconds = 0;
     const add = (kind, title, description, durationMinutes) => {
       const lengthSeconds = Math.max(0, Math.round((Number(durationMinutes) || 0) * 60));
@@ -289,25 +306,32 @@
     add("stage", "CLOSING", script.closing, 2);
     entries.forEach((entry) => {
       const li = document.createElement("li"); li.className = `live-script-item live-script-${entry.kind}`;
-      const time = document.createElement("span"); time.className = "live-script-time"; time.textContent = `${elapsedLabel(entry.start)} – ${elapsedLabel(entry.end)}`;
+      const time = document.createElement("span"); time.className = "live-script-time";
+      const clock = document.createElement("strong"); clock.className = "live-script-clock"; clock.textContent = `${clockLabel(script.startTime, entry.start)} – ${clockLabel(script.startTime, entry.end)}`;
+      const elapsed = document.createElement("small"); elapsed.className = "live-script-elapsed"; elapsed.textContent = `${elapsedLabel(entry.start)} – ${elapsedLabel(entry.end)}`;
+      time.append(clock, elapsed);
       const body = document.createElement("div"); body.className = "live-script-item-copy";
       const heading = document.createElement("strong"); heading.textContent = entry.title;
       const detail = document.createElement("p"); detail.textContent = entry.description;
       body.append(heading, detail); li.append(time, body); timeline.appendChild(li);
     });
     const totalMinutes = Math.round(cursorSeconds / 60);
-    summary.textContent = `進行予定：約${Math.floor(totalMinutes / 60)}時間${totalMinutes % 60}分 ／ 楽曲 ${currentEvent.setlist.trackCount}曲・MC／演出を含む概算`;
+    const endTime = clockLabel(script.startTime, cursorSeconds);
+    summary.textContent = `開演 ${script.startTime} → 終演予定 ${endTime} ／ 所要 約${Math.floor(totalMinutes / 60)}時間${totalMinutes % 60}分 ／ 全${currentEvent.setlist.trackCount}曲・MC／演出込み`;
+    summary.dataset.endTime = endTime;
   }
   function syncLiveScriptFields() {
     if (!currentEvent?.setlist) return;
     const script = ensureLiveScript();
     LIVE_SCRIPT_FIELDS.forEach(([key]) => { const field = $(`live-script-${key}`); if (field) script[key] = field.value.slice(0, 1600); });
+    const startField = $("live-script-start-time");
+    if (startField && /^([01]\\d|2[0-3]):[0-5]\\d$/.test(startField.value)) script.startTime = startField.value;
     buildLiveTimeline(); updateFavoriteButton();
   }
   function copyLiveScript() {
     if (!currentEvent?.setlist) { showFeedback("先にセットリストを生成してください。"); return; }
     syncLiveScriptFields(); const script = ensureLiveScript();
-    const lines = [`【${currentEvent.title || "LIVE"} — SHOW SCRIPT】`, `進行予定：${$("live-script-summary").textContent}`, "", ...LIVE_SCRIPT_FIELDS.flatMap(([key, label]) => [`【${label}】`, script[key], ""]), "【MAIN SET】", ...(currentEvent.setlist.mainSet || []).map((song, i) => `${String(i + 1).padStart(2, "0")}. ${song.title}`), "【ENCORE】", ...(currentEvent.setlist.encore || []).map((song, i) => `EN${i + 1}. ${song.title}`), "", "※架空の演出・進行案です。実際の公演内容や本人の発言を示すものではありません。"];
+    const lines = [`【${currentEvent.title || "LIVE"} — SHOW SCRIPT】`, `進行予定：${$("live-script-summary").textContent}`, "", ...LIVE_SCRIPT_FIELDS.flatMap(([key, label]) => [`【${label}】`, script[key], ""]), "【MAIN SET】", ...(currentEvent.setlist.mainSet || []).map((song, i) => `${String(i + 1).padStart(2, "0")}. ${song.title}`), "【ENCORE】", ...(currentEvent.setlist.encore || []).map((song, i) => `EN${i + 1}. ${song.title}`), "", "【TIMETABLE】", ...Array.from($("live-script-timeline").querySelectorAll(".live-script-item")).map((item) => item.innerText.replace(/\\n/g, " / ")), "", "※架空の演出・進行案です。実際の公演内容や本人の発言を示すものではありません。"];
     navigator.clipboard.writeText(lines.join("\n")).then(() => showFeedback("SHOW SCRIPTをコピーしました。")).catch(() => showFeedback("コピーできませんでした。ブラウザの権限をご確認ください。"));
   }
 
@@ -1287,6 +1311,7 @@
   });
   $("live-script-copy-button").addEventListener("click", copyLiveScript);
   LIVE_SCRIPT_FIELDS.forEach(([key]) => { $(`live-script-${key}`).addEventListener("input", syncLiveScriptFields); });
+  $("live-script-start-time").addEventListener("input", syncLiveScriptFields);
   $("song-meta-search").addEventListener("input", renderSongMetadataEditor);
   $("song-meta-artist").addEventListener("change", renderSongMetadataEditor);
   $("song-meta-list").addEventListener("change", handleSongMetadataChange);

@@ -614,3 +614,13 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
 .live-script-item-copy p { margin:3px 0 0; color:var(--muted); font-size:9px; line-height:1.65; white-space:pre-wrap; }
 .live-script-disclaimer { margin:10px 0 0; }
 @media(max-width:640px) { .live-script-notes { grid-template-columns:1fr; } .live-script-item { grid-template-columns:1fr; gap:4px; } .live-performance-actions { width:100%; } .live-performance-actions button { flex:1; } }
+
+/* v1.2.0 — absolute concert timetable */
+.live-schedule-controls { display:flex; align-items:center; gap:10px; margin:12px 0 8px; padding:10px 12px; border:1px solid rgba(179,198,222,.16); background:rgba(255,255,255,.025); }
+.live-schedule-controls label { color:var(--muted); font-size:10px; letter-spacing:.08em; }
+.live-schedule-controls input { width:112px; padding:7px 9px; border:1px solid rgba(179,198,222,.28); border-radius:3px; background:rgba(255,255,255,.06); color:var(--text); font:12px var(--mono); }
+.live-schedule-door-time { margin-left:auto; color:var(--muted); font-size:10px; }
+.live-script-time { display:flex; flex-direction:column; gap:4px; white-space:normal; }
+.live-script-clock { color:var(--gold); font:10px/1.45 var(--mono); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.live-script-elapsed { color:var(--muted); font:8px/1.4 var(--mono); white-space:nowrap; }
+@media(max-width:640px) { .live-schedule-controls { flex-wrap:wrap; } .live-schedule-door-time { margin-left:0; width:100%; } .live-script-clock { font-size:10px; } }
