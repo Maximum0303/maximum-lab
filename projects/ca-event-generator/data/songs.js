@@ -11,7 +11,7 @@
  *
  * Fields:
  * artist = ca | chage | aska | multimax
- * energy = high | mid | ballad
+ * energy = high | mid | ballad (tempo/energy hint, NOT a genre)
  * tier = signature | fan | deep
  * roles = opener | finale | encore (optional hints for ordering)
  * minutes = estimated planning length, not an official track duration
@@ -219,15 +219,108 @@
     multimax: "MULTI MAX"
   };
 
+  const genreLabels = {
+    pop: "ポップス",
+    poprock: "ポップロック",
+    rock: "ロック",
+    ballad: "バラード",
+    folk: "フォーク／ニューミュージック",
+    funk_soul: "ファンク／ソウル",
+    blues: "ブルース",
+    jazz: "ジャズ／スウィング",
+    dance: "ダンス／シンセポップ",
+    latin: "ラテン／ワールド",
+    other: "その他・実験的",
+    unknown: "未確認"
+  };
+
+  // First-pass editorial tags. These are provisional listening-style classifications,
+  // not official labels. Users can correct every track in the in-app Song Tag Editor.
+  const genreOverrides = {
+    // CHAGE and ASKA (provisional editorial classification)
+    "ca-001": "folk", "ca-002": "folk", "ca-003": "ballad", "ca-004": "folk",
+    "ca-005": "dance", "ca-006": "ballad", "ca-007": "rock", "ca-008": "poprock",
+    "ca-009": "dance", "ca-010": "poprock", "ca-011": "dance", "ca-012": "poprock",
+    "ca-013": "rock", "ca-014": "rock", "ca-015": "pop", "ca-016": "rock",
+    "ca-017": "dance", "ca-018": "ballad", "ca-019": "ballad", "ca-020": "ballad",
+    "ca-021": "rock", "ca-022": "rock", "ca-023": "ballad", "ca-024": "funk_soul",
+    "ca-025": "rock", "ca-026": "poprock", "ca-027": "pop", "ca-028": "ballad",
+    "ca-029": "rock", "ca-030": "rock", "ca-031": "poprock", "ca-032": "ballad",
+    "ca-033": "rock", "ca-034": "rock", "ca-035": "rock", "ca-036": "rock",
+    "ca-037": "ballad", "ca-038": "rock", "ca-039": "ballad", "ca-040": "poprock",
+    "ca-041": "rock", "ca-042": "ballad", "ca-043": "poprock", "ca-044": "ballad",
+    "ca-045": "poprock", "ca-046": "poprock", "ca-047": "poprock", "ca-048": "rock",
+    "ca-049": "pop", "ca-050": "ballad",
+
+    // CHAGE solo
+    "chage-051": "poprock", "chage-052": "ballad", "chage-053": "ballad",
+    "chage-054": "pop", "chage-055": "poprock", "chage-056": "folk",
+    "chage-057": "folk", "chage-058": "latin", "chage-059": "pop",
+    "chage-060": "poprock", "chage-061": "rock", "chage-062": "ballad",
+    "chage-063": "ballad", "chage-064": "ballad", "chage-065": "rock",
+    "chage-066": "funk_soul", "chage-067": "poprock", "chage-068": "pop",
+    "chage-069": "rock", "chage-070": "ballad", "chage-071": "pop",
+    "chage-072": "poprock", "chage-073": "ballad", "chage-074": "poprock",
+    "chage-075": "jazz", "chage-076": "ballad", "chage-077": "pop",
+    "chage-078": "poprock", "chage-079": "ballad", "chage-080": "funk_soul",
+    "chage-081": "rock", "chage-082": "pop", "chage-083": "ballad",
+    "chage-084": "pop", "chage-085": "rock", "chage-086": "ballad",
+
+    // ASKA solo — SCENE-era material is generally ballad-oriented; later tracks vary.
+    "aska-087": "ballad", "aska-088": "folk", "aska-089": "ballad",
+    "aska-090": "pop", "aska-091": "ballad", "aska-092": "pop",
+    "aska-093": "ballad", "aska-094": "ballad", "aska-095": "ballad",
+    "aska-096": "pop", "aska-097": "ballad", "aska-098": "poprock",
+    "aska-099": "ballad", "aska-100": "poprock", "aska-101": "ballad",
+    "aska-102": "pop", "aska-103": "poprock", "aska-104": "ballad",
+    "aska-105": "poprock", "aska-106": "ballad", "aska-107": "rock",
+    "aska-108": "poprock", "aska-109": "rock", "aska-110": "pop",
+    "aska-111": "ballad", "aska-112": "poprock", "aska-113": "folk",
+    "aska-114": "ballad", "aska-115": "rock", "aska-116": "rock",
+    "aska-117": "pop", "aska-118": "dance", "aska-119": "ballad",
+    "aska-120": "rock", "aska-121": "rock", "aska-122": "rock",
+    "aska-123": "ballad", "aska-124": "pop", "aska-125": "rock",
+    "aska-126": "ballad", "aska-127": "ballad", "aska-128": "rock",
+    "aska-129": "pop", "aska-130": "pop", "aska-131": "poprock",
+
+    // MULTI MAX — source reviews describe the project's band sound as rock-oriented;
+    // selected tracks are tagged more specifically where that is a reasonable first pass.
+    "multimax-132": "rock", "multimax-133": "rock", "multimax-134": "rock",
+    "multimax-135": "poprock", "multimax-136": "poprock", "multimax-137": "ballad",
+    "multimax-138": "ballad", "multimax-139": "rock", "multimax-140": "poprock",
+    "multimax-141": "poprock", "multimax-142": "rock", "multimax-143": "rock",
+    "multimax-144": "poprock", "multimax-145": "rock", "multimax-146": "ballad",
+    "multimax-147": "blues", "multimax-148": "funk_soul", "multimax-149": "poprock",
+    "multimax-150": "ballad", "multimax-151": "rock", "multimax-152": "rock",
+    "multimax-153": "rock", "multimax-154": "ballad", "multimax-155": "folk",
+    "multimax-156": "pop", "multimax-157": "ballad", "multimax-158": "rock",
+    "multimax-159": "rock", "multimax-160": "rock", "multimax-161": "rock",
+    "multimax-162": "funk_soul", "multimax-163": "ballad", "multimax-164": "ballad",
+    "multimax-165": "rock", "multimax-166": "other", "multimax-167": "rock",
+    "multimax-168": "rock", "multimax-169": "poprock", "multimax-170": "ballad",
+    "multimax-171": "rock", "multimax-172": "poprock", "multimax-173": "ballad",
+    "multimax-174": "ballad", "multimax-175": "rock", "multimax-176": "rock",
+    "multimax-177": "rock", "multimax-178": "rock", "multimax-179": "rock",
+    "multimax-180": "pop", "multimax-181": "pop", "multimax-182": "rock",
+    "multimax-183": "rock"
+  };
+
   const songs = rows.map((row, index) => {
     const [artist, title, year, release, energy, tier, roles] = row;
+    const id = `${artist}-${String(index + 1).padStart(3, "0")}`;
+    const genre = genreOverrides[id] || "unknown";
     return {
-      id: `${artist}-${String(index + 1).padStart(3, "0")}`,
+      id,
       artist,
       artistLabel: artistLabels[artist],
       title,
       year,
       release,
+      genre,
+      genreLabel: genreLabels[genre] || genreLabels.unknown,
+      genreStatus: "provisional",
+      arrangement: "unknown",
+      arrangementLabel: "編成未確認",
       energy,
       tier,
       roles: roles ? roles.split("|").filter(Boolean) : [],
@@ -237,7 +330,8 @@
   });
 
   window.CA_EVENT_SONGS = {
-    version: "0.3.0",
+    version: "0.5.1",
+    genreLabels,
     sources: [
       "https://www.chage-aska.net/discography/",
       "https://chage.jp/discography/",
@@ -245,6 +339,8 @@
     ],
     songs,
     artistLabels,
+    getSongs() { return window.CASongMetadata ? window.CASongMetadata.getAll(songs) : songs; },
+    getSong(songId) { const song = songs.find((item) => item.id === songId); return song && window.CASongMetadata ? window.CASongMetadata.get(song) : song; },
     getCountByArtist() {
       return songs.reduce((counts, song) => {
         counts[song.artist] = (counts[song.artist] || 0) + 1;

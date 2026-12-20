@@ -1,13 +1,9 @@
-/* C&A EVENT GENERATOR — setlist engine v0.3.0 */
+/* C&A EVENT GENERATOR — setlist engine v0.5.1 */
 (function () {
   "use strict";
 
   const library = window.CA_EVENT_SONGS;
   const ARTISTS = ["ca", "chage", "aska", "multimax"];
-
-  function randomInt(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-  }
 
   function shuffle(items) {
     const result = [...items];
@@ -23,18 +19,18 @@
     const energy = song.energy;
     const base = { signature: 1.65, fan: 1.35, deep: 1.0 }[tier] || 1;
     const roleBoost = song.roles.includes("opener") || song.roles.includes("finale") || song.roles.includes("encore") ? 1.12 : 1;
-
     const styleMultipliers = {
       balanced: { signature: 1.25, fan: 1.15, deep: 1.0, high: 1.0, mid: 1.0, ballad: 1.0 },
       hits: { signature: 2.7, fan: 1.25, deep: 0.55, high: 1.05, mid: 1.0, ballad: 1.0 },
       fan: { signature: 1.0, fan: 2.25, deep: 1.1, high: 1.0, mid: 1.0, ballad: 1.0 },
       deep: { signature: 0.55, fan: 1.0, deep: 2.6, high: 1.0, mid: 1.0, ballad: 1.0 },
-      ballads: { signature: 1.0, fan: 1.0, deep: 1.0, high: 0.45, mid: 0.85, ballad: 2.8 },
-      upbeat: { signature: 1.0, fan: 1.0, deep: 1.0, high: 2.7, mid: 1.1, ballad: 0.4 },
-      acoustic: { signature: 1.05, fan: 1.15, deep: 1.25, high: 0.45, mid: 1.15, ballad: 2.05 }
+      ballads: { signature: 1.0, fan: 1.0, deep: 1.0, high: 1.0, mid: 1.0, ballad: 1.0 },
+      upbeat: { signature: 1.0, fan: 1.0, deep: 1.0, high: 3.0, mid: 0.45, ballad: 0.35 },
+      midtempo: { signature: 1.0, fan: 1.0, deep: 1.0, high: 0.25, mid: 3.0, ballad: 0.65 }
     };
     const multipliers = styleMultipliers[style] || styleMultipliers.balanced;
-    return base * (multipliers[tier] || 1) * (multipliers[energy] || 1) * roleBoost;
+    const genreFactor = style === "ballads" ? (song.genre === "ballad" ? 3.0 : 0.1) : 1;
+    return base * (multipliers[tier] || 1) * (multipliers[energy] || 1) * genreFactor * roleBoost;
   }
 
   function weightedPick(items, style, excludedIds = new Set()) {
@@ -62,27 +58,28 @@
     return picked;
   }
 
-  function distributeCounts(total, keys) {
-    const counts = Object.fromEntries(keys.map((key) => [key, Math.floor(total / keys.length)]));
-    let remainder = total % keys.length;
-    shuffle(keys).slice(0, remainder).forEach((key) => { counts[key] += 1; });
-    return counts;
-  }
-
+  // For ALL STARS, take turns across the artists that actually have matching songs.
+  // This avoids under-filling when one artist has fewer tracks in a filtered genre.
   function drawForArtists(pool, total, style, excludedIds = new Set()) {
-    const keys = ARTISTS.filter((key) => pool.some((song) => song.artist === key));
+    const keys = shuffle(ARTISTS.filter((key) => pool.some((song) => song.artist === key)));
     if (!keys.length || total <= 0) return [];
-    const quotas = distributeCounts(total, keys);
     const picked = [];
     const used = new Set(excludedIds);
-    keys.forEach((key) => {
-      const group = pool.filter((song) => song.artist === key);
-      const selected = draw(group, quotas[key], style, used);
-      selected.forEach((song) => {
+    let safety = 0;
+    while (picked.length < total && safety < total * keys.length * 3) {
+      let addedThisRound = false;
+      for (const key of keys) {
+        if (picked.length >= total) break;
+        const group = pool.filter((song) => song.artist === key && !used.has(song.id));
+        const song = weightedPick(group, style, used);
+        if (!song) continue;
         picked.push(song);
         used.add(song.id);
-      });
-    });
+        addedThisRound = true;
+      }
+      if (!addedThisRound) break;
+      safety += 1;
+    }
     return shuffle(picked);
   }
 
@@ -99,8 +96,13 @@
   }
 
   function getPool(event) {
-    if (event.artistKey === "allstars") return library.songs.filter((song) => ARTISTS.includes(song.artist));
-    return library.songs.filter((song) => song.artist === event.artistKey);
+    const songs = typeof library.getSongs === "function" ? library.getSongs() : library.songs;
+    if (event.artistKey === "allstars") return songs.filter((song) => ARTISTS.includes(song.artist));
+    return songs.filter((song) => song.artist === event.artistKey);
+  }
+
+  function genreLabel(genre) {
+    return (window.CASongMetadata && window.CASongMetadata.genres[genre]) || library.genreLabels?.[genre] || "未確認";
   }
 
   function formatDuration(minutes) {
@@ -115,9 +117,24 @@
     const count = Math.max(8, Math.min(24, Number(options.trackCount) || 18));
     const encoreCount = Math.max(1, Math.min(count - 4, Number(options.encoreCount) || 3));
     const style = options.style || "balanced";
-    const pool = getPool(event);
+    const genre = options.genre || "all";
+    const arrangement = options.arrangement || "all";
+    const allSongsPool = getPool(event);
+    let pool = allSongsPool;
+
+    if (genre !== "all") pool = pool.filter((song) => song.genre === genre);
+    if (arrangement !== "all") pool = pool.filter((song) => song.arrangement === arrangement);
+    if (style === "ballads") pool = pool.filter((song) => song.genre === "ballad");
+    if (style === "upbeat") pool = pool.filter((song) => song.energy === "high");
+    if (style === "midtempo") pool = pool.filter((song) => song.energy === "mid");
+
     if (pool.length < count) {
-      throw new Error(`選択されたアーティストの楽曲データが不足しています（収録曲 ${pool.length} 曲）。`);
+      const conditions = [];
+      if (genre !== "all") conditions.push(`ジャンル「${genreLabel(genre)}」`);
+      if (arrangement !== "all") conditions.push(`編成「${(window.CASongMetadata?.arrangements || {})[arrangement] || arrangement}」`);
+      if (["ballads", "upbeat", "midtempo"].includes(style)) conditions.push(({ ballads: "バラード中心", upbeat: "アップテンポ中心", midtempo: "ミドルテンポ中心" })[style]);
+      const description = conditions.length ? conditions.join("・") : "選択条件";
+      throw new Error(`${description}に一致する曲は${pool.length}曲です。${count}曲のセットリストを作るには、曲数を減らすか条件を緩めてください。条件に合わない曲を自動で混ぜることはしません。`);
     }
 
     const mainCount = count - encoreCount;
@@ -127,10 +144,11 @@
     if (event.artistKey === "allstars") {
       mainSelection = drawForArtists(pool, mainCount, style);
       const used = new Set(mainSelection.map((song) => song.id));
-      encoreSelection = drawForArtists(pool.filter((song) => song.roles.includes("encore") || song.tier === "signature"), encoreCount, style, used);
+      const encorePool = pool.filter((song) => song.roles.includes("encore") || song.tier === "signature");
+      encoreSelection = drawForArtists(encorePool, encoreCount, style, used);
       if (encoreSelection.length < encoreCount) {
-        const extra = drawForArtists(pool, encoreCount - encoreSelection.length, style, new Set([...used, ...encoreSelection.map((song) => song.id)]));
-        encoreSelection = encoreSelection.concat(extra);
+        const allUnused = pool.filter((song) => !used.has(song.id) && !encoreSelection.some((picked) => picked.id === song.id));
+        encoreSelection = encoreSelection.concat(drawForArtists(allUnused, encoreCount - encoreSelection.length, style, new Set([...used, ...encoreSelection.map((song) => song.id)])));
       }
     } else {
       mainSelection = draw(pool, mainCount, style);
@@ -140,6 +158,10 @@
       if (encoreSelection.length < encoreCount) {
         encoreSelection = encoreSelection.concat(draw(pool, encoreCount - encoreSelection.length, style, new Set([...used, ...encoreSelection.map((song) => song.id)])));
       }
+    }
+
+    if (mainSelection.length + encoreSelection.length < count) {
+      throw new Error("条件に合う未選曲の曲が不足しました。曲数を減らすか条件を緩めてください。");
     }
 
     const mainSet = orderMainSet(mainSelection, style);
@@ -155,7 +177,11 @@
     return {
       generatedAt: new Date().toISOString(),
       style,
-      styleLabel: ({ balanced: "バランス重視", hits: "ヒット曲中心", fan: "ファン人気曲中心", deep: "アルバム曲・隠れた名曲中心", ballads: "バラード中心", upbeat: "アップテンポ中心", acoustic: "アコースティック寄り" })[style] || "バランス重視",
+      styleLabel: ({ balanced: "バランス重視", hits: "ヒット曲中心", fan: "ファン人気曲中心", deep: "アルバム曲・隠れた名曲中心", ballads: "バラード中心", upbeat: "アップテンポ中心", midtempo: "ミドルテンポ中心" })[style] || "バランス重視",
+      genre,
+      genreLabel: genre === "all" ? "ジャンル指定なし" : genreLabel(genre),
+      arrangement,
+      arrangementLabel: arrangement === "all" ? "編成指定なし" : ((window.CASongMetadata?.arrangements || {})[arrangement] || arrangement),
       artistScope,
       trackCount: allSongs.length,
       mainCount: mainSet.length,
@@ -167,7 +193,7 @@
       mcAndTransitionMinutes,
       estimatedShowMinutes,
       estimatedShowLabel: formatDuration(estimatedShowMinutes),
-      durationNote: "曲ごとの実測時間ではなく、曲調別の目安時間とMC・転換時間から算出した概算です。",
+      durationNote: "曲ごとの実測時間ではなく、旧版の曲調別の目安時間とMC・転換時間から算出した概算です。",
       disclaimer: "セットリストは遊びのために自動構成した架空の一例です。実際の公演内容・演奏実績・予定を示すものではありません。"
     };
   }

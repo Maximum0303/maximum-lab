@@ -35,9 +35,16 @@
     currentEvent.generationOptions = { ...options };
     currentEvent.profile = window.CAEventProfile.create(currentEvent);
     currentEvent.setlistOptions = getSetlistOptions();
-    currentEvent.setlist = window.CASetlistGenerator.create(currentEvent, currentEvent.setlistOptions);
+    try {
+      currentEvent.setlist = window.CASetlistGenerator.create(currentEvent, currentEvent.setlistOptions);
+      currentEvent.setlistError = "";
+    } catch (error) {
+      currentEvent.setlist = null;
+      currentEvent.setlistError = error.message || "選択条件に合うセットリストを生成できませんでした。";
+    }
     history.push(currentEvent);
     render(currentEvent);
+    if (currentEvent.setlistError) showFeedback(currentEvent.setlistError);
   }
 
   function setFormValue(id, value) {
@@ -58,8 +65,14 @@
     updateLevel();
 
     const setlistOptions = event.setlistOptions || {};
+    const storedSetlistStyle = setlistOptions.style || event.setlist?.style || "balanced";
     setFormValue("setlist-count", setlistOptions.trackCount || event.setlist?.trackCount || 18);
-    setFormValue("setlist-style", setlistOptions.style || event.setlist?.style || "balanced");
+    // Older versions used "acoustic" as an unreliable ballad/mid-tempo proxy.
+    // It is not safe to convert that into a true arrangement or tempo claim,
+    // so legacy values fall back to balanced selection.
+    setFormValue("setlist-style", storedSetlistStyle === "acoustic" ? "balanced" : storedSetlistStyle);
+    setFormValue("setlist-genre", setlistOptions.genre || event.setlist?.genre || "all");
+    setFormValue("setlist-arrangement", setlistOptions.arrangement || event.setlist?.arrangement || "all");
     setFormValue("encore-count", setlistOptions.encoreCount || event.setlist?.encoreCount || 3);
 
     const posterOptions = event.posterOptions || {};
@@ -179,6 +192,8 @@
     return {
       trackCount: Number($("setlist-count").value),
       style: $("setlist-style").value,
+      genre: $("setlist-genre").value,
+      arrangement: $("setlist-arrangement").value,
       encoreCount: Number($("encore-count").value)
     };
   }
@@ -186,7 +201,8 @@
   function renderTrackList(containerId, songs, startNumber) {
     const container = $(containerId);
     container.replaceChildren();
-    songs.forEach((song, index) => {
+    songs.forEach((rawSong, index) => {
+      const song = window.CASongMetadata ? window.CASongMetadata.get(rawSong) : rawSong;
       const row = document.createElement("div");
       row.className = "setlist-track";
 
@@ -196,16 +212,30 @@
       addTextElement(copy, "strong", "setlist-song-title", song.title);
       addTextElement(copy, "span", "setlist-song-meta", `${song.artistLabel} · ${song.year} · ${song.release}`);
       row.appendChild(copy);
-      addTextElement(row, "span", `energy-pill energy-${song.energy}`, ({ high: "UPTEMPO", mid: "MID", ballad: "BALLAD" })[song.energy] || "MUSIC");
+      const tags = document.createElement("span");
+      tags.className = "song-tags";
+      const genreText = `${song.genreLabel || "ジャンル未確認"}${song.genreStatus === "user" ? " · 調整済" : " · 仮"}`;
+      addTextElement(tags, "span", `genre-pill genre-${song.genre || "unknown"}`, genreText);
+      addTextElement(tags, "span", `energy-pill energy-${song.energy}`, ({ high: "アップテンポ", mid: "ミドル", ballad: "スロー" })[song.energy] || "曲調未設定");
+      row.appendChild(tags);
       container.appendChild(row);
     });
   }
 
   function renderSetlist(event) {
-    const setlist = event.setlist || window.CASetlistGenerator.create(event, getSetlistOptions());
-    event.setlist = setlist;
-
     const library = window.CA_EVENT_SONGS;
+    const setlist = event.setlist;
+    if (!setlist) {
+      $("setlist-summary").textContent = "セットリストは未生成です";
+      $("setlist-duration").textContent = "—";
+      $("setlist-duration-note").textContent = "条件に一致する曲数をご確認ください。";
+      $("main-set-count").textContent = "—";
+      $("encore-set-count").textContent = "—";
+      $("setlist-main-list").replaceChildren();
+      $("setlist-encore-list").replaceChildren();
+      $("setlist-disclaimer").textContent = event.setlistError || "セットリストを生成してください。";
+      return;
+    }
     const counts = library.getCountByArtist();
     $("song-library-count").textContent = `${library.songs.length} TRACKS / ${Object.keys(counts).length} CATALOGUES`;
     $("setlist-summary").textContent = `全${setlist.trackCount}曲 / 本編${setlist.mainCount}曲 + アンコール${setlist.encoreCount}曲`;
@@ -215,7 +245,9 @@
     $("encore-set-count").textContent = `${String(setlist.encoreCount).padStart(2, "0")} TRACKS`;
     renderTrackList("setlist-main-list", setlist.mainSet, 1);
     renderTrackList("setlist-encore-list", setlist.encore, setlist.mainCount + 1);
-    $("setlist-disclaimer").textContent = `${setlist.artistScope} / ${setlist.styleLabel}。${setlist.durationNote} 楽曲ライブラリは初期収録の抜粋で、全曲網羅ではありません。${setlist.disclaimer}`;
+    const genreNote = setlist.genre && setlist.genre !== "all" ? `ジャンル：${setlist.genreLabel}。` : "ジャンル指定なし。";
+    const arrangementNote = setlist.arrangement && setlist.arrangement !== "all" ? `編成：${setlist.arrangementLabel}。` : "";
+    $("setlist-disclaimer").textContent = `${setlist.artistScope} / ${setlist.styleLabel}。${genreNote}${arrangementNote}${setlist.durationNote} ジャンルは初期仮分類を含みます。必要に応じて下のSONG TAG EDITORで修正できます。楽曲ライブラリは初期収録の抜粋で、全曲網羅ではありません。${setlist.disclaimer}`;
   }
 
   function regenerateSetlist() {
@@ -223,13 +255,120 @@
     try {
       currentEvent.setlistOptions = getSetlistOptions();
       currentEvent.setlist = window.CASetlistGenerator.create(currentEvent, currentEvent.setlistOptions);
+      currentEvent.setlistError = "";
       renderSetlist(currentEvent);
       renderPoster(currentEvent);
       updateFavoriteButton();
       showFeedback("セットリストを再生成しました。イベント名と開催概要はそのままです。");
       setStatus("SETLIST RE-GENERATED ✓");
     } catch (error) {
-      showFeedback(error.message || "セットリストを生成できませんでした。");
+      currentEvent.setlist = null;
+      currentEvent.setlistError = error.message || "セットリストを生成できませんでした。";
+      renderSetlist(currentEvent);
+      updateFavoriteButton();
+      showFeedback(currentEvent.setlistError);
+    }
+  }
+
+  function renderSongMetadataEditor() {
+    const list = $("song-meta-list");
+    if (!list || !window.CA_EVENT_SONGS || !window.CASongMetadata) return;
+    const query = ($("song-meta-search").value || "").trim().toLowerCase();
+    const artistFilter = $("song-meta-artist").value;
+    const songs = window.CA_EVENT_SONGS.getSongs();
+    const filtered = songs.filter((song) => {
+      if (artistFilter !== "all" && song.artist !== artistFilter) return false;
+      if (!query) return true;
+      return `${song.title} ${song.release} ${song.artistLabel} ${song.year}`.toLowerCase().includes(query);
+    });
+    const labels = window.CASongMetadata.genres;
+    const arrangements = window.CASongMetadata.arrangements;
+    const energies = window.CASongMetadata.energy;
+    const makeSelect = (field, choices, value, songId) => {
+      const select = document.createElement("select");
+      select.dataset.songId = songId;
+      select.dataset.metaField = field;
+      Object.entries(choices).forEach(([key, label]) => {
+        const option = document.createElement("option");
+        option.value = key;
+        option.textContent = label;
+        option.selected = key === value;
+        select.appendChild(option);
+      });
+      return select;
+    };
+    list.replaceChildren();
+    filtered.forEach((song) => {
+      const row = document.createElement("div");
+      row.className = "song-meta-row";
+      const info = document.createElement("div");
+      info.className = "song-meta-info";
+      addTextElement(info, "strong", "", song.title);
+      addTextElement(info, "span", "", `${song.artistLabel} · ${song.year} · ${song.release}`);
+      const selects = document.createElement("div");
+      selects.className = "song-meta-selects";
+      selects.appendChild(makeSelect("genre", labels, song.genre, song.id));
+      selects.appendChild(makeSelect("energy", energies, song.energy, song.id));
+      selects.appendChild(makeSelect("arrangement", arrangements, song.arrangement, song.id));
+      const reset = document.createElement("button");
+      reset.type = "button";
+      reset.className = "song-meta-reset";
+      reset.dataset.songReset = song.id;
+      reset.textContent = "DEFAULT";
+      row.append(info, selects, reset);
+      list.appendChild(row);
+    });
+    $("song-meta-count").textContent = `${filtered.length} / ${songs.length} TRACKS · ${window.CASongMetadata.getOverrideCount()} CUSTOMIZED`;
+  }
+
+  function handleSongMetadataChange(event) {
+    const select = event.target.closest("select[data-song-id][data-meta-field]");
+    if (select) {
+      const patch = { [select.dataset.metaField]: select.value };
+      try {
+        window.CASongMetadata.update(select.dataset.songId, patch);
+        $("song-meta-feedback").textContent = "分類を保存しました。次回のセットリスト再生成から選曲条件に反映されます。";
+        renderSongMetadataEditor();
+        if (currentEvent) {
+          renderSetlist(currentEvent);
+          updateFavoriteButton();
+        }
+      } catch (error) {
+        $("song-meta-feedback").textContent = error.message || "分類を保存できませんでした。";
+      }
+      return;
+    }
+    const reset = event.target.closest("button[data-song-reset]");
+    if (reset) {
+      window.CASongMetadata.resetOne(reset.dataset.songReset);
+      renderSongMetadataEditor();
+      if (currentEvent) renderSetlist(currentEvent);
+      $("song-meta-feedback").textContent = "この曲の分類を初期値に戻しました。";
+    }
+  }
+
+  function exportSongMetadata() {
+    const payload = window.CASongMetadata.exportData();
+    const date = new Date().toISOString().slice(0, 10);
+    downloadJson(payload, `ca-event-song-tags-${date}.json`);
+    $("song-meta-feedback").textContent = "楽曲分類のカスタマイズをJSONで書き出しました。";
+  }
+
+  async function importSongMetadata() {
+    const file = $("song-meta-import-file").files[0];
+    if (!file) return;
+    if (file.size > 1024 * 1024) {
+      $("song-meta-feedback").textContent = "ファイルが大きすぎます。1 MB以下のJSONを選択してください。";
+      return;
+    }
+    try {
+      const imported = window.CASongMetadata.importText(await file.text(), "merge");
+      renderSongMetadataEditor();
+      if (currentEvent) renderSetlist(currentEvent);
+      $("song-meta-feedback").textContent = `${imported}曲分の分類を読み込みました。`;
+      $("song-meta-import-file").value = "";
+    } catch (error) {
+      $("song-meta-feedback").textContent = error.message || "分類バックアップを読み込めませんでした。";
     }
   }
 
@@ -333,13 +472,13 @@
     const setlist = event.setlist;
     const lines = [
       `${event.title} — SETLIST`,
-      `${event.artistLabel} / ${setlist.styleLabel}`,
+      `${event.artistLabel} / ${setlist.styleLabel} / ${setlist.genreLabel || "ジャンル指定なし"} / ${setlist.arrangementLabel || "編成指定なし"}`,
       "",
       "【MAIN SET】",
-      ...setlist.mainSet.map((song, index) => `${String(index + 1).padStart(2, "0")}. ${song.title} — ${song.artistLabel}（${song.year} / ${song.release}）`),
+      ...setlist.mainSet.map((song, index) => { const tagged = window.CASongMetadata ? window.CASongMetadata.get(song) : song; return `${String(index + 1).padStart(2, "0")}. ${tagged.title} — ${tagged.artistLabel}（${tagged.year} / ${tagged.release} / ${tagged.genreLabel || "ジャンル未確認"}）`; }),
       "",
       "【ENCORE】",
-      ...setlist.encore.map((song, index) => `${String(setlist.mainCount + index + 1).padStart(2, "0")}. ${song.title} — ${song.artistLabel}（${song.year} / ${song.release}）`),
+      ...setlist.encore.map((song, index) => { const tagged = window.CASongMetadata ? window.CASongMetadata.get(song) : song; return `${String(setlist.mainCount + index + 1).padStart(2, "0")}. ${tagged.title} — ${tagged.artistLabel}（${tagged.year} / ${tagged.release} / ${tagged.genreLabel || "ジャンル未確認"}）`; }),
       "",
       `全${setlist.trackCount}曲 / 推定公演時間 約${setlist.estimatedShowLabel}`,
       setlist.durationNote,
@@ -716,6 +855,20 @@
   $("favorite-button").addEventListener("click", saveFavorite);
   $("reroll-setlist-button").addEventListener("click", regenerateSetlist);
   $("copy-setlist-button").addEventListener("click", copySetlist);
+  $("song-meta-search").addEventListener("input", renderSongMetadataEditor);
+  $("song-meta-artist").addEventListener("change", renderSongMetadataEditor);
+  $("song-meta-list").addEventListener("change", handleSongMetadataChange);
+  $("song-meta-list").addEventListener("click", handleSongMetadataChange);
+  $("export-song-meta-button").addEventListener("click", exportSongMetadata);
+  $("choose-song-meta-file-button").addEventListener("click", () => $("song-meta-import-file").click());
+  $("song-meta-import-file").addEventListener("change", importSongMetadata);
+  $("reset-song-meta-button").addEventListener("click", () => {
+    if (!window.confirm("手動で変更した全曲のジャンル・曲調・編成タグを初期分類に戻しますか？")) return;
+    window.CASongMetadata.resetAll();
+    renderSongMetadataEditor();
+    if (currentEvent) renderSetlist(currentEvent);
+    $("song-meta-feedback").textContent = "すべてのカスタム分類を初期値に戻しました。";
+  });
   ["poster-style", "poster-palette", "poster-ratio", "poster-include-tagline", "poster-include-setlist"].forEach((id) => {
     $(id).addEventListener("change", updatePosterPreview);
   });
@@ -748,4 +901,5 @@
   });
   updateLevel();
   renderCollection();
+  renderSongMetadataEditor();
 })();

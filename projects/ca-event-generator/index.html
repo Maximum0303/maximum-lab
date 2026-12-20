@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="data/catalog.js" defer></script>
   <script src="data/songs.js" defer></script>
+  <script src="assets/js/song-metadata.js" defer></script>
   <script src="assets/js/setlist.js" defer></script>
   <script src="assets/js/generator.js" defer></script>
   <script src="assets/js/profile.js" defer></script>
@@ -26,7 +27,7 @@
       <span><strong>MAXIMUM LAB</strong><small>IDEAS, EXPERIMENTS & LITTLE CREATIONS</small></span>
     </a>
     <div class="header-right">
-      <span class="version-pill">EXPERIMENT 001 <b>v0.5.0</b></span>
+      <span class="version-pill">EXPERIMENT 001 <b>v0.5.1</b></span>
       <a class="back-link" href="#collection">MY COLLECTION <span aria-hidden="true">♡</span></a>
       <a class="back-link" href="#about">ABOUT <span aria-hidden="true">↗</span></a>
     </div>
@@ -283,7 +284,36 @@
                     <option value="deep">アルバム曲・隠れた名曲中心</option>
                     <option value="ballads">バラード中心</option>
                     <option value="upbeat">アップテンポ中心</option>
-                    <option value="acoustic">アコースティック寄り</option>
+                    <option value="midtempo">ミドルテンポ中心</option>
+                  </select>
+                </div>
+                <div class="setlist-control">
+                  <label for="setlist-genre">GENRE <span>音楽ジャンル（初期仮分類）</span></label>
+                  <select id="setlist-genre">
+                    <option value="all">指定なし</option>
+                    <option value="pop">ポップス</option>
+                    <option value="poprock">ポップロック</option>
+                    <option value="rock">ロック</option>
+                    <option value="ballad">バラード</option>
+                    <option value="folk">フォーク／ニューミュージック</option>
+                    <option value="funk_soul">ファンク／ソウル</option>
+                    <option value="blues">ブルース</option>
+                    <option value="jazz">ジャズ／スウィング</option>
+                    <option value="dance">ダンス／シンセポップ</option>
+                    <option value="latin">ラテン／ワールド</option>
+                    <option value="other">その他・実験的</option>
+                    <option value="unknown">未確認</option>
+                  </select>
+                </div>
+                <div class="setlist-control">
+                  <label for="setlist-arrangement">ARRANGEMENT <span>編成・アレンジ</span></label>
+                  <select id="setlist-arrangement">
+                    <option value="all">指定なし</option>
+                    <option value="acoustic">アコースティック</option>
+                    <option value="band">バンドサウンド</option>
+                    <option value="orchestral">オーケストラ／シンフォニック</option>
+                    <option value="electronic">電子音・シンセ主体</option>
+                    <option value="funk">ファンク系アレンジ</option>
                   </select>
                 </div>
                 <div class="setlist-control">
@@ -312,6 +342,31 @@
               <div class="setlist-actions">
                 <button class="secondary-button" id="copy-setlist-button" type="button">COPY SETLIST <span>▣</span></button>
               </div>
+              <details class="song-metadata-editor" id="song-metadata-editor">
+                <summary>SONG TAG EDITOR <span>楽曲のジャンル・曲調を自分で修正</span></summary>
+                <div class="song-metadata-editor-inner">
+                  <p class="song-metadata-note">ジャンルは音楽的な印象による初期仮分類です。音源やライブアレンジで印象が異なる曲は、ここで修正できます。変更はこのブラウザに保存され、次回以降のセットリスト生成に反映されます。</p>
+                  <div class="song-metadata-toolbar">
+                    <input id="song-meta-search" type="text" placeholder="曲名・収録作品で検索">
+                    <select id="song-meta-artist">
+                      <option value="all">全アーティスト</option>
+                      <option value="ca">CHAGE and ASKA</option>
+                      <option value="chage">CHAGE SOLO</option>
+                      <option value="aska">ASKA SOLO</option>
+                      <option value="multimax">MULTI MAX</option>
+                    </select>
+                  </div>
+                  <div class="song-metadata-count" id="song-meta-count">183 TRACKS</div>
+                  <div class="song-metadata-list" id="song-meta-list"></div>
+                  <div class="song-metadata-backup-actions">
+                    <button class="secondary-button" id="export-song-meta-button" type="button">EXPORT TAG BACKUP</button>
+                    <button class="secondary-button" id="choose-song-meta-file-button" type="button">IMPORT TAG BACKUP</button>
+                    <input id="song-meta-import-file" class="visually-hidden" type="file" accept=".json,application/json">
+                    <button class="text-button" id="reset-song-meta-button" type="button">RESET ALL TAGS</button>
+                  </div>
+                  <p class="song-metadata-feedback" id="song-meta-feedback" role="status" aria-live="polite">分類を変更すると自動保存されます。</p>
+                </div>
+              </details>
             </section>
 
             <section class="poster-section" id="poster-studio" aria-labelledby="poster-heading">
@@ -451,6 +506,7 @@
         <div class="roadmap-item complete"><span class="roadmap-version">v0.3.0</span><div><strong>セットリストメーカー</strong><p>アーティスト別の楽曲データから架空のセットリストを作成。</p></div><span class="roadmap-state">COMPLETE</span></div>
         <div class="roadmap-item complete"><span class="roadmap-version">v0.4.0</span><div><strong>POSTER STUDIO</strong><p>イベントロゴ・ポスターのデザインとSVG・PNG画像書き出し。</p></div><span class="roadmap-state">COMPLETE</span></div>
         <div class="roadmap-item complete"><span class="roadmap-version">v0.5.0</span><div><strong>MY COLLECTION</strong><p>お気に入り一覧・イベント編集・JSONバックアップ／復元。</p></div><span class="roadmap-state">COMPLETE</span></div>
+        <div class="roadmap-item complete"><span class="roadmap-version">v0.5.1</span><div><strong>SONG TAGS</strong><p>ジャンル・曲調・編成の分離と、楽曲分類の手動修正。</p></div><span class="roadmap-state">COMPLETE</span></div>
       </div>
     </section>
 
@@ -461,6 +517,6 @@
     </section>
   </main>
 
-  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v0.5.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v0.5.1</b></span><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>
