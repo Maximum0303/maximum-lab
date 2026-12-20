@@ -790,3 +790,43 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
 @media (max-width: 1100px) { .result-content { grid-template-columns: minmax(170px, 195px) minmax(0,1fr); gap:15px; } .result-quick-panel { padding:14px 11px; } }
 @media (max-width: 900px) { .result-content { grid-template-columns:1fr; } .result-quick-panel { position:relative; top:auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px; } .quick-panel-heading,.quick-event-name,.quick-event-artist,.quick-setlist-preview,.quick-links,.quick-actions,.quick-panel-note { grid-column:1/-1; } .quick-event-name { margin-top:10px; } .quick-stats-grid { align-self:start; } .quick-setlist-preview ol { columns:2; } }
 @media (max-width: 520px) { .result-quick-panel { display:block; } .quick-setlist-preview ol { columns:1; } }
+
+
+/* v2.0.0 — generated workspace width correction
+   Keep the generator form as a full-width row after generation.
+   The result dashboard and event editor then share the full workspace width. */
+@media (min-width: 1001px) {
+  .workspace:has(#result-content:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace:has(#result-content:not([hidden])) > .result-panel {
+    width: 100%;
+    min-width: 0;
+  }
+  .workspace:has(#result-content:not([hidden])) > form,
+  .workspace:has(#result-content:not([hidden])) > .generator-panel {
+    width: 100%;
+    min-width: 0;
+  }
+  .result-content {
+    grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+    gap: 24px;
+  }
+  .result-main-column {
+    min-width: 0;
+    width: 100%;
+  }
+  .result-quick-panel {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+@media (max-width: 1000px) {
+  .result-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .result-quick-panel {
+    position: relative;
+    top: auto;
+  }
+}

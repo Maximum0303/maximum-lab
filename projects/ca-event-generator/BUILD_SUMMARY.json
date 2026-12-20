@@ -1,5 +1,5 @@
 {
-  "version": "1.9.0",
+  "version": "2.0.0",
   "catalogue": "clean-cd-album-single",
   "selection_items": 784,
   "recording_references": 1914,
@@ -39,5 +39,11 @@
     "Larger setlist song titles for improved readability",
     "Expanded, collapsible release history covering all versions",
     "Generated-event left dashboard: event identity, date/venue, setlist count, estimated show time, six-song preview, section quick links, save and regenerate actions; sticky on desktop and responsive on smaller screens."
+  ],
+  "release_name": "GENERATED WORKSPACE WIDTH FIX",
+  "changes": [
+    "After generation, the workspace switches to a single full-width column so the result panel is no longer constrained by the generator form's two-column layout.",
+    "The generated event dashboard and event editor use a wider two-column layout.",
+    "On narrower screens, the dashboard stacks above the event editor."
   ]
 }
