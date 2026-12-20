@@ -506,3 +506,9 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
   .song-metadata-editor > summary { align-items: flex-start; flex-direction: column; gap: 4px; }
   .song-metadata-editor > summary span { margin-left: 0; }
 }
+
+
+/* v0.6.0 — expanded song catalogue */
+.setlist-instrumental-check { display: flex !important; flex-direction: row !important; align-items: center; gap: 8px !important; min-height: 37px; margin: 0 !important; color: #c5d2e1 !important; font: 9px var(--sans) !important; letter-spacing: 0 !important; cursor: pointer; }
+.setlist-instrumental-check input { width: 14px; height: 14px; accent-color: var(--blue); }
+.song-library-count { white-space: nowrap; }

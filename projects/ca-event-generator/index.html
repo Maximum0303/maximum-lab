@@ -27,7 +27,7 @@
       <span><strong>MAXIMUM LAB</strong><small>IDEAS, EXPERIMENTS & LITTLE CREATIONS</small></span>
     </a>
     <div class="header-right">
-      <span class="version-pill">EXPERIMENT 001 <b>v0.5.1</b></span>
+      <span class="version-pill">EXPERIMENT 001 <b>v0.6.0</b></span>
       <a class="back-link" href="#collection">MY COLLECTION <span aria-hidden="true">♡</span></a>
       <a class="back-link" href="#about">ABOUT <span aria-hidden="true">↗</span></a>
     </div>
@@ -262,7 +262,7 @@
             <section class="setlist-section" id="setlist-section" aria-labelledby="setlist-heading">
               <div class="setlist-heading-row">
                 <div><p class="eyebrow">03 / SETLIST GENERATOR</p><h3 id="setlist-heading">公演のセットリスト</h3><p class="setlist-intro">実在する楽曲タイトルから、このイベントのための架空セットリストを構成します。</p></div>
-                <span class="song-library-count" id="song-library-count">SONG LIBRARY</span>
+                <span class="song-library-count" id="song-library-count">923 RECORDS / 834 SONGS / 22 INST</span>
               </div>
               <div class="setlist-controls">
                 <div class="setlist-control">
@@ -288,7 +288,7 @@
                   </select>
                 </div>
                 <div class="setlist-control">
-                  <label for="setlist-genre">GENRE <span>音楽ジャンル（初期仮分類）</span></label>
+                  <label for="setlist-genre">GENRE <span>音楽ジャンル（未確認あり）</span></label>
                   <select id="setlist-genre">
                     <option value="all">指定なし</option>
                     <option value="pop">ポップス</option>
@@ -324,6 +324,10 @@
                     <option value="4">4曲</option>
                   </select>
                 </div>
+                <div class="setlist-control setlist-instrumental-control">
+                  <label for="setlist-include-instrumentals">INSTRUMENTALS <span>インスト曲・間奏曲</span></label>
+                  <label class="setlist-instrumental-check"><input type="checkbox" id="setlist-include-instrumentals"> 候補に含める</label>
+                </div>
                 <button class="setlist-generate-button" id="reroll-setlist-button" type="button">RE-GENERATE SETLIST ↻</button>
               </div>
               <div class="setlist-overview">
@@ -345,7 +349,7 @@
               <details class="song-metadata-editor" id="song-metadata-editor">
                 <summary>SONG TAG EDITOR <span>楽曲のジャンル・曲調を自分で修正</span></summary>
                 <div class="song-metadata-editor-inner">
-                  <p class="song-metadata-note">ジャンルは音楽的な印象による初期仮分類です。音源やライブアレンジで印象が異なる曲は、ここで修正できます。変更はこのブラウザに保存され、次回以降のセットリスト生成に反映されます。</p>
+                  <p class="song-metadata-note">全923レコードを収録。作品・ライブ盤等での重複収録を整理した834種類の曲を扱います。追加740レコードはジャンル・曲調・編成が未確認です。曲名を検索して分類を確認・修正できます。</p>
                   <div class="song-metadata-toolbar">
                     <input id="song-meta-search" type="text" placeholder="曲名・収録作品で検索">
                     <select id="song-meta-artist">
@@ -356,7 +360,7 @@
                       <option value="multimax">MULTI MAX</option>
                     </select>
                   </div>
-                  <div class="song-metadata-count" id="song-meta-count">183 TRACKS</div>
+                  <div class="song-metadata-count" id="song-meta-count">約900 TRACKS</div>
                   <div class="song-metadata-list" id="song-meta-list"></div>
                   <div class="song-metadata-backup-actions">
                     <button class="secondary-button" id="export-song-meta-button" type="button">EXPORT TAG BACKUP</button>
@@ -507,16 +511,17 @@
         <div class="roadmap-item complete"><span class="roadmap-version">v0.4.0</span><div><strong>POSTER STUDIO</strong><p>イベントロゴ・ポスターのデザインとSVG・PNG画像書き出し。</p></div><span class="roadmap-state">COMPLETE</span></div>
         <div class="roadmap-item complete"><span class="roadmap-version">v0.5.0</span><div><strong>MY COLLECTION</strong><p>お気に入り一覧・イベント編集・JSONバックアップ／復元。</p></div><span class="roadmap-state">COMPLETE</span></div>
         <div class="roadmap-item complete"><span class="roadmap-version">v0.5.1</span><div><strong>SONG TAGS</strong><p>ジャンル・曲調・編成の分離と、楽曲分類の手動修正。</p></div><span class="roadmap-state">COMPLETE</span></div>
+        <div class="roadmap-item complete"><span class="roadmap-version">v0.6.0</span><div><strong>EXPANDED SONG LIBRARY</strong><p>C&A・CHAGE・ASKA・MULTI MAXの楽曲・別バージョンを923レコード／834曲に拡張。</p></div><span class="roadmap-state">COMPLETE</span></div>
       </div>
     </section>
 
     <section class="about-section" id="about">
       <p class="eyebrow">ABOUT THIS PROJECT</p>
       <h2>これは、ファンの想像力を<br>楽しむための実験です。</h2>
-      <p>本アプリが生成するイベント名・公演内容・開催情報・セットリストは、すべて架空のものです。楽曲タイトルの初期収録データは公式ディスコグラフィー等を参考にした抜粋であり、全曲網羅ではありません。ポスターはブラウザ内のSVG描画で作成するオリジナルデザインです。CHAGE and ASKA、CHAGE、ASKA、MULTI MAXおよび各作品名等は、アーティスト・作品を識別するために使用しています。本アプリは公式企画・公認サービスではありません。MY COLLECTIONのデータは利用中のブラウザ内に保存され、別端末とは自動同期されません。大切なデータはJSONバックアップを保存してください。</p>
+      <p>本アプリが生成するイベント名・公演内容・開催情報・セットリストは、すべて架空のものです。楽曲ライブラリは個人保有の音楽カタログ情報を整理した拡張データであり、公式ディスコグラフィーの完全収録を保証するものではありません。別バージョンやインストゥルメンタル曲を含み、カラオケ音源は除外しています。ポスターはブラウザ内のSVG描画で作成するオリジナルデザインです。CHAGE and ASKA、CHAGE、ASKA、MULTI MAXおよび各作品名等は、アーティスト・作品を識別するために使用しています。本アプリは公式企画・公認サービスではありません。MY COLLECTIONのデータは利用中のブラウザ内に保存され、別端末とは自動同期されません。大切なデータはJSONバックアップを保存してください。</p>
     </section>
   </main>
 
-  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v0.5.1</b></span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v0.6.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>

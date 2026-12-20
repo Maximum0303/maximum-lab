@@ -194,6 +194,7 @@
       style: $("setlist-style").value,
       genre: $("setlist-genre").value,
       arrangement: $("setlist-arrangement").value,
+      includeInstrumentals: $("setlist-include-instrumentals").checked,
       encoreCount: Number($("encore-count").value)
     };
   }
@@ -214,9 +215,11 @@
       row.appendChild(copy);
       const tags = document.createElement("span");
       tags.className = "song-tags";
-      const genreText = `${song.genreLabel || "ジャンル未確認"}${song.genreStatus === "user" ? " · 調整済" : " · 仮"}`;
+      const genreStatusLabel = song.genreStatus === "user" ? "調整済" : (song.genreStatus === "unverified" ? "未確認" : "仮");
+      const genreText = `${song.genreLabel || "ジャンル未確認"} · ${genreStatusLabel}`;
       addTextElement(tags, "span", `genre-pill genre-${song.genre || "unknown"}`, genreText);
-      addTextElement(tags, "span", `energy-pill energy-${song.energy}`, ({ high: "アップテンポ", mid: "ミドル", ballad: "スロー" })[song.energy] || "曲調未設定");
+      addTextElement(tags, "span", `energy-pill energy-${song.energy}`, ({ high: "アップテンポ", mid: "ミドル", ballad: "スロー", unknown: "曲調未確認" })[song.energy] || "曲調未確認");
+      if (song.isInstrumental) addTextElement(tags, "span", "energy-pill", "インスト");
       row.appendChild(tags);
       container.appendChild(row);
     });
@@ -236,8 +239,10 @@
       $("setlist-disclaimer").textContent = event.setlistError || "セットリストを生成してください。";
       return;
     }
-    const counts = library.getCountByArtist();
-    $("song-library-count").textContent = `${library.songs.length} TRACKS / ${Object.keys(counts).length} CATALOGUES`;
+    const playableCount = typeof library.getPlayableCount === "function" ? library.getPlayableCount() : library.songs.length;
+    const instrumentalCount = typeof library.getInstrumentalCount === "function" ? library.getInstrumentalCount() : library.songs.length - playableCount;
+    const uniqueCount = typeof library.getUniqueCompositionCount === "function" ? library.getUniqueCompositionCount() : library.songs.length;
+    $("song-library-count").textContent = `${library.songs.length} RECORDS / ${uniqueCount} SONGS / ${instrumentalCount} INST`;
     $("setlist-summary").textContent = `全${setlist.trackCount}曲 / 本編${setlist.mainCount}曲 + アンコール${setlist.encoreCount}曲`;
     $("setlist-duration").textContent = `約${setlist.estimatedShowLabel}`;
     $("setlist-duration-note").textContent = `楽曲分 約${setlist.estimatedSongMinutes}分 + MC・転換 約${setlist.mcAndTransitionMinutes}分`;
@@ -247,7 +252,8 @@
     renderTrackList("setlist-encore-list", setlist.encore, setlist.mainCount + 1);
     const genreNote = setlist.genre && setlist.genre !== "all" ? `ジャンル：${setlist.genreLabel}。` : "ジャンル指定なし。";
     const arrangementNote = setlist.arrangement && setlist.arrangement !== "all" ? `編成：${setlist.arrangementLabel}。` : "";
-    $("setlist-disclaimer").textContent = `${setlist.artistScope} / ${setlist.styleLabel}。${genreNote}${arrangementNote}${setlist.durationNote} ジャンルは初期仮分類を含みます。必要に応じて下のSONG TAG EDITORで修正できます。楽曲ライブラリは初期収録の抜粋で、全曲網羅ではありません。${setlist.disclaimer}`;
+    const instrumentalNote = setlist.includeInstrumentals ? "インスト曲を候補に含めています。" : "インスト曲は通常選曲から除外しています。";
+    $("setlist-disclaimer").textContent = `${setlist.artistScope} / ${setlist.styleLabel}。${genreNote}${arrangementNote}${setlist.durationNote} ${instrumentalNote}追加曲のジャンル・曲調・編成は未確認が多いため、下のSONG TAG EDITORで確認・修正できます。収録データは個人保有カタログを基に整理したもので、公式ディスコグラフィーの完全収録を保証しません。${setlist.disclaimer}`;
   }
 
   function regenerateSetlist() {
@@ -298,7 +304,8 @@
       return select;
     };
     list.replaceChildren();
-    filtered.forEach((song) => {
+    const visibleSongs = filtered.slice(0, 140);
+    visibleSongs.forEach((song) => {
       const row = document.createElement("div");
       row.className = "song-meta-row";
       const info = document.createElement("div");
@@ -318,7 +325,14 @@
       row.append(info, selects, reset);
       list.appendChild(row);
     });
-    $("song-meta-count").textContent = `${filtered.length} / ${songs.length} TRACKS · ${window.CASongMetadata.getOverrideCount()} CUSTOMIZED`;
+    const instrumentalCount = songs.filter((song) => song.isInstrumental).length;
+    const remaining = Math.max(0, filtered.length - visibleSongs.length);
+    const showingNote = remaining ? ` · FIRST ${visibleSongs.length} SHOWN — SEARCH TO NARROW` : "";
+    $("song-meta-count").textContent = `${filtered.length} MATCHES / ${songs.length} RECORDS · ${window.CA_EVENT_SONGS.getUniqueCompositionCount()} SONGS · ${instrumentalCount} INSTRUMENTAL · ${window.CASongMetadata.getOverrideCount()} CUSTOMIZED${showingNote}`;
+    const instrumentals = window.CA_EVENT_SONGS.getInstrumentalCount();
+    const uniqueCount = window.CA_EVENT_SONGS.getUniqueCompositionCount();
+    const libraryBadge = $("song-library-count");
+    if (libraryBadge) libraryBadge.textContent = `${songs.length} RECORDS / ${uniqueCount} SONGS / ${instrumentals} INST`;
   }
 
   function handleSongMetadataChange(event) {

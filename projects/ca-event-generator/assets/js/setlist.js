@@ -1,9 +1,13 @@
-/* C&A EVENT GENERATOR — setlist engine v0.5.1 */
+/* C&A EVENT GENERATOR — setlist engine v0.6.0 */
 (function () {
   "use strict";
 
   const library = window.CA_EVENT_SONGS;
   const ARTISTS = ["ca", "chage", "aska", "multimax"];
+
+  function selectionKey(song) {
+    return song.compositionKey || song.id;
+  }
 
   function shuffle(items) {
     const result = [...items];
@@ -33,8 +37,8 @@
     return base * (multipliers[tier] || 1) * (multipliers[energy] || 1) * genreFactor * roleBoost;
   }
 
-  function weightedPick(items, style, excludedIds = new Set()) {
-    const candidates = items.filter((song) => !excludedIds.has(song.id));
+  function weightedPick(items, style, excludedKeys = new Set()) {
+    const candidates = items.filter((song) => !excludedKeys.has(selectionKey(song)));
     if (!candidates.length) return null;
     const weights = candidates.map((song) => Math.max(0.05, styleWeight(song, style)));
     const total = weights.reduce((sum, weight) => sum + weight, 0);
@@ -46,35 +50,35 @@
     return candidates[candidates.length - 1];
   }
 
-  function draw(items, count, style, excludedIds = new Set()) {
+  function draw(items, count, style, excludedKeys = new Set()) {
     const picked = [];
-    const used = new Set(excludedIds);
+    const used = new Set(excludedKeys);
     for (let i = 0; i < count; i += 1) {
       const song = weightedPick(items, style, used);
       if (!song) break;
       picked.push(song);
-      used.add(song.id);
+      used.add(selectionKey(song));
     }
     return picked;
   }
 
   // For ALL STARS, take turns across the artists that actually have matching songs.
   // This avoids under-filling when one artist has fewer tracks in a filtered genre.
-  function drawForArtists(pool, total, style, excludedIds = new Set()) {
+  function drawForArtists(pool, total, style, excludedKeys = new Set()) {
     const keys = shuffle(ARTISTS.filter((key) => pool.some((song) => song.artist === key)));
     if (!keys.length || total <= 0) return [];
     const picked = [];
-    const used = new Set(excludedIds);
+    const used = new Set(excludedKeys);
     let safety = 0;
     while (picked.length < total && safety < total * keys.length * 3) {
       let addedThisRound = false;
       for (const key of keys) {
         if (picked.length >= total) break;
-        const group = pool.filter((song) => song.artist === key && !used.has(song.id));
+        const group = pool.filter((song) => song.artist === key && !used.has(selectionKey(song)));
         const song = weightedPick(group, style, used);
         if (!song) continue;
         picked.push(song);
-        used.add(song.id);
+        used.add(selectionKey(song));
         addedThisRound = true;
       }
       if (!addedThisRound) break;
@@ -122,19 +126,21 @@
     const allSongsPool = getPool(event);
     let pool = allSongsPool;
 
+    if (!options.includeInstrumentals) pool = pool.filter((song) => !song.isInstrumental);
     if (genre !== "all") pool = pool.filter((song) => song.genre === genre);
     if (arrangement !== "all") pool = pool.filter((song) => song.arrangement === arrangement);
     if (style === "ballads") pool = pool.filter((song) => song.genre === "ballad");
     if (style === "upbeat") pool = pool.filter((song) => song.energy === "high");
     if (style === "midtempo") pool = pool.filter((song) => song.energy === "mid");
 
-    if (pool.length < count) {
+    const availableCompositions = new Set(pool.map(selectionKey)).size;
+    if (availableCompositions < count) {
       const conditions = [];
       if (genre !== "all") conditions.push(`ジャンル「${genreLabel(genre)}」`);
       if (arrangement !== "all") conditions.push(`編成「${(window.CASongMetadata?.arrangements || {})[arrangement] || arrangement}」`);
       if (["ballads", "upbeat", "midtempo"].includes(style)) conditions.push(({ ballads: "バラード中心", upbeat: "アップテンポ中心", midtempo: "ミドルテンポ中心" })[style]);
       const description = conditions.length ? conditions.join("・") : "選択条件";
-      throw new Error(`${description}に一致する曲は${pool.length}曲です。${count}曲のセットリストを作るには、曲数を減らすか条件を緩めてください。条件に合わない曲を自動で混ぜることはしません。`);
+      throw new Error(`${description}に一致する重複を除いた楽曲は${availableCompositions}曲です。${count}曲のセットリストを作るには、曲数を減らすか条件を緩めてください。別バージョンや同じ曲の重複で曲数を水増しすることはしません。`);
     }
 
     const mainCount = count - encoreCount;
@@ -143,20 +149,21 @@
 
     if (event.artistKey === "allstars") {
       mainSelection = drawForArtists(pool, mainCount, style);
-      const used = new Set(mainSelection.map((song) => song.id));
+      const used = new Set(mainSelection.map(selectionKey));
       const encorePool = pool.filter((song) => song.roles.includes("encore") || song.tier === "signature");
       encoreSelection = drawForArtists(encorePool, encoreCount, style, used);
       if (encoreSelection.length < encoreCount) {
-        const allUnused = pool.filter((song) => !used.has(song.id) && !encoreSelection.some((picked) => picked.id === song.id));
-        encoreSelection = encoreSelection.concat(drawForArtists(allUnused, encoreCount - encoreSelection.length, style, new Set([...used, ...encoreSelection.map((song) => song.id)])));
+        const encoreKeys = new Set(encoreSelection.map(selectionKey));
+        const allUnused = pool.filter((song) => !used.has(selectionKey(song)) && !encoreKeys.has(selectionKey(song)));
+        encoreSelection = encoreSelection.concat(drawForArtists(allUnused, encoreCount - encoreSelection.length, style, new Set([...used, ...encoreKeys])));
       }
     } else {
       mainSelection = draw(pool, mainCount, style);
-      const used = new Set(mainSelection.map((song) => song.id));
+      const used = new Set(mainSelection.map(selectionKey));
       const encorePool = pool.filter((song) => song.roles.includes("encore") || song.tier === "signature");
       encoreSelection = draw(encorePool, encoreCount, style, used);
       if (encoreSelection.length < encoreCount) {
-        encoreSelection = encoreSelection.concat(draw(pool, encoreCount - encoreSelection.length, style, new Set([...used, ...encoreSelection.map((song) => song.id)])));
+        encoreSelection = encoreSelection.concat(draw(pool, encoreCount - encoreSelection.length, style, new Set([...used, ...encoreSelection.map(selectionKey)])));
       }
     }
 
@@ -186,14 +193,16 @@
       trackCount: allSongs.length,
       mainCount: mainSet.length,
       encoreCount: encore.length,
-      poolCount: pool.length,
+      poolCount: availableCompositions,
+      trackRecordCount: pool.length,
+      includeInstrumentals: Boolean(options.includeInstrumentals),
       mainSet,
       encore,
       estimatedSongMinutes,
       mcAndTransitionMinutes,
       estimatedShowMinutes,
       estimatedShowLabel: formatDuration(estimatedShowMinutes),
-      durationNote: "曲ごとの実測時間ではなく、旧版の曲調別の目安時間とMC・転換時間から算出した概算です。",
+      durationNote: "曲ごとの実測時間ではなく、曲データに設定した目安時間とMC・転換時間から算出した概算です。",
       disclaimer: "セットリストは遊びのために自動構成した架空の一例です。実際の公演内容・演奏実績・予定を示すものではありません。"
     };
   }

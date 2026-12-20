@@ -1,4 +1,4 @@
-/* C&A EVENT GENERATOR — editable song metadata v0.5.1 */
+/* C&A EVENT GENERATOR — editable song metadata v0.6.0 */
 (function () {
   "use strict";
 
@@ -28,7 +28,8 @@
   const ENERGY = {
     high: "アップテンポ",
     mid: "ミドルテンポ",
-    ballad: "スロー／落ち着いた曲"
+    ballad: "スロー／落ち着いた曲",
+    unknown: "未確認"
   };
 
   function readOverrides() {
@@ -49,7 +50,7 @@
     merged.genreLabel = GENRES[merged.genre] || GENRES.unknown;
     merged.energyLabel = ENERGY[merged.energy] || "未設定";
     merged.arrangementLabel = ARRANGEMENTS[merged.arrangement] || ARRANGEMENTS.unknown;
-    merged.genreStatus = patch.genre ? "user" : "provisional";
+    merged.genreStatus = patch.genre ? "user" : (merged.genre === "unknown" ? "unverified" : "provisional");
     return merged;
   }
 
