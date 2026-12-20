@@ -255,7 +255,13 @@
     LIVE_SCRIPT_FIELDS.forEach(([key]) => { if (typeof currentEvent.livePerformance[key] !== "string") currentEvent.livePerformance[key] = LIVE_SCRIPT_DEFAULTS[key]; });
     return currentEvent.livePerformance;
   }
-  function elapsedLabel(minutes) { return `+${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`; }
+  function elapsedLabel(totalSeconds) {
+    const seconds = Math.max(0, Math.round(Number(totalSeconds) || 0));
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const remainder = seconds % 60;
+    return `+${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
+  }
   function buildLiveTimeline() {
     const timeline = $("live-script-timeline"), summary = $("live-script-summary");
     if (!timeline || !summary) return;
@@ -263,8 +269,12 @@
     if (!currentEvent?.setlist) { summary.textContent = "セットリストを生成すると、ここに進行表が表示されます。"; return; }
     const script = ensureLiveScript();
     LIVE_SCRIPT_FIELDS.forEach(([key]) => { const field = $(`live-script-${key}`); if (field && document.activeElement !== field) field.value = script[key]; });
-    const entries = []; let cursor = 0;
-    const add = (kind, title, description, duration) => { const length = Math.max(0, Number(duration) || 0); entries.push({ kind, title, description, start: cursor, end: cursor + length }); cursor += length; };
+    const entries = []; let cursorSeconds = 0;
+    const add = (kind, title, description, durationMinutes) => {
+      const lengthSeconds = Math.max(0, Math.round((Number(durationMinutes) || 0) * 60));
+      entries.push({ kind, title, description, start: cursorSeconds, end: cursorSeconds + lengthSeconds });
+      cursorSeconds += lengthSeconds;
+    };
     const main = currentEvent.setlist.mainSet || [], encore = currentEvent.setlist.encore || [];
     add("stage", "OPENING", script.opening, 2);
     const addSong = (song, index, section) => add("song", `${String(index + 1).padStart(2, "0")}  ${song.title}`, `${section} · ${song.artistLabel || song.artist || ""}`, Number(song.estimatedMinutes) || 4);
@@ -285,7 +295,8 @@
       const detail = document.createElement("p"); detail.textContent = entry.description;
       body.append(heading, detail); li.append(time, body); timeline.appendChild(li);
     });
-    summary.textContent = `進行予定：約${Math.floor(cursor / 60)}時間${cursor % 60}分 ／ 楽曲 ${currentEvent.setlist.trackCount}曲・MC／演出を含む概算`;
+    const totalMinutes = Math.round(cursorSeconds / 60);
+    summary.textContent = `進行予定：約${Math.floor(totalMinutes / 60)}時間${totalMinutes % 60}分 ／ 楽曲 ${currentEvent.setlist.trackCount}曲・MC／演出を含む概算`;
   }
   function syncLiveScriptFields() {
     if (!currentEvent?.setlist) return;
