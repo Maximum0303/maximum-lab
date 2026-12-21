@@ -1,5 +1,5 @@
 {
-  "version": "2.3.0",
+  "version": "2.4.0",
   "catalogue": "clean-cd-album-single",
   "selection_items": 784,
   "recording_references": 1914,
@@ -40,11 +40,9 @@
     "Expanded, collapsible release history covering all versions",
     "Generated-event left dashboard: event identity, date/venue, setlist count, estimated show time, six-song preview, section quick links, save and regenerate actions; sticky on desktop and responsive on smaller screens."
   ],
-  "release_name": "SIMPLE CUE PRESETS",
+  "release_name": "LIVE TIMELINE RENDER FIX",
   "changes": [
-    "Added selectable preset cue phrases for lighting, video, stage movement, and show effects.",
-    "Multiple presets can be selected for each timeline item.",
-    "Added a free-text memo field for custom directions.",
-    "Preserves existing detailed LIGHTING, VIDEO, STAGE, and CUE & NOTES fields and stores simple selections with each cue."
+    "Fixed DOM append order in the live timeline renderer that caused timeline content to disappear after adding simple cue presets.",
+    "Restored rendering of each timeline row, cue preview button, simple preset controls, and detailed production cue editor."
   ]
 }

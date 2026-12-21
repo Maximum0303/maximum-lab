@@ -584,7 +584,10 @@
       simplePanel.append(simpleHeading, simpleHelp, presetWrap, memoLabel);
       body.appendChild(simplePanel);
 
-      panel.append(panelTitle, cueGrid); body.append(panel, li); timeline.appendChild(li);
+      panel.append(panelTitle, cueGrid);
+      body.appendChild(panel);
+      li.append(time, body);
+      timeline.appendChild(li);
     });
     const totalMinutes = Math.round(cursorSeconds / 60);
     const endTime = clockLabel(script.startTime, cursorSeconds);
