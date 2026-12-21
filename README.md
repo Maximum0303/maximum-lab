@@ -32,7 +32,11 @@ CHAGE and ASKA、Chage、ASKA、MULTI MAXをテーマにした、架空のライ
 - SVG／PNG形式のポスター制作
 - イベントコレクション、お気に入り、JSONバックアップ
 - セットリスト案の保存・複製・読み込み・2案比較
-- 開演時刻から各曲の開始・終了、終演予定までの本格タイムテーブル作成／編集／コピー\n- 曲ごとの照明・映像・ステージ・スタッフ向けキュー指示の記録\n- アンコールなしのセットリスト構成とオープニング／エンディングフィルム設定\n- 舞台配置マップ、スタッフ担当、ステージ転換メモの管理\n- ステージ・照明・スクリーン演出のビジュアルプレビュー
+- 開演時刻から各曲の開始・終了、終演予定までの本格タイムテーブル作成／編集／コピー
+- 曲ごとの照明・映像・ステージ・スタッフ向けキュー指示の記録
+- アンコールなしのセットリスト構成とオープニング／エンディングフィルム設定
+- 舞台配置マップ、スタッフ担当、ステージ転換メモの管理
+- ステージ・照明・スクリーン演出のビジュアルプレビュー
 - 開演から終演までのキュー再生、前後移動・一時停止・再開に対応したSHOW MODE
 - 生成後の左側イベントダッシュボード（概要・曲数・曲目プレビュー・主要操作）
 - 楽曲タグ（ジャンル・曲調・編成）の確認・編集
@@ -41,11 +45,27 @@ CHAGE and ASKA、Chage、ASKA、MULTI MAXをテーマにした、架空のライ
 
 楽曲カタログは784曲の選曲項目と1,914件の収録履歴で構成されています。これは提供された個人カタログを整理したもので、公式ディスコグラフィーの完全収録を保証するものではありません。分類には選曲補助用の仮分類が含まれます。詳細は [C&A EVENT GENERATOR の README](./projects/ca-event-generator/README.md) と [参照元・収録方針](./projects/ca-event-generator/SOURCES.md) を確認してください。
 
+### 03. CHAGE and ASKA Times
+
+CHAGE and ASKAを題材にした、架空のニュースやIFストーリーを新聞形式で作成できるファンメイドのジェネレーターです。
+
+- [CHAGE and ASKA Times を開く](./projects/chage-and-aska-times.html)
+- 300本の創作記事データを収録
+- ジャンルを選んで記事を生成（音楽・作品／ライブ／Chage／ASKA／MULTI MAX／珍事件・IF）
+- 発行日や紙面の種類を設定
+- 新聞形式の紙面プレビュー
+- 本文コピー、印刷・PDF保存に対応
+- 非公式のファン創作であること、権利物・素材利用に関する注意事項を明記
+
+**Current version:** Ver.1.4.0
+
+本ツールはファンによる非公式の創作物です。実在のニュース、公式発表、本人や関係者の発言・行動を伝えるものではありません。CHAGE and ASKAおよび関連名称・素材の権利は各権利者に帰属します。
+
 ---
 
 ## Repository structure
 
-新しいプロジェクトは、原則として `projects/プロジェクト名/` に配置します。
+新しいプロジェクトは、原則として `projects/プロジェクト名/` に配置します。単体HTMLで構成するプロジェクトは、`projects/` 直下に配置する場合があります。
 
 ```text
 maximum-lab/
@@ -56,14 +76,15 @@ maximum-lab/
     ├── chage-aska-3d-logo/
     │   ├── index.html
     │   └── models/
-    └── ca-event-generator/
-        ├── index.html
-        ├── data/
-        ├── assets/
-        └── ...
+    ├── ca-event-generator/
+    │   ├── index.html
+    │   ├── data/
+    │   ├── assets/
+    │   └── ...
+    └── chage-and-aska-times.html
 ```
 
-各プロジェクトは、可能な限り独立したフォルダ内で管理します。プロジェクト固有の説明や更新履歴は、それぞれのフォルダ内のREADMEに記載します。
+各プロジェクトは、可能な限り独立したフォルダまたはファイルで管理します。プロジェクト固有の説明や更新履歴は、それぞれのフォルダ内のREADME、またはツール内の案内に記載します。
 
 ---
 
@@ -95,12 +116,14 @@ maximum-lab/
 
 © Maximum Lab
 
+---
 
-## v2.6.0 — Cue Preview Feedback
+## C&A EVENT GENERATOR — Recent updates
+
+### v2.6.0 — Cue Preview Feedback
 
 PREVIEW THIS CUEを押した際、演出指示が未入力でも現在の基本ステージ配置・照明・スクリーン設定でプレビューを実行し、未設定であることを画面上に明示。指定済みの照明・映像・ステージ・合図項目も反映内容をフィードバック表示。
 
-
-## v2.6.0 — Setlist Visibility & Release History Fix
+### v2.6.0 — Setlist Visibility & Release History Fix
 
 MAIN SET／ENCOREを常時表示し、更新履歴をv0.1.0からv2.6.0まで補完。
