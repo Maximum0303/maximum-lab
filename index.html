@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#081426">
 <title>MAXIMUM LAB｜音楽をもっと深く、もっと楽しく。</title>
-<meta name="description" content="CHAGE and ASKAを中心とした音楽アーカイブ、クイズ、楽曲探索、そして実験的なデジタル作品を集めたMaximum Lab。">
+<meta name="description" content="CHAGE and ASKAの音楽アーカイブやクイズ、楽曲探索、foobar2000向けプラグイン、実験的なデジタル作品を集めたMaximum Lab。">
 <style>
 :root{
  --bg:#071326;--bg2:#0a1c35;--panel:#102642;--panel2:#0c203a;--line:#244467;
@@ -69,7 +69,7 @@ footer{border-top:1px solid #203b58;padding:25px 0 32px;color:#8fa5bd;font-size:
 <header>
  <div class="container nav">
   <a class="logo" href="#top">MAXIMUM <span>LAB</span></a>
-  <nav class="navlinks" id="navlinks"><a href="#projects">C&amp;A PROJECTS</a><a href="#archives">C&amp;A ARCHIVES</a><a href="#experiments">LAB EXPERIMENTS</a><a href="#about">ABOUT</a></nav>
+  <nav class="navlinks" id="navlinks"><a href="#projects">C&amp;A PROJECTS</a><a href="#archives">C&amp;A ARCHIVES</a><a href="#experiments">LAB EXPERIMENTS</a><a href="#software">SOFTWARE</a><a href="#about">ABOUT</a></nav>
   <button class="menu" id="menu" aria-label="メニューを開く">MENU</button>
  </div>
 </header>
@@ -133,9 +133,32 @@ footer{border-top:1px solid #203b58;padding:25px 0 32px;color:#8fa5bd;font-size:
   <p class="section-desc" style="margin-top:14px">※ WikiはMirahezeで独立して運営しています。GitHubへの移設はせず、Maximum Labから公式の入口として案内します。</p>
  </div>
 </section>
+<section id="software">
+ <div class="container">
+  <div class="section-head"><div><div class="section-kicker">03 / SOFTWARE DEVELOPMENT</div><h2>SOFTWARE &amp; COMPONENTS</h2><p class="section-desc">foobar2000向けに開発しているオリジナルコンポーネント。音質補正、ラウドネス制御、NowPlaying投稿支援の3つのツールを紹介します。</p></div></div>
+  <div class="grid">
+   <a class="card" href="https://github.com/Maximum0303/foo_sonic_refiner" target="_blank" rel="noopener">
+    <div class="card-top"><div class="icon">◈</div><span class="status live">公開中 · v1.3.0</span></div>
+    <h3>Sonic Refiner</h3><div class="en">ADAPTIVE AUDIO ENHANCEMENT DSP</div>
+    <p>音色や音場をリアルタイムに調整する、foobar2000向け音響補正DSP。多彩なプリセットや適応型処理、ヘッドホン向けCrossfeedなどを搭載。</p><div class="more">GitHubで詳細を見る</div>
+   </a>
+   <a class="card" href="https://github.com/Maximum0303/foo_r128_normalizer" target="_blank" rel="noopener">
+    <div class="card-top"><div class="icon">◉</div><span class="status live">公開中 · v1.14.0</span></div>
+    <h3>R128 Real-time Loudness Normalizer</h3><div class="en">REAL-TIME LOUDNESS NORMALIZATION</div>
+    <p>再生中のラウドネスをリアルタイムに正規化。複数の処理モードやプリセット、True Peak保護、再生状況を確認できるモニターを備えています。</p><div class="more">GitHubで詳細を見る</div>
+   </a>
+   <a class="card" href="https://github.com/Maximum0303/foo_nowplaying_copy" target="_blank" rel="noopener">
+    <div class="card-top"><div class="icon">♫</div><span class="status live">公開中 · v1.3.0</span></div>
+    <h3>NowPlaying Copy &amp; Artwork</h3><div class="en">NOWPLAYING POST &amp; ARTWORK TOOL</div>
+    <p>再生中の楽曲情報から投稿文やアートワーク画像を作成。テンプレート、画像最適化、投稿履歴、Xへの投稿補助などに対応。</p><div class="more">GitHubで詳細を見る</div>
+   </a>
+  </div>
+  <p class="section-desc" style="margin-top:14px">※ いずれもfoobar2000向けの非公式・第三者製コンポーネントです。ダウンロード、対応環境、詳しい機能や更新履歴は各GitHubリポジトリをご確認ください。</p>
+ </div>
+</section>
 <section class="lab" id="experiments">
  <div class="container">
-  <div class="section-head"><div><div class="section-kicker">03 / PLAYGROUND</div><h2>LAB EXPERIMENTS</h2><p class="section-desc">C&amp;Aに限らず、思いついたアイデアを小さなツールや作品にして試す場所。</p></div></div>
+  <div class="section-head"><div><div class="section-kicker">04 / PLAYGROUND</div><h2>LAB EXPERIMENTS</h2><p class="section-desc">C&amp;Aに限らず、思いついたアイデアを小さなツールや作品にして試す場所。</p></div></div>
   <div class="lab-panel">
    <div><div class="eyebrow">IDEAS INTO SOMETHING REAL</div><h3>小さなアイデアから、<br>新しい楽しみを。</h3><p>ミニゲーム、便利ツール、音楽関連の実験、デザイン作品などを少しずつ追加していきます。完成品だけでなく、試験公開中のプロトタイプも紹介します。</p></div>
    <div class="lab-list"><div class="lab-item"><b>TOOLS</b>便利な小さなツール</div><div class="lab-item"><b>MINI GAMES</b>遊べる実験作品</div><div class="lab-item"><b>MUSIC</b>音楽関連の試み</div><div class="lab-item"><b>CREATIVE</b>デザイン・創作</div></div>
@@ -144,7 +167,7 @@ footer{border-top:1px solid #203b58;padding:25px 0 32px;color:#8fa5bd;font-size:
 </section>
 <section id="about">
  <div class="container">
-  <div class="section-head"><div><div class="section-kicker">04 / ABOUT</div><h2>ABOUT MAXIMUM LAB</h2></div></div>
+  <div class="section-head"><div><div class="section-kicker">05 / ABOUT</div><h2>ABOUT MAXIMUM LAB</h2></div></div>
   <div class="about">
    <div class="about-box">Maximum Labは、音楽への興味や「こんなものがあったら面白い」という発想を、Webコンテンツやデジタル作品として形にしていく個人プロジェクトです。中心にあるのはCHAGE and ASKA。そこから広がる音楽の記録や遊び、そしてジャンルにとらわれない実験を発信します。</div>
    <div class="values"><div class="value"><i>01</i><div><b>ARCHIVE</b><small>大切な記録を整理し、未来へ残す。</small></div></div><div class="value"><i>02</i><div><b>DISCOVER</b><small>音楽の新しいつながりや発見を楽しむ。</small></div></div><div class="value"><i>03</i><div><b>EXPERIMENT</b><small>アイデアを試し、少しずつ形にする。</small></div></div></div>
