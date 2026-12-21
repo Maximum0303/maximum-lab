@@ -186,17 +186,30 @@
   }
 
   function createTourStops(scale, startDate, timePlan, requestedCount = 8) {
-    const pool = shuffle(venues[scale] || venues.hall);
+    const prefectureOrder = [
+      "北海道", "青森県", "岩手県", "秋田県", "宮城県", "山形県", "福島県",
+      "新潟県", "富山県", "石川県", "福井県", "長野県", "群馬県", "栃木県",
+      "茨城県", "埼玉県", "千葉県", "東京都", "神奈川県", "山梨県", "静岡県",
+      "愛知県", "岐阜県", "三重県", "滋賀県", "京都府", "大阪府", "兵庫県",
+      "奈良県", "和歌山県", "鳥取県", "島根県", "岡山県", "広島県", "山口県",
+      "香川県", "徳島県", "愛媛県", "高知県", "福岡県", "佐賀県", "長崎県",
+      "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"
+    ];
+    const rank = (prefecture) => {
+      const index = prefectureOrder.indexOf(prefecture);
+      return index < 0 ? prefectureOrder.length : index;
+    };
+    const pool = [...(venues[scale] || venues.hall)].sort((a, b) =>
+      rank(a.prefecture) - rank(b.prefecture) ||
+      a.city.localeCompare(b.city, "ja") ||
+      a.name.localeCompare(b.name, "ja")
+    );
     const count = Math.max(1, Math.min(20, Number(requestedCount) || 8));
-    const selected = pool.slice(0, Math.min(count, pool.length));
-    // For longer tours, cycle through the nationwide venue pool while avoiding adjacent repeats.
+    const selected = [];
+    // Fill in geographic order. If more stops are requested than distinct venues,
+    // repeat the route in the same order rather than shuffling destinations.
     while (selected.length < count) {
-      const remaining = shuffle(pool.filter((venue) => {
-        const previous = selected[selected.length - 1];
-        return !previous || venue.name !== previous.name;
-      }));
-      if (!remaining.length) break;
-      selected.push(remaining[0]);
+      selected.push(...pool.slice(0, count - selected.length));
     }
     const interval = randomInt(5, 9);
     return selected.map((venue, index) => {

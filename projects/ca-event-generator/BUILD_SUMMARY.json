@@ -1,5 +1,5 @@
 {
-  "version": "2.7.0",
+  "version": "2.7.1",
   "catalogue": "clean-cd-album-single",
   "selection_items": 784,
   "recording_references": 1914,
@@ -40,11 +40,10 @@
     "Expanded, collapsible release history covering all versions",
     "Generated-event left dashboard: event identity, date/venue, setlist count, estimated show time, six-song preview, section quick links, save and regenerate actions; sticky on desktop and responsive on smaller screens."
   ],
-  "release_name": "VENUE DATABASE & LONG TOUR SUPPORT",
+  "release_name": "GEOGRAPHIC TOUR ROUTING",
   "changes": [
-    "Expanded Japanese venue data across live houses, halls, arenas, domes, and outdoor venues.",
-    "Added selectable tour lengths: 4, 8, 12, or 20 performances.",
-    "Tour schedules now generate the requested number of stops with 5–9 day intervals and dates.",
-    "Tour stop count is stored in generation options for collection and JSON backup persistence."
+    "Changed tour venue ordering from random selection to a consistent north-to-south geographic route.",
+    "Tour dates follow the displayed venue order, moving from Hokkaido and Tohoku through Kanto, Chubu, Kansai, Chugoku/Shikoku, Kyushu, and Okinawa.",
+    "Preserved the selectable 4, 8, 12, and 20 performance tour lengths."
   ]
 }
