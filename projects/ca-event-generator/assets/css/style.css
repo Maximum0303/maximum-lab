@@ -875,7 +875,7 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
 @media(max-width:640px) { .simple-cue-presets { grid-template-columns:1fr; } }
 
 
-/* v2.5.0 — setlist-first interface */
+/* v2.5.0 — setlist-first interface (retained in v2.6.1) */
 .setlist-section { margin-top: 22px; }
 .setlist-heading-row { margin-bottom: 18px; }
 .setlist-heading-row h3 { font-size: 23px; }
