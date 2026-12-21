@@ -858,3 +858,18 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
     font-size: 12px;
   }
 }
+
+
+/* v2.3.0 — simple production cue presets */
+.simple-cue-panel { margin:10px 0 12px; padding:12px; border:1px solid rgba(179,198,222,.2); border-radius:5px; background:rgba(255,255,255,.025); }
+.simple-cue-panel > strong { display:block; color:var(--gold); font-size:12px; }
+.simple-cue-help { margin:4px 0 10px; color:var(--muted); font-size:10px; }
+.simple-cue-presets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.simple-cue-group { min-width:0; margin:0; padding:8px; border:1px solid rgba(179,198,222,.15); border-radius:4px; }
+.simple-cue-group legend { padding:0 5px; color:var(--muted); font-size:10px; }
+.simple-cue-choice { display:flex; align-items:flex-start; gap:7px; margin:5px 0; color:var(--text); font-size:11px; line-height:1.45; cursor:pointer; }
+.simple-cue-choice input { margin:2px 0 0; accent-color:var(--gold); flex:0 0 auto; }
+.simple-cue-memo { display:block; margin-top:10px; }
+.simple-cue-memo > span { display:block; margin-bottom:5px; color:var(--muted); font-size:10px; }
+.simple-cue-memo textarea { width:100%; box-sizing:border-box; }
+@media(max-width:640px) { .simple-cue-presets { grid-template-columns:1fr; } }

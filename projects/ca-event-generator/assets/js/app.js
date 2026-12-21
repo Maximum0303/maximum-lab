@@ -499,7 +499,92 @@
         });
         wrap.append(caption, input); cueGrid.appendChild(wrap);
       });
-      panel.append(panelTitle, cueGrid); body.appendChild(panel); li.append(time, body); timeline.appendChild(li);
+      panel.append(panelTitle, cueGrid);
+
+      const simplePanel = document.createElement("div");
+      simplePanel.className = "simple-cue-panel";
+      const simpleHeading = document.createElement("strong");
+      simpleHeading.textContent = "かんたん演出設定";
+      const simpleHelp = document.createElement("p");
+      simpleHelp.className = "simple-cue-help";
+      simpleHelp.textContent = "定型文を複数選択できます。自由入力も組み合わせられます。";
+      const presetGroups = [
+        ["照明", [
+          ["light-red", "情熱的な赤い照明"],
+          ["light-blue", "青い照明で幻想的に"],
+          ["light-purple", "紫の照明でドラマチックに"],
+          ["light-gold", "金色の照明で華やかに"],
+          ["light-white", "白いスポットライトを中心に"],
+          ["light-dark", "暗転からスポットライトで始める"]
+        ]],
+        ["映像", [
+          ["video-title", "スクリーンに曲名を表示"],
+          ["video-live", "ライブ映像をスクリーンに表示"],
+          ["video-fire", "炎をイメージした映像"],
+          ["video-stars", "星空・光粒の映像"],
+          ["video-none", "スクリーンは暗転"]
+        ]],
+        ["ステージ", [
+          ["stage-front", "サビでメンバー全員が前方へ"],
+          ["stage-center", "メンバーが中央に集合"],
+          ["stage-wide", "ステージ左右に広がる"],
+          ["stage-stay", "基本位置のまま演奏"]
+        ]],
+        ["盛り上げ・演出", [
+          ["effect-call", "客席とのコール＆レスポンス"],
+          ["effect-confetti", "曲の終盤で紙吹雪"],
+          ["effect-laser", "サビでレーザー演出"],
+          ["effect-finale", "曲の最後に照明を一斉点灯"]
+        ]]
+      ];
+      const savedIds = Array.isArray(cue.templateIds) ? cue.templateIds : [];
+      const presetWrap = document.createElement("div");
+      presetWrap.className = "simple-cue-presets";
+      presetGroups.forEach(([groupName, choices]) => {
+        const group = document.createElement("fieldset");
+        group.className = "simple-cue-group";
+        const legend = document.createElement("legend");
+        legend.textContent = groupName;
+        group.appendChild(legend);
+        choices.forEach(([id, label]) => {
+          const choice = document.createElement("label");
+          choice.className = "simple-cue-choice";
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = savedIds.includes(id);
+          checkbox.addEventListener("change", () => {
+            if (!script.productionCues[entry.cueKey]) script.productionCues[entry.cueKey] = {};
+            const ids = new Set(Array.isArray(script.productionCues[entry.cueKey].templateIds) ? script.productionCues[entry.cueKey].templateIds : []);
+            if (checkbox.checked) ids.add(id); else ids.delete(id);
+            script.productionCues[entry.cueKey].templateIds = [...ids];
+            updateFavoriteButton();
+          });
+          const span = document.createElement("span");
+          span.textContent = label;
+          choice.append(checkbox, span);
+          group.appendChild(choice);
+        });
+        presetWrap.appendChild(group);
+      });
+      const memoLabel = document.createElement("label");
+      memoLabel.className = "simple-cue-memo";
+      const memoCaption = document.createElement("span");
+      memoCaption.textContent = "自由入力・追加メモ";
+      const memo = document.createElement("textarea");
+      memo.rows = 2;
+      memo.maxLength = 800;
+      memo.placeholder = "例：サビでメンバー全員が前方へ。最後は全員でポーズ。";
+      memo.value = typeof cue.simpleMemo === "string" ? cue.simpleMemo : "";
+      memo.addEventListener("input", () => {
+        if (!script.productionCues[entry.cueKey]) script.productionCues[entry.cueKey] = {};
+        script.productionCues[entry.cueKey].simpleMemo = memo.value.slice(0, 800);
+        updateFavoriteButton();
+      });
+      memoLabel.append(memoCaption, memo);
+      simplePanel.append(simpleHeading, simpleHelp, presetWrap, memoLabel);
+      body.appendChild(simplePanel);
+
+      panel.append(panelTitle, cueGrid); body.append(panel, li); timeline.appendChild(li);
     });
     const totalMinutes = Math.round(cursorSeconds / 60);
     const endTime = clockLabel(script.startTime, cursorSeconds);

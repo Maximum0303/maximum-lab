@@ -1,5 +1,5 @@
 {
-  "version": "2.2.0",
+  "version": "2.3.0",
   "catalogue": "clean-cd-album-single",
   "selection_items": 784,
   "recording_references": 1914,
@@ -40,9 +40,11 @@
     "Expanded, collapsible release history covering all versions",
     "Generated-event left dashboard: event identity, date/venue, setlist count, estimated show time, six-song preview, section quick links, save and regenerate actions; sticky on desktop and responsive on smaller screens."
   ],
-  "release_name": "LIVE TIMELINE TITLE READABILITY",
+  "release_name": "SIMPLE CUE PRESETS",
   "changes": [
-    "Increased song and item titles in the live performance timeline from 10px to 13px on desktop.",
-    "Set timeline titles to 12px on mobile while keeping secondary descriptions compact."
+    "Added selectable preset cue phrases for lighting, video, stage movement, and show effects.",
+    "Multiple presets can be selected for each timeline item.",
+    "Added a free-text memo field for custom directions.",
+    "Preserves existing detailed LIGHTING, VIDEO, STAGE, and CUE & NOTES fields and stores simple selections with each cue."
   ]
 }
