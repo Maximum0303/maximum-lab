@@ -1177,6 +1177,17 @@
     }
   }
 
+  function downloadEventTicket() {
+    try {
+      if (!currentEvent) throw new Error("先にイベントを生成してください。");
+      const svg = window.CAPosterStudio.renderTicket(currentEvent, getPosterOptions());
+      window.CAPosterStudio.downloadSvg(svg, `CA-Event-Ticket-${safeFilename(currentEvent.title)}.svg`);
+      showFeedback("チケット風デザインをSVG形式で保存しました。※サンプルデザインです。");
+    } catch (error) {
+      showFeedback(error.message || "チケットデザインを保存できませんでした。");
+    }
+  }
+
   function copyPosterPrompt() {
     if (!currentEvent) {
       showFeedback("先にイベントを生成してください。");
@@ -1651,6 +1662,7 @@
   $("download-poster-svg").addEventListener("click", downloadPosterSvg);
   $("download-poster-png").addEventListener("click", downloadPosterPng);
   $("download-event-logo").addEventListener("click", downloadEventLogo);
+  $("download-event-ticket").addEventListener("click", downloadEventTicket);
   $("copy-poster-prompt").addEventListener("click", copyPosterPrompt);
   $("apply-event-edits-button").addEventListener("click", applyEventEdits);
   $("quick-save-button").addEventListener("click", () => $("favorite-button").click());

@@ -1,4 +1,4 @@
-# C&A EVENT GENERATOR — v2.8.0
+# C&A EVENT GENERATOR — v2.9.0
 
 ## v2.6.0 — GENERATED EVENT DASHBOARD
 
@@ -210,6 +210,11 @@ Maximum Lab向けの、CHAGE and ASKA / CHAGE / ASKA / MULTI MAXをテーマに�
 
 MAIN SET／ENCOREの曲一覧をLIVE PRODUCTIONの折りたたみ領域外へ移動し、生成後に常時見えるよう修正。曲名を少し拡大。更新履歴にv1.9.0〜v2.4.0のリリース記録を補完。
 
+
+## v2.9.0 — Tour Visual Identity
+- Expanded Poster Studio exports with an original event ticket-style SVG.
+- Kept poster PNG/SVG and event logo SVG exports; shared style and palette settings apply to the ticket.
+- Ticket artwork is clearly marked as a fictional sample and not a valid admission ticket.
 
 ## v2.8.0 — Randomized National Tour Routing
 

@@ -220,6 +220,40 @@
     </svg>`;
   }
 
+
+  function renderTicket(event, options) {
+    if (!event) throw new Error("イベントを先に生成してください。");
+    const opts = options || {};
+    const style = resolveStyle(event, opts.style || "auto");
+    const c = resolvePalette(event, opts.palette || "auto", style);
+    const w = 1800, h = 760;
+    const profile = event.profile || {};
+    const venue = profile.venue || {};
+    const date = profile.date || "DATE TO BE ANNOUNCED";
+    const place = [venue.name, venue.city, venue.prefecture].filter(Boolean).join(" / ") || "VENUE TO BE ANNOUNCED";
+    const title = esc(event.title || "DREAM EVENT");
+    const artist = esc(event.artistLabel || "C&A PROJECT").toUpperCase();
+    const subtitle = esc(event.subtitle || event.tagline || "SPECIAL LIVE EXPERIENCE");
+    const ticketNo = `ML-${String((event.title || "LIVE").length * 137).padStart(5, "0")}`;
+    return `<svg xmlns="${NS}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="架空イベントのチケット風デザイン">
+      <defs><linearGradient id="ticketBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c.bg1}"/><stop offset="1" stop-color="${c.bg2}"/></linearGradient></defs>
+      <rect width="${w}" height="${h}" rx="30" fill="url(#ticketBg)"/><rect x="22" y="22" width="${w-44}" height="${h-44}" rx="22" fill="none" stroke="${c.accent2}" stroke-width="3" stroke-opacity=".7"/>
+      <path d="M1320 22 V738" stroke="${c.accent2}" stroke-width="3" stroke-dasharray="12 12" opacity=".7"/>
+      <circle cx="1320" cy="22" r="28" fill="#07111c"/><circle cx="1320" cy="738" r="28" fill="#07111c"/>
+      <text x="90" y="120" fill="${c.accent}" font-family="Arial,sans-serif" font-size="30" letter-spacing="9">${artist}</text>
+      <text x="90" y="275" fill="${c.text}" font-family="Arial,'Noto Sans JP',sans-serif" font-size="92" font-weight="800">${title}</text>
+      <text x="94" y="350" fill="${c.accent2}" font-family="Arial,'Noto Sans JP',sans-serif" font-size="34">${subtitle}</text>
+      <text x="94" y="485" fill="${c.text}" font-family="Arial,'Noto Sans JP',sans-serif" font-size="42" font-weight="700">${esc(date)}</text>
+      <text x="94" y="555" fill="${c.muted}" font-family="Arial,'Noto Sans JP',sans-serif" font-size="27">${esc(place.slice(0,70))}</text>
+      <text x="94" y="660" fill="${c.accent}" font-family="monospace" font-size="20" letter-spacing="5">MAXIMUM LAB  /  FICTIONAL TICKET</text>
+      <text x="1400" y="150" fill="${c.accent}" font-family="monospace" font-size="22" letter-spacing="4">ADMIT ONE</text>
+      <text x="1400" y="270" fill="${c.text}" font-family="Arial,sans-serif" font-size="56" font-weight="800">LIVE</text>
+      <text x="1400" y="340" fill="${c.accent2}" font-family="monospace" font-size="22">${ticketNo}</text>
+      <g transform="translate(1400 405)" fill="${c.text}" opacity=".9">${Array.from({length:34},(_,i)=>`<rect x="${i*8}" y="0" width="${i%4===0?5:3}" height="${100-(i%5)*8}"/>`).join("")}</g>
+      <text x="1400" y="560" fill="${c.muted}" font-family="monospace" font-size="17" letter-spacing="3">SAMPLE / NOT VALID</text>
+    </svg>`;
+  }
+
   function buildPrompt(event, options) {
     const opts = options || {};
     const style = resolveStyle(event, opts.style || "auto");
@@ -289,6 +323,7 @@
   window.CAPosterStudio = {
     render,
     renderLogo,
+    renderTicket,
     buildPrompt,
     downloadSvg,
     downloadPng,

@@ -1,5 +1,5 @@
 {
-  "version": "2.8.0",
+  "version": "2.9.0",
   "catalogue": "clean-cd-album-single",
   "selection_items": 784,
   "recording_references": 1914,
@@ -22,7 +22,7 @@
     "SAMPLER／店頭演奏・放送・販促盤": 293
   },
   "note": "One selectable song per distinct composition within artist; album/single recording appearances are attached as recordings. No sampler/store/on-air/promo/karaoke/demo rows are included.",
-  "release": "RANDOMIZED NATIONAL TOUR ROUTING",
+  "release": "TOUR VISUAL IDENTITY",
   "features": [
     "Setlist archive: save, load, duplicate, compare up to 20 versions",
     "Live performance timeline with editable opening, MC, encore and closing script",
@@ -39,7 +39,8 @@
     "Larger setlist song titles for improved readability",
     "Expanded, collapsible release history covering all versions",
     "Generated-event left dashboard: event identity, date/venue, setlist count, estimated show time, six-song preview, section quick links, save and regenerate actions; sticky on desktop and responsive on smaller screens.",
-    "National tour routing: shuffle regional blocks and shuffle venues within each region; keep each region contiguous in the itinerary."
+    "National tour routing: shuffle regional blocks and shuffle venues within each region; keep each region contiguous in the itinerary.",
+    "Poster Studio exports original ticket-style SVG artwork in addition to poster PNG/SVG and event logo SVG; clearly marked fictional sample."
   ],
   "release_name": "GEOGRAPHIC TOUR ROUTING",
   "changes": [
