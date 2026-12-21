@@ -209,3 +209,8 @@ Maximum Lab向けの、CHAGE and ASKA / CHAGE / ASKA / MULTI MAXをテーマに�
 ## v2.6.0 — Setlist Visibility & Release History Fix
 
 MAIN SET／ENCOREの曲一覧をLIVE PRODUCTIONの折りたたみ領域外へ移動し、生成後に常時見えるよう修正。曲名を少し拡大。更新履歴にv1.9.0〜v2.4.0のリリース記録を補完。
+
+
+## v2.6.3 — Setlist Always Visible
+
+MAIN SET／ENCOREの曲一覧をセットリスト生成コントロール直後へ移動。LIVE PRODUCTIONやアーカイブ等の折りたたみ機能より前に常時表示し、生成後すぐに曲一覧が見えるよう修正。

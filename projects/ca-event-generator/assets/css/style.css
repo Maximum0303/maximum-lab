@@ -904,3 +904,10 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
   .setlist-track .setlist-edit-controls { grid-column:2; }
   .feature-fold > summary { padding:12px; }
 }
+
+
+/* v2.6.3 — setlist is the first visible result */
+#main-set-list, #encore-set-list { display:grid; }
+.setlist-group { position:relative; z-index:1; margin:24px 0 28px; }
+.setlist-group-heading h4 { font-size:13px; }
+.setlist-song-title { font-size:16px; line-height:1.5; font-weight:650; }

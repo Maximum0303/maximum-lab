@@ -28,7 +28,7 @@
       <span><strong>MAXIMUM LAB</strong><small>IDEAS, EXPERIMENTS & LITTLE CREATIONS</small></span>
     </a>
     <div class="header-right">
-      <span class="version-pill">EXPERIMENT 001 <b>v2.6.1</b></span>
+      <span class="version-pill">EXPERIMENT 001 <b>v2.6.3</b></span>
       <a class="back-link" href="#collection">MY COLLECTION <span aria-hidden="true">♡</span></a>
       <a class="back-link" href="#about">ABOUT <span aria-hidden="true">↗</span></a>
     </div>
@@ -47,7 +47,7 @@
         <a href="#roadmap-section"><i>07</i><span>更新履歴</span></a>
         <a href="#about"><i>08</i><span>このプロジェクトについて</span></a>
       </nav>
-      <div class="side-rail-note"><span class="side-rail-dot"></span> MAXIMUM LAB<br><small>EXPERIMENT 001 / v2.6.1</small></div>
+      <div class="side-rail-note"><span class="side-rail-dot"></span> MAXIMUM LAB<br><small>EXPERIMENT 001 / v2.6.3</small></div>
     </aside>
     <section class="hero">
       <div class="hero-copy">
@@ -392,6 +392,18 @@
                   <button type="button" class="text-button" class="setlist-song-picker-close">キャンセル</button>
                 </div>
               </div>
+              <div class="setlist-group">
+                <div class="setlist-group-heading"><div><span class="setlist-group-number">01</span><h4>MAIN SET</h4></div><span id="main-set-count">15 TRACKS</span></div>
+                <div class="setlist-track-list" id="setlist-main-list"></div>
+              </div>
+              <div class="setlist-group encore-group">
+                <div class="setlist-group-heading"><div><span class="setlist-group-number">EN</span><h4>ENCORE</h4></div><span id="encore-set-count">03 TRACKS</span></div>
+                <div class="setlist-track-list" id="setlist-encore-list"></div>
+              </div>
+              <p class="setlist-disclaimer" id="setlist-disclaimer"></p>
+              <div class="setlist-actions">
+                <button class="secondary-button" id="copy-setlist-button" type="button">COPY SETLIST <span>▣</span></button>
+              </div>
               <details class="feature-fold"><summary>SETLIST ARCHIVE / セットリスト保存・比較</summary>
 <section class="setlist-archive" aria-labelledby="setlist-archive-title">
                 <div class="setlist-archive-heading"><div><strong id="setlist-archive-title">SETLIST ARCHIVE</strong><span id="setlist-version-count">0 / 20 VERSIONS</span></div><button type="button" class="secondary-button" id="setlist-version-save-button">SAVE CURRENT VERSION</button></div>
@@ -506,18 +518,6 @@
                 <ol class="live-script-timeline" id="live-script-timeline"></ol>
                 <p class="live-script-disclaimer">※この台本はイベント構成を考えるための架空の演出案です。実際の公演内容・本人の発言を示すものではありません。</p>
               </section>
-              <div class="setlist-group">
-                <div class="setlist-group-heading"><div><span class="setlist-group-number">01</span><h4>MAIN SET</h4></div><span id="main-set-count">15 TRACKS</span></div>
-                <div class="setlist-track-list" id="setlist-main-list"></div>
-              </div>
-              <div class="setlist-group encore-group">
-                <div class="setlist-group-heading"><div><span class="setlist-group-number">EN</span><h4>ENCORE</h4></div><span id="encore-set-count">03 TRACKS</span></div>
-                <div class="setlist-track-list" id="setlist-encore-list"></div>
-              </div>
-              <p class="setlist-disclaimer" id="setlist-disclaimer"></p>
-              <div class="setlist-actions">
-                <button class="secondary-button" id="copy-setlist-button" type="button">COPY SETLIST <span>▣</span></button>
-              </div>
               <details class="song-metadata-editor" id="song-metadata-editor">
                 <summary>SONG TAG EDITOR <span>楽曲のジャンル・曲調を自分で修正</span></summary>
                 <div class="song-metadata-editor-inner">
@@ -682,6 +682,7 @@
     <section class="roadmap-section" id="roadmap-section">
       <div class="section-heading compact-heading"><div><p class="eyebrow">08 / RELEASE NOTES</p><h2>更新履歴</h2><p class="section-subtitle">各バージョンで追加・改善した機能を、新しい順にまとめています。項目を開くと概要を確認できます。</p></div></div>
       <div class="release-list">
+<details class="release-item" open><summary><span class="release-version">v2.6.3</span><span class="release-title"><strong>SETLIST ALWAYS VISIBLE</strong><small>MAIN SET・ENCOREの曲一覧を生成直後から常時表示。LIVE PRODUCTIONの折りたたみ領域より前に配置。</small></span><span class="release-state">CURRENT</span></summary><div class="release-detail"><p>セトリの曲一覧を、アーカイブやライブ制作などの補助機能より上に移動しました。</p></div></details>
 <details class="release-item" open><summary><span class="release-version">v2.6.0</span><span class="release-title"><strong>SETLIST VISIBILITY & RELEASE HISTORY FIX</strong><small>MAIN SET・ENCOREを常時表示領域へ移動。更新履歴v1.9.0〜v2.4.0を補完。</small></span><span class="release-state">CURRENT</span></summary><div class="release-detail"><p>MAIN SET・ENCOREを常時表示領域へ移動。更新履歴v1.9.0〜v2.4.0を補完。</p></div></details>
 <details class="release-item" ><summary><span class="release-version">v2.5.0</span><span class="release-title"><strong>SETLIST FIRST / CLEAN LAYOUT</strong><small>曲名を拡大し、アーカイブ・ライブ制作・ポスター制作を折りたたみ式に整理。</small></span><span class="release-state"></span></summary><div class="release-detail"><p>曲名を拡大し、アーカイブ・ライブ制作・ポスター制作を折りたたみ式に整理。</p></div></details>
 <details class="release-item" ><summary><span class="release-version">v2.4.0</span><span class="release-title"><strong>LIVE TIMELINE RENDER FIX</strong><small>かんたん演出設定追加時の表示構築ミスを修正。タイムテーブル表示を復旧。</small></span><span class="release-state"></span></summary><div class="release-detail"><p>かんたん演出設定追加時の表示構築ミスを修正。タイムテーブル表示を復旧。</p></div></details>
@@ -722,6 +723,6 @@
     </section>
   </main>
 
-  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v2.6.1</b></span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v2.6.3</b></span><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>

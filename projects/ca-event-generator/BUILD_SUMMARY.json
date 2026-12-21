@@ -1,5 +1,5 @@
 {
-  "version": "2.6.1",
+  "version": "2.6.3",
   "catalogue": "clean-cd-album-single",
   "selection_items": 784,
   "recording_references": 1914,
@@ -40,11 +40,11 @@
     "Expanded, collapsible release history covering all versions",
     "Generated-event left dashboard: event identity, date/venue, setlist count, estimated show time, six-song preview, section quick links, save and regenerate actions; sticky on desktop and responsive on smaller screens."
   ],
-  "release_name": "HEADER & FOOTER VERSION LABEL FIX",
+  "release_name": "SETLIST ALWAYS VISIBLE",
   "changes": [
-    "MAIN SET and ENCORE are visible outside the collapsed LIVE PRODUCTION section.",
-    "Release history now lists all versions from v0.1.0 through v2.6.0 without skipping v1.9.0-v2.4.0.",
-    "Visible app release version, README, and build metadata are aligned at v2.6.0.",
-    "Updated header, side rail footer, and page footer version labels to v2.6.1."
+    "Moved MAIN SET and ENCORE song lists directly below the setlist generator controls.",
+    "Setlist is visible immediately after generation without opening any disclosure or secondary feature panel.",
+    "Moved setlist above archive and live production sections; retained existing song editing controls.",
+    "Updated header, side rail, footer, and release history version labels to v2.6.3."
   ]
 }
