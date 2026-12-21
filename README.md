@@ -99,3 +99,8 @@ maximum-lab/
 ## v2.6.0 — Cue Preview Feedback
 
 PREVIEW THIS CUEを押した際、演出指示が未入力でも現在の基本ステージ配置・照明・スクリーン設定でプレビューを実行し、未設定であることを画面上に明示。指定済みの照明・映像・ステージ・合図項目も反映内容をフィードバック表示。
+
+
+## v2.6.0 — Setlist Visibility & Release History Fix
+
+MAIN SET／ENCOREを常時表示し、更新履歴をv0.1.0からv2.6.0まで補完。

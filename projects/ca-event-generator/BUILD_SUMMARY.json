@@ -22,7 +22,7 @@
     "SAMPLER／店頭演奏・放送・販促盤": 293
   },
   "note": "One selectable song per distinct composition within artist; album/single recording appearances are attached as recordings. No sampler/store/on-air/promo/karaoke/demo rows are included.",
-  "release": "GENERATED EVENT DASHBOARD",
+  "release": "SETLIST VISIBILITY & RELEASE HISTORY FIX",
   "features": [
     "Setlist archive: save, load, duplicate, compare up to 20 versions",
     "Live performance timeline with editable opening, MC, encore and closing script",
@@ -42,9 +42,8 @@
   ],
   "release_name": "SETLIST VISIBILITY & RELEASE HISTORY FIX",
   "changes": [
-    "Moved MAIN SET and ENCORE song lists outside the collapsed LIVE PRODUCTION disclosure so the setlist is visible immediately after generation.",
-    "Kept production cues, staff, stage management, timeline, visualizer, and SHOW MODE in the secondary production area.",
-    "Added missing v1.9.0 through v2.4.0 release-history entries and corrected the v2.5.0 entry.",
-    "Increased setlist song title size slightly for stronger visual hierarchy."
+    "MAIN SET and ENCORE are visible outside the collapsed LIVE PRODUCTION section.",
+    "Release history now lists all versions from v0.1.0 through v2.6.0 without skipping v1.9.0-v2.4.0.",
+    "Visible app release version, README, and build metadata are aligned at v2.6.0."
   ]
 }
