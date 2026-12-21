@@ -1,5 +1,5 @@
 {
-  "version": "2.5.0",
+  "version": "2.6.0",
   "catalogue": "clean-cd-album-single",
   "selection_items": 784,
   "recording_references": 1914,
@@ -40,11 +40,11 @@
     "Expanded, collapsible release history covering all versions",
     "Generated-event left dashboard: event identity, date/venue, setlist count, estimated show time, six-song preview, section quick links, save and regenerate actions; sticky on desktop and responsive on smaller screens."
   ],
-  "release_name": "SETLIST FIRST / CLEAN LAYOUT",
+  "release_name": "SETLIST VISIBILITY & RELEASE HISTORY FIX",
   "changes": [
-    "Refocused the generated event page around the main and encore setlists.",
-    "Increased setlist song titles to 15px on desktop and 14px on mobile, with more generous row spacing.",
-    "Collapsed Setlist Archive, Live Production (including staff, stage manager, cues, visualizer, and show mode), and Poster Studio by default.",
-    "Preserved existing features and event data; secondary sections can be expanded when needed."
+    "Moved MAIN SET and ENCORE song lists outside the collapsed LIVE PRODUCTION disclosure so the setlist is visible immediately after generation.",
+    "Kept production cues, staff, stage management, timeline, visualizer, and SHOW MODE in the secondary production area.",
+    "Added missing v1.9.0 through v2.4.0 release-history entries and corrected the v2.5.0 entry.",
+    "Increased setlist song title size slightly for stronger visual hierarchy."
   ]
 }

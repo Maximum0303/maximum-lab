@@ -1,6 +1,6 @@
-# C&A EVENT GENERATOR — v2.5.0
+# C&A EVENT GENERATOR — v2.6.0
 
-## v2.5.0 — GENERATED EVENT DASHBOARD
+## v2.6.0 — GENERATED EVENT DASHBOARD
 
 - 生成結果を2カラム構成にし、左側の余白にイベント情報ダッシュボードを配置。
 - イベント名、出演アーティスト、日程、会場、セットリスト曲数、予想公演時間を常時確認可能。
@@ -186,21 +186,26 @@ Maximum Lab向けの、CHAGE and ASKA / CHAGE / ASKA / MULTI MAXをテーマに�
 本編はオープニングから前半の盛り上がり、バラードコーナー、再加速、クライマックス、本編ラストへと展開するライブ構成を意識して並べます。アンコールは本編と分けて独立したセクションとして扱います。
 
 
-## v2.5.0 — Generated Workspace Width Fix
+## v2.6.0 — Generated Workspace Width Fix
 
 生成後はワークスペースを1カラムに切り替え、イベント生成フォームの下に全幅の生成結果を配置。生成結果内ではイベントダッシュボードと編集エリアを左右に展開し、右側へ押し込まれる問題を修正。狭い画面ではダッシュボードを上段に配置。
 
 
-## v2.5.0 — Simple Cue Presets
+## v2.6.0 — Simple Cue Presets
 
 曲ごとの演出編集に、照明・映像・ステージ・盛り上げの定型文チェックリストを追加。複数選択と自由入力に対応し、従来の詳細演出欄も併存。選択内容はイベントデータのproductionCues内に保存。
 
 
-## v2.5.0 — Live Timeline Render Fix
+## v2.6.0 — Live Timeline Render Fix
 
 かんたん演出設定を追加した際のDOM構築順序の誤りを修正。タイムテーブルの各項目が正しく表示され、各行にPREVIEW THIS CUE、かんたん演出設定、従来の詳細演出設定が配置されるように修正。
 
 
-## v2.5.0 — Setlist First / Clean Layout
+## v2.6.0 — Setlist First / Clean Layout
 
 セットリストを画面の主役として再整理。曲名をデスクトップ15px・モバイル14pxに拡大し、セットリストアーカイブ、ライブ演出・進行、ポスター制作を初期状態で閉じた折りたたみセクションに変更。既存機能とデータは維持。
+
+
+## v2.6.0 — Setlist Visibility & Release History Fix
+
+MAIN SET／ENCOREの曲一覧をLIVE PRODUCTIONの折りたたみ領域外へ移動し、生成後に常時見えるよう修正。曲名を少し拡大。更新履歴にv1.9.0〜v2.4.0のリリース記録を補完。
