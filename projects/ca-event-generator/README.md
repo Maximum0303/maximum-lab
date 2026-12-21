@@ -1,4 +1,4 @@
-# C&A EVENT GENERATOR — v2.9.0
+# C&A EVENT GENERATOR — v2.9.1
 
 ## v2.6.0 — GENERATED EVENT DASHBOARD
 
@@ -209,6 +209,11 @@ Maximum Lab向けの、CHAGE and ASKA / CHAGE / ASKA / MULTI MAXをテーマに�
 ## v2.6.0 — Setlist Visibility & Release History Fix
 
 MAIN SET／ENCOREの曲一覧をLIVE PRODUCTIONの折りたたみ領域外へ移動し、生成後に常時見えるよう修正。曲名を少し拡大。更新履歴にv1.9.0〜v2.4.0のリリース記録を補完。
+
+
+## v2.9.1 — Long Title Fit Fix
+
+イベントロゴとチケット風デザインのタイトル表示を改善。文字幅に応じてフォントサイズを自動調整し、長いタイトルは最大2行に折り返してデザイン枠内に収めます。
 
 
 ## v2.9.0 — Tour Visual Identity

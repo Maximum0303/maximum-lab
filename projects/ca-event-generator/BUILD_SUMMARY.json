@@ -1,5 +1,5 @@
 {
-  "version": "2.9.0",
+  "version": "2.9.1",
   "catalogue": "clean-cd-album-single",
   "selection_items": 784,
   "recording_references": 1914,
@@ -22,7 +22,7 @@
     "SAMPLER／店頭演奏・放送・販促盤": 293
   },
   "note": "One selectable song per distinct composition within artist; album/single recording appearances are attached as recordings. No sampler/store/on-air/promo/karaoke/demo rows are included.",
-  "release": "TOUR VISUAL IDENTITY",
+  "release": "LONG TITLE FIT FIX",
   "features": [
     "Setlist archive: save, load, duplicate, compare up to 20 versions",
     "Live performance timeline with editable opening, MC, encore and closing script",
@@ -40,12 +40,13 @@
     "Expanded, collapsible release history covering all versions",
     "Generated-event left dashboard: event identity, date/venue, setlist count, estimated show time, six-song preview, section quick links, save and regenerate actions; sticky on desktop and responsive on smaller screens.",
     "National tour routing: shuffle regional blocks and shuffle venues within each region; keep each region contiguous in the itinerary.",
-    "Poster Studio exports original ticket-style SVG artwork in addition to poster PNG/SVG and event logo SVG; clearly marked fictional sample."
+    "Poster Studio exports original ticket-style SVG artwork in addition to poster PNG/SVG and event logo SVG; clearly marked fictional sample.",
+    "Logo and ticket title text automatically scales and wraps to remain within the design boundaries."
   ],
-  "release_name": "GEOGRAPHIC TOUR ROUTING",
+  "release_name": "LONG TITLE FIT FIX",
   "changes": [
-    "Changed tour venue ordering from random selection to a consistent north-to-south geographic route.",
-    "Tour dates follow the displayed venue order, moving from Hokkaido and Tohoku through Kanto, Chubu, Kansai, Chugoku/Shikoku, Kyushu, and Okinawa.",
-    "Preserved the selectable 4, 8, 12, and 20 performance tour lengths."
+    "Adjusted event-logo title sizing to fit the available width and wrap long titles into up to two lines.",
+    "Adjusted ticket title sizing and wrapping within the main ticket panel to prevent overflow into the stub area.",
+    "Preserved full event titles without truncation in logo and ticket SVG exports."
   ]
 }

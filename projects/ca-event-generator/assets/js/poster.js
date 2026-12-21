@@ -79,6 +79,21 @@
     return `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${options.fill || "#fff"}" font-family="${family}" font-size="${fontSize}" font-weight="${weight}" letter-spacing="${options.letterSpacing || 0}">${lines.map((line, index) => `<tspan x="${x}" dy="${index === 0 ? 0 : lineHeight}">${esc(line)}</tspan>`).join("")}</text>`;
   }
 
+  function textUnits(text) {
+    return Array.from(String(text || "")).reduce((sum, char) => {
+      if (/\s/.test(char)) return sum + .32;
+      if (/[\u3000-\u9fff\uff00-\uffef]/.test(char)) return sum + 1;
+      return sum + .58;
+    }, 0);
+  }
+
+  function fittedTitle(text, maxWidth, maxFont, minFont, maxChars, maxLines) {
+    const lines = wrapText(text, maxChars, maxLines);
+    const longest = Math.max(1, ...lines.map(textUnits));
+    const fontSize = Math.max(minFont, Math.min(maxFont, maxWidth / longest * .88));
+    return { lines, fontSize: Math.round(fontSize) };
+  }
+
   function makeScene(style, c, w, h) {
     const common = `<defs>
       <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.bg1}"/><stop offset="1" stop-color="${c.bg2}"/></linearGradient>
@@ -208,14 +223,16 @@
     const w = 1600;
     const h = 620;
     const bg = style === "minimal" ? "#0b111c" : c.bg1;
-    const titleLines = wrapText(event.title || "DREAM EVENT", 22, 2);
-    const titleSize = titleLines.length > 1 ? 112 : 145;
+    const fitted = fittedTitle(event.title || "DREAM EVENT", 1440, 112, 42, 18, 2);
+    const titleLines = fitted.lines;
+    const titleSize = fitted.fontSize;
+    const titleY = titleLines.length > 1 ? 270 : 340;
     return `<svg xmlns="${NS}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
       <defs><linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${bg}"/><stop offset="1" stop-color="${c.bg2}"/></linearGradient></defs>
       <rect width="${w}" height="${h}" rx="12" fill="url(#logoBg)"/>
       <rect x="28" y="28" width="${w - 56}" height="${h - 56}" fill="none" stroke="${c.accent2}" stroke-opacity=".6" stroke-width="2"/>
       <text x="800" y="150" text-anchor="middle" fill="${c.accent}" font-family="Arial, sans-serif" font-size="26" letter-spacing="8">${esc(event.artistLabel || "C&A PROJECT").toUpperCase()}</text>
-      <text x="800" y="${titleLines.length > 1 ? 300 : 340}" text-anchor="middle" fill="${c.text}" font-family="Arial, 'Noto Sans JP', sans-serif" font-size="${titleSize}" font-weight="800">${titleLines.map((line, i) => `<tspan x="800" dy="${i ? titleSize : 0}">${esc(line)}</tspan>`).join("")}</text>
+      <text x="800" y="${titleY}" text-anchor="middle" fill="${c.text}" font-family="Arial, 'Noto Sans JP', sans-serif" font-size="${titleSize}" font-weight="800">${titleLines.map((line, i) => `<tspan x="800" dy="${i ? titleSize * 1.08 : 0}">${esc(line)}</tspan>`).join("")}</text>
       <text x="800" y="520" text-anchor="middle" fill="${c.accent2}" font-family="Arial, 'Noto Sans JP', sans-serif" font-size="30">${esc(event.subtitle || event.tagline || "夢のステージへ")}</text>
     </svg>`;
   }
@@ -231,7 +248,9 @@
     const venue = profile.venue || {};
     const date = profile.date || "DATE TO BE ANNOUNCED";
     const place = [venue.name, venue.city, venue.prefecture].filter(Boolean).join(" / ") || "VENUE TO BE ANNOUNCED";
-    const title = esc(event.title || "DREAM EVENT");
+    const fitted = fittedTitle(event.title || "DREAM EVENT", 1120, 76, 42, 14, 2);
+    const titleSize = fitted.fontSize;
+    const titleSvg = `<text x="90" y="${fitted.lines.length > 1 ? 235 : 275}" fill="${c.text}" font-family="Arial,'Noto Sans JP',sans-serif" font-size="${titleSize}" font-weight="800">${fitted.lines.map((line, index) => `<tspan x="90" dy="${index ? titleSize * 1.12 : 0}">${esc(line)}</tspan>`).join("")}</text>`;
     const artist = esc(event.artistLabel || "C&A PROJECT").toUpperCase();
     const subtitle = esc(event.subtitle || event.tagline || "SPECIAL LIVE EXPERIENCE");
     const ticketNo = `ML-${String((event.title || "LIVE").length * 137).padStart(5, "0")}`;
@@ -241,9 +260,9 @@
       <path d="M1320 22 V738" stroke="${c.accent2}" stroke-width="3" stroke-dasharray="12 12" opacity=".7"/>
       <circle cx="1320" cy="22" r="28" fill="#07111c"/><circle cx="1320" cy="738" r="28" fill="#07111c"/>
       <text x="90" y="120" fill="${c.accent}" font-family="Arial,sans-serif" font-size="30" letter-spacing="9">${artist}</text>
-      <text x="90" y="275" fill="${c.text}" font-family="Arial,'Noto Sans JP',sans-serif" font-size="92" font-weight="800">${title}</text>
-      <text x="94" y="350" fill="${c.accent2}" font-family="Arial,'Noto Sans JP',sans-serif" font-size="34">${subtitle}</text>
-      <text x="94" y="485" fill="${c.text}" font-family="Arial,'Noto Sans JP',sans-serif" font-size="42" font-weight="700">${esc(date)}</text>
+      ${titleSvg}
+      <text x="94" y="${fitted.lines.length > 1 ? 385 : 350}" fill="${c.accent2}" font-family="Arial,'Noto Sans JP',sans-serif" font-size="34">${subtitle}</text>
+      <text x="94" y="${fitted.lines.length > 1 ? 500 : 485}" fill="${c.text}" font-family="Arial,'Noto Sans JP',sans-serif" font-size="42" font-weight="700">${esc(date)}</text>
       <text x="94" y="555" fill="${c.muted}" font-family="Arial,'Noto Sans JP',sans-serif" font-size="27">${esc(place.slice(0,70))}</text>
       <text x="94" y="660" fill="${c.accent}" font-family="monospace" font-size="20" letter-spacing="5">MAXIMUM LAB  /  FICTIONAL TICKET</text>
       <text x="1400" y="150" fill="${c.accent}" font-family="monospace" font-size="22" letter-spacing="4">ADMIT ONE</text>
