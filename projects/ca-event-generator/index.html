@@ -28,7 +28,7 @@
       <span><strong>MAXIMUM LAB</strong><small>IDEAS, EXPERIMENTS & LITTLE CREATIONS</small></span>
     </a>
     <div class="header-right">
-      <span class="version-pill">EXPERIMENT 001 <b>v2.4.0</b></span>
+      <span class="version-pill">EXPERIMENT 001 <b>v2.5.0</b></span>
       <a class="back-link" href="#collection">MY COLLECTION <span aria-hidden="true">♡</span></a>
       <a class="back-link" href="#about">ABOUT <span aria-hidden="true">↗</span></a>
     </div>
@@ -47,7 +47,7 @@
         <a href="#roadmap-section"><i>07</i><span>更新履歴</span></a>
         <a href="#about"><i>08</i><span>このプロジェクトについて</span></a>
       </nav>
-      <div class="side-rail-note"><span class="side-rail-dot"></span> MAXIMUM LAB<br><small>EXPERIMENT 001 / v2.4.0</small></div>
+      <div class="side-rail-note"><span class="side-rail-dot"></span> MAXIMUM LAB<br><small>EXPERIMENT 001 / v2.5.0</small></div>
     </aside>
     <section class="hero">
       <div class="hero-copy">
@@ -392,7 +392,8 @@
                   <button type="button" class="text-button" class="setlist-song-picker-close">キャンセル</button>
                 </div>
               </div>
-              <section class="setlist-archive" aria-labelledby="setlist-archive-title">
+              <details class="feature-fold"><summary>SETLIST ARCHIVE / セットリスト保存・比較</summary>
+<section class="setlist-archive" aria-labelledby="setlist-archive-title">
                 <div class="setlist-archive-heading"><div><strong id="setlist-archive-title">SETLIST ARCHIVE</strong><span id="setlist-version-count">0 / 20 VERSIONS</span></div><button type="button" class="secondary-button" id="setlist-version-save-button">SAVE CURRENT VERSION</button></div>
                 <p class="setlist-archive-description">現在の曲順を名前を付けて保存できます。別案の読み込み・複製・2案比較にも対応します。イベントをMY COLLECTIONに保存すると、保存した案も一緒に残ります。</p>
                 <p class="setlist-version-empty" id="setlist-version-empty">保存したセットリスト案はまだありません。</p>
@@ -412,7 +413,9 @@
                 </div>
                 <div id="setlist-version-comparison" class="setlist-version-comparison" hidden aria-live="polite"></div>
               </section>
-              <section class="live-performance" aria-labelledby="live-performance-title">
+</details>
+              <details class="feature-fold live-feature-fold"><summary>LIVE PRODUCTION / ライブ演出・進行（必要なときに開く）</summary>
+<section class="live-performance" aria-labelledby="live-performance-title">
                 <div class="live-performance-heading"><div><strong id="live-performance-title">LIVE PERFORMANCE / SHOW SCRIPT</strong><span>ステージ進行・MC台本</span></div><div class="live-performance-actions"><button type="button" class="secondary-button" id="live-script-rebuild-button">REBUILD SCRIPT</button><button type="button" class="secondary-button" id="live-script-copy-button">COPY SCRIPT</button></div></div>
                 <p class="live-performance-description">開演時刻を設定すると各曲・MC・転換の時刻を自動計算。曲ごとに照明・映像・ステージ・合図の指示を記録できます。</p>
                 <div class="live-schedule-controls">
@@ -542,8 +545,10 @@
                 </div>
               </details>
             </section>
+</details>
 
-            <section class="poster-section" id="poster-studio" aria-labelledby="poster-heading">
+            <details class="feature-fold poster-feature-fold"><summary>POSTER STUDIO / ポスター制作</summary>
+<section class="poster-section" id="poster-studio" aria-labelledby="poster-heading">
               <div class="poster-heading-row">
                 <div><p class="eyebrow">04 / POSTER STUDIO</p><h3 id="poster-heading">イベントポスターをデザインする</h3><p class="poster-intro">イベント情報からオリジナルのベクターポスターを自動作成。SVG・PNGで保存できます。</p></div>
                 <span class="poster-engine-pill">VECTOR DESIGN ENGINE</span>
@@ -618,6 +623,7 @@
         </section>
       </div>
     </section>
+</details>
 
     <section class="collection-section" id="collection" aria-labelledby="collection-heading">
       <div class="section-heading collection-heading">
@@ -677,7 +683,7 @@
       <div class="section-heading compact-heading"><div><p class="eyebrow">08 / RELEASE NOTES</p><h2>更新履歴</h2><p class="section-subtitle">各バージョンで追加・改善した機能を、新しい順にまとめています。項目を開くと概要を確認できます。</p></div></div>
       <div class="release-list">
         <details class="release-item" open>
-          <summary><span class="release-version">v2.4.0</span><span class="release-title"><strong>CUE PREVIEW FEEDBACK</strong><small>イベント生成後の左側余白を活用し、イベント概要・セットリスト集計・曲目プレビュー・主要セクションへの移動・保存／再生成操作をまとめた固定クイックパネルを追加。</small></span><span class="release-state">CURRENT</span></summary>
+          <summary><span class="release-version">v2.5.0</span><span class="release-title"><strong>CUE PREVIEW FEEDBACK</strong><small>イベント生成後の左側余白を活用し、イベント概要・セットリスト集計・曲目プレビュー・主要セクションへの移動・保存／再生成操作をまとめた固定クイックパネルを追加。</small></span><span class="release-state">CURRENT</span></summary>
           <div class="release-detail"><p>生成結果を左右2カラムに再構成。左側パネルはスクロール中も追従し、右側の長い編集画面を見ながらイベントの基本情報と操作を確認できます。狭い画面では上部の横幅いっぱいに切り替わります。</p></div>
         </details>
         <details class="release-item">
@@ -778,6 +784,6 @@
     </section>
   </main>
 
-  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v2.4.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer"><span>© MAXIMUM LAB</span><span>C&amp;A EVENT GENERATOR <b>v2.5.0</b></span><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>

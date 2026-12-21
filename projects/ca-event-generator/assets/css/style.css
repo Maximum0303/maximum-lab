@@ -873,3 +873,34 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
 .simple-cue-memo > span { display:block; margin-bottom:5px; color:var(--muted); font-size:10px; }
 .simple-cue-memo textarea { width:100%; box-sizing:border-box; }
 @media(max-width:640px) { .simple-cue-presets { grid-template-columns:1fr; } }
+
+
+/* v2.5.0 — setlist-first interface */
+.setlist-section { margin-top: 22px; }
+.setlist-heading-row { margin-bottom: 18px; }
+.setlist-heading-row h3 { font-size: 23px; }
+.setlist-intro { max-width: 680px; }
+.setlist-track { grid-template-columns: 34px minmax(0,1fr) auto; gap: 12px; padding: 13px 10px; }
+.setlist-track-number { font-size: 11px; }
+.setlist-song-title { font-size: 15px; line-height: 1.45; font-weight: 650; }
+.setlist-song-meta { font-size: 9px; margin-top: 3px; }
+.setlist-edit-controls button, .setlist-edit-button { opacity: .78; }
+.setlist-track:hover .setlist-edit-controls button,
+.setlist-track:hover .setlist-edit-button { opacity: 1; }
+.setlist-overview { margin-top: 16px; }
+.setlist-flow-note, .setlist-editor-note { font-size: 9px; }
+.feature-fold { margin: 22px 0; border: 1px solid rgba(179,198,222,.18); border-radius: 5px; background: rgba(8,16,29,.34); }
+.feature-fold > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; color:var(--gold); cursor:pointer; list-style:none; font:10px var(--mono); letter-spacing:.09em; }
+.feature-fold > summary::-webkit-details-marker { display:none; }
+.feature-fold > summary::after { content:"＋"; color:var(--muted); font-size:14px; }
+.feature-fold[open] > summary::after { content:"−"; }
+.feature-fold > section { margin:0; border:0; }
+.feature-fold > .live-performance { padding:16px; }
+.feature-fold > .poster-section { padding:16px; }
+.setlist-archive { margin:0; }
+@media(max-width:640px) {
+  .setlist-song-title { font-size:14px; }
+  .setlist-track { grid-template-columns:28px minmax(0,1fr); gap:9px; padding:12px 7px; }
+  .setlist-track .setlist-edit-controls { grid-column:2; }
+  .feature-fold > summary { padding:12px; }
+}

@@ -1,5 +1,5 @@
 {
-  "version": "2.4.0",
+  "version": "2.5.0",
   "catalogue": "clean-cd-album-single",
   "selection_items": 784,
   "recording_references": 1914,
@@ -40,9 +40,11 @@
     "Expanded, collapsible release history covering all versions",
     "Generated-event left dashboard: event identity, date/venue, setlist count, estimated show time, six-song preview, section quick links, save and regenerate actions; sticky on desktop and responsive on smaller screens."
   ],
-  "release_name": "LIVE TIMELINE RENDER FIX",
+  "release_name": "SETLIST FIRST / CLEAN LAYOUT",
   "changes": [
-    "Fixed DOM append order in the live timeline renderer that caused timeline content to disappear after adding simple cue presets.",
-    "Restored rendering of each timeline row, cue preview button, simple preset controls, and detailed production cue editor."
+    "Refocused the generated event page around the main and encore setlists.",
+    "Increased setlist song titles to 15px on desktop and 14px on mobile, with more generous row spacing.",
+    "Collapsed Setlist Archive, Live Production (including staff, stage manager, cues, visualizer, and show mode), and Poster Studio by default.",
+    "Preserved existing features and event data; secondary sections can be expanded when needed."
   ]
 }
