@@ -1,4 +1,4 @@
-# C&A EVENT GENERATOR — v2.6.0
+# C&A EVENT GENERATOR — v2.8.0
 
 ## v2.6.0 — GENERATED EVENT DASHBOARD
 
@@ -210,6 +210,12 @@ Maximum Lab向けの、CHAGE and ASKA / CHAGE / ASKA / MULTI MAXをテーマに�
 
 MAIN SET／ENCOREの曲一覧をLIVE PRODUCTIONの折りたたみ領域外へ移動し、生成後に常時見えるよう修正。曲名を少し拡大。更新履歴にv1.9.0〜v2.4.0のリリース記録を補完。
 
+
+## v2.8.0 — Randomized National Tour Routing
+
+- 北海道・東北・関東・中部北陸・関西・中国四国・九州・沖縄の地域ブロックを毎回ランダムな順番に配置。
+- 地域ブロック内の公演会場もランダムに並べ、同じ地域の公演地がまとまるように変更。
+- ツアー公演数が会場データ数を超える場合も、ランダム化した地域順を繰り返して補完。
 
 ## v2.7.1 — Setlist Always Visible
 

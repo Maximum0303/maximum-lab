@@ -1,5 +1,5 @@
 {
-  "version": "2.7.1",
+  "version": "2.8.0",
   "catalogue": "clean-cd-album-single",
   "selection_items": 784,
   "recording_references": 1914,
@@ -22,7 +22,7 @@
     "SAMPLER／店頭演奏・放送・販促盤": 293
   },
   "note": "One selectable song per distinct composition within artist; album/single recording appearances are attached as recordings. No sampler/store/on-air/promo/karaoke/demo rows are included.",
-  "release": "SETLIST VISIBILITY & RELEASE HISTORY FIX",
+  "release": "RANDOMIZED NATIONAL TOUR ROUTING",
   "features": [
     "Setlist archive: save, load, duplicate, compare up to 20 versions",
     "Live performance timeline with editable opening, MC, encore and closing script",
@@ -38,7 +38,8 @@
     "Desktop left-side quick navigation with compact responsive navigation on smaller screens",
     "Larger setlist song titles for improved readability",
     "Expanded, collapsible release history covering all versions",
-    "Generated-event left dashboard: event identity, date/venue, setlist count, estimated show time, six-song preview, section quick links, save and regenerate actions; sticky on desktop and responsive on smaller screens."
+    "Generated-event left dashboard: event identity, date/venue, setlist count, estimated show time, six-song preview, section quick links, save and regenerate actions; sticky on desktop and responsive on smaller screens.",
+    "National tour routing: shuffle regional blocks and shuffle venues within each region; keep each region contiguous in the itinerary."
   ],
   "release_name": "GEOGRAPHIC TOUR ROUTING",
   "changes": [
