@@ -18,6 +18,7 @@
       style: data.get("style"),
       language: data.get("language"),
       scale: data.get("scale"),
+      tourStopCount: Number(data.get("tourStopCount") || 8),
       theme: data.get("theme"),
       customKeyword: data.get("customKeyword"),
       imagination: data.get("imagination")
@@ -59,6 +60,7 @@
     setFormValue("style", options.style || "mix");
     setFormValue("language", options.language || "mix");
     setFormValue("scale", options.scale || event.scale || "all");
+    setFormValue("tour-stop-count", options.tourStopCount || event.tourStopCount || 8);
     setFormValue("theme", options.theme || "random");
     setFormValue("custom-keyword", options.customKeyword || event.customKeyword || "");
     setFormValue("imagination", options.imagination || event.imagination || 3);

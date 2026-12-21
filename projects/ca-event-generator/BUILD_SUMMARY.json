@@ -1,5 +1,5 @@
 {
-  "version": "2.6.3",
+  "version": "2.7.0",
   "catalogue": "clean-cd-album-single",
   "selection_items": 784,
   "recording_references": 1914,
@@ -40,11 +40,11 @@
     "Expanded, collapsible release history covering all versions",
     "Generated-event left dashboard: event identity, date/venue, setlist count, estimated show time, six-song preview, section quick links, save and regenerate actions; sticky on desktop and responsive on smaller screens."
   ],
-  "release_name": "SETLIST ALWAYS VISIBLE",
+  "release_name": "VENUE DATABASE & LONG TOUR SUPPORT",
   "changes": [
-    "Moved MAIN SET and ENCORE song lists directly below the setlist generator controls.",
-    "Setlist is visible immediately after generation without opening any disclosure or secondary feature panel.",
-    "Moved setlist above archive and live production sections; retained existing song editing controls.",
-    "Updated header, side rail, footer, and release history version labels to v2.6.3."
+    "Expanded Japanese venue data across live houses, halls, arenas, domes, and outdoor venues.",
+    "Added selectable tour lengths: 4, 8, 12, or 20 performances.",
+    "Tour schedules now generate the requested number of stops with 5–9 day intervals and dates.",
+    "Tour stop count is stored in generation options for collection and JSON backup persistence."
   ]
 }

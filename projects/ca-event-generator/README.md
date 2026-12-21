@@ -211,6 +211,11 @@ Maximum Lab向けの、CHAGE and ASKA / CHAGE / ASKA / MULTI MAXをテーマに�
 MAIN SET／ENCOREの曲一覧をLIVE PRODUCTIONの折りたたみ領域外へ移動し、生成後に常時見えるよう修正。曲名を少し拡大。更新履歴にv1.9.0〜v2.4.0のリリース記録を補完。
 
 
-## v2.6.3 — Setlist Always Visible
+## v2.7.0 — Setlist Always Visible
 
 MAIN SET／ENCOREの曲一覧をセットリスト生成コントロール直後へ移動。LIVE PRODUCTIONやアーカイブ等の折りたたみ機能より前に常時表示し、生成後すぐに曲一覧が見えるよう修正。
+
+
+## v2.7.0 — Venue Database & Long Tour Support
+
+全国のライブハウス・ホール・アリーナ・ドーム・野外会場を拡充。TOUR選択時に4／8／12／20公演を指定でき、選択した会場規模に合わせて全国ツアー日程を生成。ツアー公演数はイベントのgenerationOptionsに保存され、コレクション・JSONバックアップにも引き継がれます。

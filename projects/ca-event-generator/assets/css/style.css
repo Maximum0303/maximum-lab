@@ -911,3 +911,8 @@ input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
 .setlist-group { position:relative; z-index:1; margin:24px 0 28px; }
 .setlist-group-heading h4 { font-size:13px; }
 .setlist-song-title { font-size:16px; line-height:1.5; font-weight:650; }
+
+
+/* v2.7.0 — long tour length control */
+.tour-length-field { max-width:420px; margin-top:12px; }
+.tour-length-field select { width:100%; }

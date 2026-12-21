@@ -12,41 +12,87 @@
   const venues = {
     small: [
       { city: "札幌市", prefecture: "北海道", name: "Zepp Sapporo" },
-      { city: "東京", prefecture: "東京都", name: "Zepp Haneda" },
+      { city: "函館市", prefecture: "北海道", name: "函館 club COCOA" },
+      { city: "仙台市", prefecture: "宮城県", name: "仙台 darwin" },
+      { city: "東京都", prefecture: "東京都", name: "Zepp Haneda" },
+      { city: "東京都", prefecture: "東京都", name: "Zepp DiverCity" },
+      { city: "東京都", prefecture: "東京都", name: "LIQUIDROOM" },
+      { city: "横浜市", prefecture: "神奈川県", name: "KT Zepp Yokohama" },
+      { city: "新潟市", prefecture: "新潟県", name: "新潟LOTS" },
+      { city: "金沢市", prefecture: "石川県", name: "EIGHT HALL" },
       { city: "名古屋市", prefecture: "愛知県", name: "Zepp Nagoya" },
       { city: "大阪市", prefecture: "大阪府", name: "Zepp Namba" },
+      { city: "大阪市", prefecture: "大阪府", name: "なんばHatch" },
+      { city: "広島市", prefecture: "広島県", name: "広島 CLUB QUATTRO" },
+      { city: "高松市", prefecture: "香川県", name: "高松 festhalle" },
       { city: "福岡市", prefecture: "福岡県", name: "Zepp Fukuoka" },
-      { city: "函館市", prefecture: "北海道", name: "函館市内ライブハウス（架空会場設定）" }
+      { city: "熊本市", prefecture: "熊本県", name: "熊本 B.9 V1" },
+      { city: "那覇市", prefecture: "沖縄県", name: "桜坂セントラル" }
     ],
     hall: [
-      { city: "函館市", prefecture: "北海道", name: "函館サーモン・まるなまホール（函館市民会館）" },
+      { city: "函館市", prefecture: "北海道", name: "函館市民会館 大ホール" },
       { city: "札幌市", prefecture: "北海道", name: "札幌文化芸術劇場 hitaru" },
-      { city: "東京", prefecture: "東京都", name: "東京国際フォーラム ホールA" },
+      { city: "旭川市", prefecture: "北海道", name: "旭川市民文化会館 大ホール" },
+      { city: "青森市", prefecture: "青森県", name: "リンクステーションホール青森" },
+      { city: "仙台市", prefecture: "宮城県", name: "仙台サンプラザホール" },
+      { city: "郡山市", prefecture: "福島県", name: "けんしん郡山文化センター 大ホール" },
+      { city: "さいたま市", prefecture: "埼玉県", name: "大宮ソニックシティ 大ホール" },
+      { city: "東京都", prefecture: "東京都", name: "東京国際フォーラム ホールA" },
+      { city: "東京都", prefecture: "東京都", name: "NHKホール" },
+      { city: "横浜市", prefecture: "神奈川県", name: "神奈川県民ホール" },
+      { city: "新潟市", prefecture: "新潟県", name: "新潟県民会館 大ホール" },
+      { city: "金沢市", prefecture: "石川県", name: "本多の森 北電ホール" },
+      { city: "長野市", prefecture: "長野県", name: "ホクト文化ホール 大ホール" },
+      { city: "名古屋市", prefecture: "愛知県", name: "愛知県芸術劇場 大ホール" },
       { city: "大阪市", prefecture: "大阪府", name: "フェスティバルホール" },
+      { city: "神戸市", prefecture: "兵庫県", name: "神戸国際会館 こくさいホール" },
+      { city: "広島市", prefecture: "広島県", name: "広島文化学園HBGホール" },
+      { city: "高松市", prefecture: "香川県", name: "レクザムホール 大ホール" },
+      { city: "松山市", prefecture: "愛媛県", name: "松山市民会館 大ホール" },
       { city: "福岡市", prefecture: "福岡県", name: "福岡サンパレス" },
-      { city: "仙台市", prefecture: "宮城県", name: "仙台市内コンサートホール（架空会場設定）" }
+      { city: "熊本市", prefecture: "熊本県", name: "熊本城ホール メインホール" },
+      { city: "鹿児島市", prefecture: "鹿児島県", name: "川商ホール 第1ホール" },
+      { city: "那覇市", prefecture: "沖縄県", name: "那覇文化芸術劇場なはーと 大劇場" }
     ],
     arena: [
       { city: "札幌市", prefecture: "北海道", name: "北海きたえーる" },
+      { city: "青森市", prefecture: "青森県", name: "マエダアリーナ" },
+      { city: "仙台市", prefecture: "宮城県", name: "ゼビオアリーナ仙台" },
       { city: "さいたま市", prefecture: "埼玉県", name: "さいたまスーパーアリーナ" },
+      { city: "東京都", prefecture: "東京都", name: "有明アリーナ" },
       { city: "横浜市", prefecture: "神奈川県", name: "横浜アリーナ" },
+      { city: "千葉市", prefecture: "千葉県", name: "LaLa arena TOKYO-BAY" },
+      { city: "新潟市", prefecture: "新潟県", name: "朱鷺メッセ 新潟コンベンションセンター" },
+      { city: "静岡市", prefecture: "静岡県", name: "静岡エコパアリーナ" },
+      { city: "名古屋市", prefecture: "愛知県", name: "IGアリーナ" },
       { city: "大阪市", prefecture: "大阪府", name: "大阪城ホール" },
-      { city: "福岡市", prefecture: "福岡県", name: "マリンメッセ福岡" },
-      { city: "名古屋市", prefecture: "愛知県", name: "IGアリーナ" }
+      { city: "神戸市", prefecture: "兵庫県", name: "ワールド記念ホール" },
+      { city: "広島市", prefecture: "広島県", name: "広島グリーンアリーナ" },
+      { city: "福岡市", prefecture: "福岡県", name: "マリンメッセ福岡 A館" },
+      { city: "熊本市", prefecture: "熊本県", name: "グランメッセ熊本" },
+      { city: "沖縄市", prefecture: "沖縄県", name: "沖縄サントリーアリーナ" }
     ],
     dome: [
-      { city: "東京", prefecture: "東京都", name: "東京ドーム" },
-      { city: "大阪市", prefecture: "大阪府", name: "京セラドーム大阪" },
+      { city: "札幌市", prefecture: "北海道", name: "大和ハウス プレミストドーム" },
+      { city: "東京都", prefecture: "東京都", name: "東京ドーム" },
+      { city: "さいたま市", prefecture: "埼玉県", name: "ベルーナドーム" },
+      { city: "千葉市", prefecture: "千葉県", name: "ZOZOマリンスタジアム" },
       { city: "名古屋市", prefecture: "愛知県", name: "バンテリンドーム ナゴヤ" },
-      { city: "福岡市", prefecture: "福岡県", name: "みずほPayPayドーム福岡" },
-      { city: "札幌市", prefecture: "北海道", name: "大和ハウス プレミストドーム" }
+      { city: "大阪市", prefecture: "大阪府", name: "京セラドーム大阪" },
+      { city: "神戸市", prefecture: "兵庫県", name: "ほっともっとフィールド神戸" },
+      { city: "福岡市", prefecture: "福岡県", name: "みずほPayPayドーム福岡" }
     ],
     outdoor: [
       { city: "函館市", prefecture: "北海道", name: "緑の島 特設ステージ" },
       { city: "札幌市", prefecture: "北海道", name: "札幌芸術の森 野外ステージ" },
+      { city: "岩見沢市", prefecture: "北海道", name: "いわみざわ公園 野外音楽堂キタオン" },
       { city: "ひたちなか市", prefecture: "茨城県", name: "国営ひたち海浜公園 特設会場" },
+      { city: "東京都", prefecture: "東京都", name: "日比谷野外大音楽堂" },
       { city: "富士吉田市", prefecture: "山梨県", name: "富士急ハイランド コニファーフォレスト" },
-      { city: "吹田市", prefecture: "大阪府", name: "万博記念公園 特設会場" }
+      { city: "長野市", prefecture: "長野県", name: "長野オリンピックスタジアム 特設会場" },
+      { city: "大阪市", prefecture: "大阪府", name: "万博記念公園 特設会場" },
+      { city: "淡路市", prefecture: "兵庫県", name: "淡路夢舞台 特設ステージ" },
+      { city: "北九州市", prefecture: "福岡県", name: "ミクニワールドスタジアム北九州" }
     ]
   };
 
@@ -139,11 +185,21 @@
     };
   }
 
-  function createTourStops(scale, startDate, timePlan) {
+  function createTourStops(scale, startDate, timePlan, requestedCount = 8) {
     const pool = shuffle(venues[scale] || venues.hall);
-    const count = Math.min(4, pool.length);
-    const interval = randomInt(5, 8);
-    return pool.slice(0, count).map((venue, index) => {
+    const count = Math.max(1, Math.min(20, Number(requestedCount) || 8));
+    const selected = pool.slice(0, Math.min(count, pool.length));
+    // For longer tours, cycle through the nationwide venue pool while avoiding adjacent repeats.
+    while (selected.length < count) {
+      const remaining = shuffle(pool.filter((venue) => {
+        const previous = selected[selected.length - 1];
+        return !previous || venue.name !== previous.name;
+      }));
+      if (!remaining.length) break;
+      selected.push(remaining[0]);
+    }
+    const interval = randomInt(5, 9);
+    return selected.map((venue, index) => {
       const date = addDays(startDate, index * interval);
       return {
         ...venue,
@@ -197,7 +253,8 @@
     const scale = venues[event.scale] ? event.scale : "hall";
     const timePlan = getTimePlan(event.eventType);
     const startDate = nextEventDate(120, 650);
-    const tourStops = event.eventType === "tour" ? createTourStops(scale, startDate, timePlan) : [];
+    const requestedStops = Number(event.tourStopCount || (event.generationOptions && event.generationOptions.tourStopCount) || 8);
+    const tourStops = event.eventType === "tour" ? createTourStops(scale, startDate, timePlan, requestedStops) : [];
     const venue = tourStops.length ? tourStops[0] : pick(venues[scale]);
     const ticket = ticketRanges[scale];
     const basePrice = randomPrice(ticket.base);
@@ -229,7 +286,7 @@
       },
       program,
       tourStops,
-      eventFormat: event.eventType === "tour" ? "全国ツアー（全4公演の架空設定）" : event.eventType === "festival" ? "1日開催フェスティバル" : "単独公演・特別イベント",
+      eventFormat: event.eventType === "tour" ? `全国ツアー（全${tourStops.length}公演の架空設定）` : event.eventType === "festival" ? "1日開催フェスティバル" : "単独公演・特別イベント",
       status: "架空のイベント企画",
       planningNote: "開催日・会場・出演者・料金・進行はすべて本アプリが作成した架空の設定です。実際の開催・出演・販売情報ではありません。"
     };
