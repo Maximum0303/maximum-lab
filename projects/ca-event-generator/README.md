@@ -1,6 +1,6 @@
-# C&A EVENT GENERATOR — v2.1.0
+# C&A EVENT GENERATOR — v2.2.0
 
-## v2.1.0 — GENERATED EVENT DASHBOARD
+## v2.2.0 — GENERATED EVENT DASHBOARD
 
 - 生成結果を2カラム構成にし、左側の余白にイベント情報ダッシュボードを配置。
 - イベント名、出演アーティスト、日程、会場、セットリスト曲数、予想公演時間を常時確認可能。
@@ -186,6 +186,6 @@ Maximum Lab向けの、CHAGE and ASKA / CHAGE / ASKA / MULTI MAXをテーマに�
 本編はオープニングから前半の盛り上がり、バラードコーナー、再加速、クライマックス、本編ラストへと展開するライブ構成を意識して並べます。アンコールは本編と分けて独立したセクションとして扱います。
 
 
-## v2.1.0 — Generated Workspace Width Fix
+## v2.2.0 — Generated Workspace Width Fix
 
 生成後はワークスペースを1カラムに切り替え、イベント生成フォームの下に全幅の生成結果を配置。生成結果内ではイベントダッシュボードと編集エリアを左右に展開し、右側へ押し込まれる問題を修正。狭い画面ではダッシュボードを上段に配置。

@@ -37,7 +37,7 @@ CHAGE and ASKA、Chage、ASKA、MULTI MAXをテーマにした、架空のライ
 - 生成後の左側イベントダッシュボード（概要・曲数・曲目プレビュー・主要操作）
 - 楽曲タグ（ジャンル・曲調・編成）の確認・編集
 
-**Current version:** v2.1.0 — GENERATED EVENT DASHBOARD
+**Current version:** v2.2.0 — GENERATED EVENT DASHBOARD
 
 楽曲カタログは784曲の選曲項目と1,914件の収録履歴で構成されています。これは提供された個人カタログを整理したもので、公式ディスコグラフィーの完全収録を保証するものではありません。分類には選曲補助用の仮分類が含まれます。詳細は [C&A EVENT GENERATOR の README](./projects/ca-event-generator/README.md) と [参照元・収録方針](./projects/ca-event-generator/SOURCES.md) を確認してください。
 
@@ -96,6 +96,6 @@ maximum-lab/
 © Maximum Lab
 
 
-## v2.1.0 — Cue Preview Feedback
+## v2.2.0 — Cue Preview Feedback
 
 PREVIEW THIS CUEを押した際、演出指示が未入力でも現在の基本ステージ配置・照明・スクリーン設定でプレビューを実行し、未設定であることを画面上に明示。指定済みの照明・映像・ステージ・合図項目も反映内容をフィードバック表示。

@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "catalogue": "clean-cd-album-single",
   "selection_items": 784,
   "recording_references": 1914,
@@ -40,10 +40,9 @@
     "Expanded, collapsible release history covering all versions",
     "Generated-event left dashboard: event identity, date/venue, setlist count, estimated show time, six-song preview, section quick links, save and regenerate actions; sticky on desktop and responsive on smaller screens."
   ],
-  "release_name": "CUE PREVIEW FEEDBACK",
+  "release_name": "LIVE TIMELINE TITLE READABILITY",
   "changes": [
-    "PREVIEW THIS CUE now gives visible confirmation even when every production cue field is blank.",
-    "When cue fields are blank, the preview uses the current base stage positions, lighting color, and screen text without overwriting them.",
-    "When cue fields are populated, lighting and video are applied and the preview reports which cue categories were specified; unspecified settings remain unchanged."
+    "Increased song and item titles in the live performance timeline from 10px to 13px on desktop.",
+    "Set timeline titles to 12px on mobile while keeping secondary descriptions compact."
   ]
 }
